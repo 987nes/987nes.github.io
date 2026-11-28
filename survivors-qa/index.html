@@ -874,7 +874,10 @@ var FN=36,FNN=FN*FN,FD=new Uint16Array(FNN),FDIR=new Int8Array(FNN),FB=new Uint8
    pas de sa case : aucun ennemi ne recevait de direction, tous butaient sur les murs et DZÔ était intouchable. Quand le flux
    atteint moins de FLUX_POCHE cases, il est refait en comptant comme franchissables les cases bloquées où un ennemi (rayon
    FLUX_R) tient réellement, sans la règle des coins : les ennemis reçoivent un chemin par la fente. Hors d'une poche, rien ne change. */
-var FLUX_POCHE=40,FLUX_R=10;
+var FLUX_POCHE=40,FLUX_R=10,FLUX_TRAVERSE=320,FPOCHE=0;
+/* FPOCHE : DZÔ est dans une poche (le flux normal ne sort pas de sa case). Tant qu'il y reste, les ennemis à moins de FLUX_TRAVERSE px
+   vont droit sur lui SANS collision avec les murs : une fente où lui seul se faufile ne protège plus personne (essai des cachettes,
+   New York : ruelle en diagonale de 24 px, aucun coup en cinq minutes). Dès qu'il en sort, les ennemis sont remis hors des murs. */
 var D8X=[1,0.70710678,0,-0.70710678,-1,-0.70710678,0,0.70710678],D8Y=[0,0.70710678,1,0.70710678,0,-0.70710678,-1,-0.70710678],O8I=[1,1,0,-1,-1,-1,0,1],O8J=[0,1,1,1,0,-1,-1,-1];
 function flux(){
   var i,j,c,t,tc0,tr0,np=0,pend=0,d=0,b,node,nx_,k,ni,nj,n,cost,nd,best,bd,passe,poche=0,ouv,qx,qy;
@@ -898,6 +901,7 @@ function flux(){
       node=nx_;}
     d++;
   }
+  if(!passe)FPOCHE=np<FLUX_POCHE?1:0;
   if(passe||np>=FLUX_POCHE)break;
   /* poche : les cases dites bloquées où un ennemi tient pourtant (au centre ou à 8 px) deviennent franchissables, et le flux est refait */
   ouv=0;
@@ -1437,7 +1441,7 @@ function majEnnemis(n){
     /* 0.5 : près d'un mur ou de l'eau, on suit le champ de flux (contourner, préférer les ponts) ; la Sarine ralentit */
     if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);
       if(M.near[tc]){
-        if(d>40){gi=Math.floor((e.x-ffx0)/CL);gj=Math.floor((e.y-ffy0)/CL);
+        if(d>40&&!(FPOCHE&&d<FLUX_TRAVERSE)){gi=Math.floor((e.x-ffx0)/CL);gj=Math.floor((e.y-ffy0)/CL);
           if(gi>=0&&gj>=0&&gi<FN&&gj<FN){k=FDIR[gj*FN+gi];if(k>=0){sx=D8X[k]*0.8+nx*0.2;sy=D8Y[k]*0.8+ny*0.2;s=Math.sqrt(sx*sx+sy*sy);if(s>0.001){nx=sx/s;ny=sy/s;}}}}
         if(dansEau(e.x,e.y)){v*=EAU_LENT;fe=EAU_LENT;}
       }
@@ -1462,7 +1466,7 @@ function majEnnemis(n){
       }
     }
     /* 0.5 : les murs en dernier (glissement le long des bords) */
-    if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);if(M.cd[tc+1]>M.cd[tc]){heurter(e.x,e.y,e.r,0);e.x=CX;e.y=CY;}}
+    if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);if(M.cd[tc+1]>M.cd[tc]&&!(FPOCHE&&d<FLUX_TRAVERSE)){heurter(e.x,e.y,e.r,0);e.x=CX;e.y=CY;}}
     if(dx>1)e.face=1;else if(dx<-1)e.face=-1;
     if(e.deg>0&&S.inv<=0){cx=px-e.x;cy=py-e.y;rr=e.r+12;if(cx*cx+cy*cy<rr*rr)blesserJoueur(e.deg,e.t,e.v);}
   }
@@ -8328,7 +8332,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-qa2';
+var VERSION='0.26.2-qa3';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -15461,7 +15465,7 @@ function rendreFeuilleQR(f){
     qx=Math.round(qx*kk)/kk;qy=Math.round(qy*kk)/kk;
     cx.save();cx.imageSmoothingEnabled=false;cx.drawImage(im,qx,qy,qs,qs);cx.restore();}
   if(fini){cx.fillStyle='rgba(12,20,36,0.92)';cx.beginPath();rrect(cx,80,yy,200,200,8);cx.fill();
-    ttFit(T('qr.expire'),180,yy+70,16,180,C.or,'center',1,true);
+    ttFit(T('qr.expire'),180,yy+70,16,180,C.or,'center',2,true);
     bouton('nivQrNouveau',100,yy+100,160,40,T('qr.nouveau'),3,function(){nouveauQR(f);},null,14);}
   yy+=210;
   if(!fini){
@@ -17243,6 +17247,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa3 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
