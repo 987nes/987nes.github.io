@@ -8168,7 +8168,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.25.2-qa1';
+var VERSION='0.26.0-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -10863,6 +10863,8 @@ function drapeauVille(g,x,y,e,t){
   /* l'étoffe qui ondule : coupée (haut et bas), partie (gauche et droite) ou unie */
   for(k=0;k<n;k++){ax=x+1.6*e+lw*k/n;v=Math.sin(t*5-k*0.9)*2.4*e*(k/n);ay0=y-hm+2*e+v;
     if(f==='coupe'){g.fillStyle=c1;g.fillRect(ax,ay0,pas+0.6,lh/2);g.fillStyle=c2;g.fillRect(ax,ay0+lh/2,pas+0.6,lh/2);}
+    else if(f==='tranche'){var tq=lh*(k+0.5)/n;g.fillStyle=c1;g.fillRect(ax,ay0,pas+0.6,tq);g.fillStyle=c2;g.fillRect(ax,ay0+tq,pas+0.6,lh-tq);}   /* 0.26.0 : diagonale de la hampe (haut) au battant (bas) : c1 au-dessus, c2 dessous (Zurich) */
+    else if(f==='tierce'){g.fillStyle=k<3?c1:(k<5?c2:(B.couleurs[2]||c1));g.fillRect(ax,ay0,pas+0.6,lh);}   /* 0.26.0 : trois bandes debout */
     else{g.fillStyle=f==='parti'&&k>=n/2?c2:c1;g.fillRect(ax,ay0,pas+0.6,lh);}
     /* l'emblème, découpé par bande pour suivre l'ondulation */
     if(B.embleme==='geneve'){
@@ -16307,7 +16309,7 @@ function vlMotif(g,tex){var m=g.createPattern(tex,'repeat');try{if(TRES!==1&&m.s
 function vlDans(p,x,y){var c=false,i,j,n=p.length;for(i=0,j=n-2;i<n;j=i,i+=2){if(((p[i+1]>y)!==(p[j+1]>y))&&(x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i]))c=!c;}return c;}
 /* HABIT DE LA VILLE (paquet, decor.habit ; absent : celui de Fribourg). Affichage seul.
      sol      : 'paves' (défaut), 'asphalte' (ville moderne : Genève), 'pre' (bourg dans les prés : les rues sont pavées, le reste est de l'herbe)
-     banniere : { forme : 'coupe' (deux bandes, haut et bas) | 'parti' (gauche et droite) | 'uni', couleurs : [c1, c2], embleme : 'geneve' | 'grue' } */
+     banniere : { forme : 'coupe' (deux bandes, haut et bas) | 'parti' (gauche et droite) | 'tranche' (diagonale) | 'tierce' (trois bandes debout, c3) | 'uni', couleurs : [c1, c2], embleme : 'geneve' | 'grue' } */
 function vlHabit(){var P=MW&&MW.ville;return(P&&P.decor&&P.decor.habit)||{};}
 function vlSolTex(){var q=vlHabit().sol;return q==='asphalte'?TEX.asphalte:(q==='pre'?TEX.herbe:TEX.paves);}
 function vlChunk(ci,cj){
@@ -16834,6 +16836,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.25.2-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.0-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
