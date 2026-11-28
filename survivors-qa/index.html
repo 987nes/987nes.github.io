@@ -8258,7 +8258,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.1-qa1';
+var VERSION='0.26.1-qa2';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -15398,7 +15398,7 @@ function rendreEcranVilles(){
         cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,pret?148:200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
       var ym=yc+h*0.38;
       if(!connecte()){ttFit(T('cartes.cnx'),180,ym,14,300,C.creme,'center',0,true);if(ci.achat)ttFit(T('cartes.prixDe',nom,fmtNb(ci.achat.prix)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
-      else if(ci.avant){ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,ym,14,300,C.creme,'center',0,true);if(ci.prix>0)ttFit(T('cartes.gagne',fmtNb(ci.prix),nomVilleJeu(ci.avant)),180,ym+20,12.5,300,C.cyan,'center',2,true);}
+      else if(ci.avant)ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,ym,14,300,C.creme,'center',0,true);   /* Dom, 28.11.2026 : le prix n'apparaît que sur la carte qu'on peut ouvrir (suspense) */
       else if(ac&&ac.gagne<ac.prix){ttFit(T('cartes.gagne',fmtNb(ac.prix),nomVilleJeu(ac.sur)),180,ym,14,300,C.creme,'center',0,true);
         cx.fillStyle='rgba(246,241,231,0.15)';cx.beginPath();rrect(cx,80,ym+12,200,6,3);cx.fill();
         if(ac.gagne>0){cx.fillStyle=C.cyan;cx.beginPath();rrect(cx,80,ym+12,Math.max(6,200*Math.min(1,ac.gagne/ac.prix)),6,3);cx.fill();}
@@ -17012,6 +17012,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.1-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.1-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
