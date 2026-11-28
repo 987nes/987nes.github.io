@@ -869,28 +869,46 @@ function placeLibre(x,y,r){
 /* Diagnostic (tests) : 0 libre, 1 dans un obstacle, 2 dans l'eau. */
 function chevauche(st,x,y,r){lier(st);if(heurter(x,y,r-0.5,0))return 1;return dansEau(x,y)?2:0;}
 /* ---- champ de flux : distances depuis DZÔ sur 36 × 36 cellules de 32, l'eau coûte 2,5 fois plus ---- */
-var FN=36,FNN=FN*FN,FD=new Uint16Array(FNN),FDIR=new Int8Array(FNN),FB=new Uint8Array(FNN),FWt=new Uint8Array(FNN),FQc=new Int16Array(FNN*8+16),FQn=new Int32Array(FNN*8+16),FQh=new Int32Array(64),ffc0=0,ffr0=0;
+var FN=36,FNN=FN*FN,FD=new Uint16Array(FNN),FDIR=new Int8Array(FNN),FB=new Uint8Array(FNN),FWt=new Uint8Array(FNN),FQc=new Int16Array(FNN*8+16),FQn=new Int32Array(FNN*8+16),FQh=new Int32Array(64),ffc0=0,ffr0=0,ffx0=0,ffy0=0;
+/* 0.26.2 (audit 46.188, cachettes 46.133) : DZÔ dans une fente ou une cour que la grille de 32 px croit fermée. Le flux ne sortait
+   pas de sa case : aucun ennemi ne recevait de direction, tous butaient sur les murs et DZÔ était intouchable. Quand le flux
+   atteint moins de FLUX_POCHE cases, il est refait en comptant comme franchissables les cases bloquées où un ennemi (rayon
+   FLUX_R) tient réellement, sans la règle des coins : les ennemis reçoivent un chemin par la fente. Hors d'une poche, rien ne change. */
+var FLUX_POCHE=40,FLUX_R=10;
 var D8X=[1,0.70710678,0,-0.70710678,-1,-0.70710678,0,0.70710678],D8Y=[0,0.70710678,1,0.70710678,0,-0.70710678,-1,-0.70710678],O8I=[1,1,0,-1,-1,-1,0,1],O8J=[0,1,1,1,0,-1,-1,-1];
 function flux(){
-  var i,j,c,t,tc0,tr0,np=0,pend=0,d=0,b,node,nx_,k,ni,nj,n,cost,nd,best,bd;
-  ffc0=Math.floor(S.px/CL)-18;ffr0=Math.floor(S.py/CL)-18;
-  tc0=((ffc0+M.ofu/CL)%NCL+NCL)%NCL;tr0=((ffr0+M.ofv/CL)%NCL+NCL)%NCL;
+  var i,j,c,t,tc0,tr0,np=0,pend=0,d=0,b,node,nx_,k,ni,nj,n,cost,nd,best,bd,passe,poche=0,ouv,qx,qy;
+  /* 0.26.2 (audit 46.188) : la fenêtre est calée sur les cases du MONDE. En ville, le départ (M.ofu, M.ofv) n'est pas un multiple de
+     32 px : l'ancien calcul (cases du joueur + M.ofu/CL) tombait entre deux cases, lisait M.blk hors grille et ne voyait AUCUN mur ;
+     les ennemis fonçaient tout droit et restaient coincés derrière les bâtiments. ffx0, ffy0 : coin de la fenêtre, repère du joueur.
+     Ancienne carte (départ multiple de 32) : mêmes cases qu'avant, rien ne change. */
+  ffc0=Math.floor((S.px+M.ofu)/CL)-18;ffr0=Math.floor((S.py+M.ofv)/CL)-18;ffx0=ffc0*CL-M.ofu;ffy0=ffr0*CL-M.ofv;
+  tc0=(ffc0%NCL+NCL)%NCL;tr0=(ffr0%NCL+NCL)%NCL;
   for(j=0;j<FN;j++){t=((tr0+j)%NCL)*NCL;for(i=0;i<FN;i++){c=t+(tc0+i)%NCL;FB[j*FN+i]=M.blk[c];FWt[j*FN+i]=M.wat[c];}}
   FD.fill(65535);FQh.fill(-1);
   c=18*FN+18;FD[c]=0;FQc[0]=c;FQn[0]=-1;FQh[0]=0;np=1;pend=1;
+  for(passe=0;passe<2;passe++){
   while(pend>0&&d<65000){
     b=d&63;node=FQh[b];FQh[b]=-1;
     while(node>=0){c=FQc[node];nx_=FQn[node];pend--;
       if(FD[c]===d){i=c%FN;j=(c-i)/FN;
         for(k=0;k<8;k++){ni=i+O8I[k];nj=j+O8J[k];if(ni<0||nj<0||ni>=FN||nj>=FN)continue;n=nj*FN+ni;if(FB[n])continue;
-          if(k&1){if(FB[j*FN+ni]||FB[nj*FN+i])continue;cost=FWt[n]?35:14;}else cost=FWt[n]?25:10;
+          if(k&1){if(!poche&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;cost=FWt[n]?35:14;}else cost=FWt[n]?25:10;
           nd=d+cost;if(nd<FD[n]){FD[n]=nd;FQc[np]=n;FQn[np]=FQh[nd&63];FQh[nd&63]=np;np++;pend++;}}}
       node=nx_;}
     d++;
   }
+  if(passe||np>=FLUX_POCHE)break;
+  /* poche : les cases dites bloquées où un ennemi tient pourtant (au centre ou à 8 px) deviennent franchissables, et le flux est refait */
+  ouv=0;
+  for(j=0;j<FN;j++)for(i=0;i<FN;i++){c=j*FN+i;if(!FB[c])continue;qx=ffx0+i*CL+CL/2;qy=ffy0+j*CL+CL/2;
+    if(!heurter(qx,qy,FLUX_R,0)||!heurter(qx-8,qy,FLUX_R,0)||!heurter(qx+8,qy,FLUX_R,0)||!heurter(qx,qy-8,FLUX_R,0)||!heurter(qx,qy+8,FLUX_R,0)){FB[c]=0;ouv++;}}
+  if(!ouv)break;
+  poche=1;FD.fill(65535);FQh.fill(-1);c=18*FN+18;FD[c]=0;FQc[0]=c;FQn[0]=-1;FQh[0]=0;np=1;pend=1;d=0;
+  }
   for(c=0;c<FNN;c++){i=c%FN;j=(c-i)/FN;best=-1;bd=FD[c];
     for(k=0;k<8;k++){ni=i+O8I[k];nj=j+O8J[k];if(ni<0||nj<0||ni>=FN||nj>=FN)continue;n=nj*FN+ni;
-      if((k&1)&&!FB[c]&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;if(FD[n]<bd){bd=FD[n];best=k;}}
+      if((k&1)&&!poche&&!FB[c]&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;if(FD[n]<bd){bd=FD[n];best=k;}}
     FDIR[c]=best;}
 }
 /* ---- funiculaire : position de la cabine, fonction pure du temps ---- */
@@ -1419,7 +1437,7 @@ function majEnnemis(n){
     /* 0.5 : près d'un mur ou de l'eau, on suit le champ de flux (contourner, préférer les ponts) ; la Sarine ralentit */
     if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);
       if(M.near[tc]){
-        if(d>40){gi=Math.floor(e.x/CL)-ffc0;gj=Math.floor(e.y/CL)-ffr0;
+        if(d>40){gi=Math.floor((e.x-ffx0)/CL);gj=Math.floor((e.y-ffy0)/CL);
           if(gi>=0&&gj>=0&&gi<FN&&gj<FN){k=FDIR[gj*FN+gi];if(k>=0){sx=D8X[k]*0.8+nx*0.2;sy=D8Y[k]*0.8+ny*0.2;s=Math.sqrt(sx*sx+sy*sy);if(s>0.001){nx=sx/s;ny=sy/s;}}}}
         if(dansEau(e.x,e.y)){v*=EAU_LENT;fe=EAU_LENT;}
       }
@@ -8258,7 +8276,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.1-qa2';
+var VERSION='0.26.2-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -17012,6 +17030,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.1-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
