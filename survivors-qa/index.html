@@ -390,7 +390,7 @@ function creer(graine,tab,ville){
   s.rApp=mulberry32(melange(graine,11));s.rCar=mulberry32(melange(graine,22));s.rBut=mulberry32(melange(graine,33));s.rCbt=mulberry32(melange(graine,44));
   s.n=0;s.fini=0;s.victoire=0;s.modal=0;s.tueur=-1;s.tueurV=0;s.xpTot=0;   /* 46.177 : XP ramassée au total (poletzes) */
   s.decret=decretDe(graine);s.dec=DECRETS[s.decret];s.sur=new Int32Array(SURCHARGES.length);s.nEvo=0;s.ouv=0;s.sansCoup=0;s.bonusSC=0;s.degMult=1;s.vitDec=s.dec.vitEnn||1;s.dist=0;s.bFuiteT=0;
-  s.px=0;s.py=0;s.opx=0;s.opy=0;s.dx=1;s.dy=0;s.face=1;s.marche=0;s.jkx=0;s.jky=0;s.dir=0;
+  s.px=0;s.py=0;s.opx=0;s.opy=0;s.dx=1;s.dy=0;s.face=1;s.marche=0;s.jkx=0;s.jky=0;s.lx=0;s.ly=0;s.dir=0;
   s.pv=100;s.pvMax=100;s.inv=0;s.vit=120;s.regen=0;s.rayonRam=32;
   s.niveau=1;s.xp=0;s.xpSuiv=XPT[1];s.attente=0;s.relances=1;
   s.armes=tableau(4,function(){return{id:-1,niv:0,evo:0,cd:0,t:0,actif:0,deg:0,cdMax:0,r:0,nb:0,perce:0,portee:0,pousse:0,duree:0,lent:0,repos:0,arc:0,peur:0,rebonds:0};});s.nA=0;
@@ -1854,7 +1854,14 @@ function prolonger(n){
 }
 
 /* 0.5 : DZÔ glisse le long des murs (deux passes : coins et murs voisins). */
-function resoudreJoueur(){for(var k=0;k<2;k++){if(!heurter(S.px,S.py,11,1))break;S.px=CX;S.py=CY;}}
+/* 0.26.2 (audit 46.188) : S.lx, S.ly = dernier endroit où DZÔ était libre. Encore dans un mur après deux essais (recul de 20 px par
+   pas à travers une façade : vu à Lausanne, DZÔ restait figé dans le bâtiment jusqu'à la mort) : quatre essais de plus, puis retour
+   au dernier endroit libre. Tant que deux essais suffisent, les positions sont exactement celles d'avant. */
+function resoudreJoueur(){var k;
+  for(k=0;k<2;k++){if(!heurter(S.px,S.py,11,1)){S.lx=S.px;S.ly=S.py;return;}S.px=CX;S.py=CY;}
+  for(k=0;k<4;k++){if(!heurter(S.px,S.py,11,1)){S.lx=S.px;S.ly=S.py;return;}S.px=CX;S.py=CY;}
+  if(heurter(S.px,S.py,11,1)){S.px=S.lx;S.py=S.ly;S.jkx=0;S.jky=0;}
+}
 /* Un pas de simulation. dir : 0 = arrêt, 1 à 16 = direction (1 = droite, sens horaire à l'écran). */
 function pas(st,dir){
   lier(st);
@@ -3146,7 +3153,16 @@ LANGUES.fr={
 "niv.aideBitget":"Si Bitget demande de changer de portefeuille, touche Annuler.",
 "niv.signerFait":"C'est relié, retourne dans le jeu.",
 "niv.signerEnvoi":"Envoi de la signature…",
-"niv.signerLien":"Lien de signature invalide. Recommence depuis le jeu.",
+"niv.signerLien":"Ce lien n'est plus valable : il a déjà servi ou a expiré. Dans le jeu, rouvre « Relier mon wallet ».",
+"qr.titre":"Scanne avec ton téléphone",
+"qr.attente":"En attente de la signature sur ton téléphone…",
+"qr.compte":"Expire dans {0}",
+"qr.expire":"Code expiré",
+"qr.nouveau":"NOUVEAU CODE",
+"qr.reseau":"Connexion perdue, on réessaie…",
+"qr.aide":"Pas de wallet dans ce navigateur ? Installe l'extension Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Choisis ton wallet pour signer.",
+"tel.pasWallet":"Pas de wallet ? Installe Phantom, puis reviens sur cette page.",
 "niv.chargement":"Chargement…",
 "niv.finTouriste":"Touriste : partie hors classement",
 "niv.profilWallet":"WALLET SOLANA",
@@ -4407,7 +4423,16 @@ LANGUES.de={
 "niv.aideBitget":"Wenn Bitget fragt, das Wallet zu wechseln, tippe auf Abbrechen.",
 "niv.signerFait":"Verbunden, geh zurück ins Spiel.",
 "niv.signerEnvoi":"Signatur wird gesendet…",
-"niv.signerLien":"Ungültiger Signaturlink. Starte im Spiel neu.",
+"niv.signerLien":"Dieser Link ist nicht mehr gültig: Er wurde schon benutzt oder ist abgelaufen. Öffne im Spiel erneut « Mein Wallet verbinden ».",
+"qr.titre":"Scanne mit deinem Handy",
+"qr.attente":"Warte auf die Signatur auf deinem Handy…",
+"qr.compte":"Läuft ab in {0}",
+"qr.expire":"Code abgelaufen",
+"qr.nouveau":"NEUER CODE",
+"qr.reseau":"Verbindung verloren, neuer Versuch…",
+"qr.aide":"Kein Wallet in diesem Browser? Installiere die Phantom-Erweiterung (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Wähle dein Wallet zum Signieren.",
+"tel.pasWallet":"Kein Wallet? Installiere Phantom und öffne diese Seite erneut.",
 "niv.chargement":"Wird geladen…",
 "niv.finTouriste":"Tourist: Runde ohne Rangliste",
 "niv.profilWallet":"SOLANA-WALLET",
@@ -5669,7 +5694,16 @@ LANGUES.it={
 "niv.aideBitget":"Se Bitget chiede di cambiare portafoglio, tocca Annulla.",
 "niv.signerFait":"Collegato, torna nel gioco.",
 "niv.signerEnvoi":"Invio della firma…",
-"niv.signerLien":"Link di firma non valido. Ricomincia dal gioco.",
+"niv.signerLien":"Questo link non è più valido: è già stato usato o è scaduto. Nel gioco, riapri « Collega il mio wallet ».",
+"qr.titre":"Scansiona con il telefono",
+"qr.attente":"In attesa della firma sul tuo telefono…",
+"qr.compte":"Scade tra {0}",
+"qr.expire":"Codice scaduto",
+"qr.nouveau":"NUOVO CODICE",
+"qr.reseau":"Connessione persa, nuovo tentativo…",
+"qr.aide":"Nessun wallet in questo browser? Installa l'estensione Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Scegli il tuo wallet per firmare.",
+"tel.pasWallet":"Nessun wallet? Installa Phantom, poi riapri questa pagina.",
 "niv.chargement":"Caricamento…",
 "niv.finTouriste":"Turista: partita fuori classifica",
 "niv.profilWallet":"WALLET SOLANA",
@@ -6930,7 +6964,16 @@ LANGUES.es={
 "niv.aideBitget":"Si Bitget pide cambiar de billetera, toca Cancelar.",
 "niv.signerFait":"Vinculado, vuelve al juego.",
 "niv.signerEnvoi":"Enviando la firma…",
-"niv.signerLien":"Enlace de firma no válido. Vuelve a empezar desde el juego.",
+"niv.signerLien":"Este enlace ya no es válido: ya se usó o ha caducado. En el juego, vuelve a abrir « Vincular mi wallet ».",
+"qr.titre":"Escanea con tu móvil",
+"qr.attente":"Esperando la firma en tu móvil…",
+"qr.compte":"Caduca en {0}",
+"qr.expire":"Código caducado",
+"qr.nouveau":"NUEVO CÓDIGO",
+"qr.reseau":"Conexión perdida, reintentando…",
+"qr.aide":"¿No hay wallet en este navegador? Instala la extensión Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Elige tu wallet para firmar.",
+"tel.pasWallet":"¿Sin wallet? Instala Phantom y vuelve a abrir esta página.",
 "niv.chargement":"Cargando…",
 "niv.finTouriste":"Turista: partida sin ranking",
 "niv.profilWallet":"WALLET SOLANA",
@@ -8190,7 +8233,16 @@ LANGUES.en={
 "niv.aideBitget":"If Bitget asks you to switch wallet, tap Cancel.",
 "niv.signerFait":"Linked, go back to the game.",
 "niv.signerEnvoi":"Sending the signature…",
-"niv.signerLien":"Invalid signing link. Start again from the game.",
+"niv.signerLien":"This link is no longer valid: it was already used or has expired. In the game, open « Link my wallet » again.",
+"qr.titre":"Scan with your phone",
+"qr.attente":"Waiting for the signature on your phone…",
+"qr.compte":"Expires in {0}",
+"qr.expire":"Code expired",
+"qr.nouveau":"NEW CODE",
+"qr.reseau":"Connection lost, retrying…",
+"qr.aide":"No wallet in this browser? Install the Phantom extension (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Choose your wallet to sign.",
+"tel.pasWallet":"No wallet? Install Phantom, then open this page again.",
 "niv.chargement":"Loading…",
 "niv.finTouriste":"Tourist: run not ranked",
 "niv.profilWallet":"SOLANA WALLET",
@@ -8276,7 +8328,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-qa1';
+var VERSION='0.26.2-qa2';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -8330,17 +8382,20 @@ var XRETOUR=(function(){var r='',j='',h=null;
   else{try{var o=JSON.parse(window.sessionStorage.getItem('dzoqa.xc')||'null');if(o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<300000)j=o.j;else window.sessionStorage.removeItem('dzoqa.xc');}catch(e){}}
   return{r:/^[a-z_]{1,20}$/.test(r)?r:'',jeton:j,vu:false};})();
 /* 0.12 : page de signature du wallet (?w=signer#wj=<jeton>), ouverte dans le navigateur de l'app Phantom ou Solflare :
-   le jeton (capacité à usage unique, 10 minutes) est lu dans le fragment avant tout, retiré de l'adresse et gardé dans
-   l'onglet (sessionStorage) le temps de la signature */
+   le jeton (capacité à usage unique, 10 minutes) est lu dans le fragment avant tout.
+   46.185 (28.11.2026) : le jeton RESTE dans l'adresse, dans la requête (?wj=). Le navigateur de Phantom sur iPhone charge la page
+   deux fois : le second chargement reprenait l'adresse nettoyée dans un nouvel onglet (sessionStorage vide) et affichait « lien
+   invalide » à tous les joueurs. Le jeton est aussi gardé 10 minutes dans l'onglet et dans la mémoire locale, effacé une fois signé. */
 var WSIGNE=(function(){var j='',h=null,q='',u=null;
   try{if(params.get('w')!=='signer')return null;
     h=/(?:^#|&)wj=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash||'');if(h)j=h[1];
     /* 0.14.3 : le jeton peut aussi venir de la requête (?wj=) : les liens d'ouverture des apps l'y mettent, certains chemins
        (intent://, schémas des wallets) perdant le fragment. Même jeton (usage unique, 10 minutes), retiré de l'adresse aussitôt. */
     q=params.get('wj');if(!j&&q&&/^[A-Za-z0-9_-]{43}$/.test(q))j=q;
-    if(location.hash||q!==null){u=new URL(location.href);u.hash='';u.searchParams.delete('wj');history.replaceState(history.state,'',u.pathname+u.search);}}catch(e){}
-  if(j){try{window.sessionStorage.setItem('dzoqa.wj',JSON.stringify({j:j,t:Date.now()}));}catch(e){}}
-  else{try{var o=JSON.parse(window.sessionStorage.getItem('dzoqa.wj')||'null');if(o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<600000)j=o.j;}catch(e){}}
+    if(j&&(location.hash||q!==j)){u=new URL(location.href);u.hash='';u.searchParams.set('wj',j);history.replaceState(history.state,'',u.pathname+u.search);}}catch(e){}
+  var memo=[];try{memo.push(window.sessionStorage);}catch(e){}try{memo.push(window.localStorage);}catch(e){}
+  if(j){memo.forEach(function(m){try{m.setItem('dzoqa.wj',JSON.stringify({j:j,t:Date.now()}));}catch(e){}});}
+  else memo.forEach(function(m){try{var o=JSON.parse(m.getItem('dzoqa.wj')||'null');if(!j&&o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<600000)j=o.j;}catch(e){}});
   return{jeton:j,etat:j?'charge':'invalide',message:'',msg:'',court:'',t0:Date.now(),copie:false};})();
 /* 0.11 : ?lang=<fr|de|it|es|en> (pages de partage) : langue du jeu tant que le joueur n'en a pas choisi une */
 var LANG_URL=langueDe(params.get('lang'));
@@ -13286,6 +13341,11 @@ var PARTAGE_URL=String(CFG.PARTAGE_URL===undefined?'https://987nes.com/survivors
 function lienHttps(v,d){var u=String(v===undefined?d:v);return/^https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9._~\/-]*)?$/.test(u)?u:'';}
 var URL_SITE=lienHttps(CFG.URL_SITE,'https://987nes.com/'),URL_X=lienHttps(CFG.URL_X,'https://x.com/987_nes'),URL_TG=lienHttps(CFG.URL_TG,'https://t.me/NES_987');
 var PUBLIC=CFG.PUBLIC===true;
+/* 46.189 : variante « store » (app Android / iPhone). Le même jeu, sans rien de crypto à l'écran : pas de wallet, pas de
+   niveaux de détenteur, pas de lots, pas de signature « memecoin ». Activée par DZO_CONFIG.STORE, par l'app elle-même (elle
+   ajoute « DZOStore/<version> » à son agent utilisateur, voir app/capacitor.config.json), ou par ?store=1 sur la machine du
+   développeur. Le serveur ne change pas : un joueur qui a relié son wallet sur le web garde son niveau dans l'app. */
+var STORE=CFG.STORE===true||(function(){try{return/\bDZOStore\//.test(String(navigator.userAgent||''))||(hoteLocal()&&params.get('store')==='1');}catch(e){return false;}})();
 /* PUBLIC:true masque la mention « proto » à l'écran (la VERSION envoyée au serveur ne change pas) */
 function versionAffichee(){return PUBLIC?VERSION.replace(/-proto$/,''):VERSION;}
 /* version montrée au joueur, toujours suivie de « BÊTA » (le jeu se construit encore chaque jour) */
@@ -13596,7 +13656,7 @@ function panneauCarteConcours(){
 function bandeauConcours(id,x,y,w,h){
   if(!modeServeur()||NET.horsConcours==='')return false;
   var c=enConcours()?NET.concours:null,p=NET.prochainConcours,l1,l2,coul;
-  if(c){l1=T('concours.bandeau',c.nom,dateHeureLocale(c.fin));l2=T('concours.reste',dureeTexte(c.fin-maintenantSrv()));coul=C.or;
+  if(c){l1=T('concours.bandeau',c.nom,dateHeureLocale(c.fin));l2=T(STORE?'lots.reste':'concours.reste',dureeTexte(c.fin-maintenantSrv()));coul=C.or;
     if(villeConcours())l2=(surCarteConcours()?'✓ ':'')+T('concours.resteCarte',nomVilleJeu(c.ville),dureeTexte(c.fin-maintenantSrv()));}
   else if(NET.horsConcours==='entrainement'){l1=p?T('concours.entrainement',T('concours.prochainLe',p.nom,dateHeureLocale(p.debut))):T('concours.entrainementAucun');l2=p?T('concours.voirLots'):'';coul=C.cyan;}
   else if(p){l1=T('lots.prochain')+' : '+T('concours.prochainLe',p.nom,dateHeureLocale(p.debut));l2=T('concours.voirLots');coul=C.cyan;}
@@ -14148,7 +14208,7 @@ function sauverProfil(){
   if(p!==j.pseudo)c.pseudo=p;
   if(('email' in j)&&CHAMPS.email&&em!==(j.email||''))c.email=em;
   /* 0.12 : le wallet se relie par signature (« Mon niveau ») : plus de saisie ici */
-  if(!niveauxActifs()&&w!==(j.wallet||''))c.wallet=w;
+  if(!STORE&&!niveauxActifs()&&w!==(j.wallet||''))c.wallet=w;
   /* 0.13.1 : le compte X se règle dans « Mon niveau » (lecture seule ici) */
   if(!niveauxActifs()&&x!==(j.x||''))c.x=x;
   if(!Object.keys(c).length){NET.profilMsg=T('profil.rien');NET.profilCoul=C.creme;return;}
@@ -14165,7 +14225,7 @@ function rendreProfil(){
   if(!modeServeur()){profilLocal(bientot(y+40));return;}
   if(!connecte()){inviterConnexion(y+120);return;}
   if(profilInit){profilInit=false;['pseudo','wallet','x','email'].forEach(function(k){if(CHAMPS[k])poserChamp(k,profilVal[k]);});}
-  panneau(12,y,336,388+(j&&('email' in j)?30:0),14,'rgba(38,27,54,0.95)','rgba(20,13,32,0.95)','rgba(246,241,231,0.18)',1);
+  panneau(12,y,336,388+(j&&('email' in j)?30:0)-(STORE?100:0),14,'rgba(38,27,54,0.95)','rgba(20,13,32,0.95)','rgba(246,241,231,0.18)',1);
   pucePzProfil(y);   /* 46.177 : solde de poletzes */
   /* 46.143 (relecture UI/UX) : l'adresse e-mail facultative a sa ligne entière sous le pseudo (côte à côte, le pseudo et
      l'adresse étaient rognés), avec son aide à elle : à quoi elle sert, la promesse, comment se désinscrire. La règle du
@@ -14175,7 +14235,8 @@ function rendreProfil(){
   if(aMail){cadreChamp(T('profil.email'),28,y+92,304,36);champ('email',28,y+92,304,36,{max:120,aide:T('profil.emailAide'),valeur:profilVal.email,mode:'email',prop:1});
     para(T('profil.emailNote'),30,y+140,300,10.5,'rgba(246,241,231,0.85)','left',2,12.5,false);y+=62;}
   else ttFit(T('profil.pseudoRegle'),30,y+82,10,300,'rgba(246,241,231,0.65)','left',2,false);
-  if(niveauxActifs())walletProfil(y,j);
+  if(STORE)y-=100;   /* 46.189 : pas de rangée wallet dans l'app, la suite remonte d'autant */
+  else if(niveauxActifs())walletProfil(y,j);
   else{cadreChamp(T('profil.wallet'),28,y+118,304,40);champ('wallet',28,y+118,304,40,{max:64,aide:T('profil.walletAide'),valeur:profilVal.wallet});
   para(T('profil.walletAvert'),30,y+172,300,10.5,C.or,'left',2,13,false);}
   if(niveauxActifs())xProfil(y);
@@ -14785,13 +14846,13 @@ function signerAvecWallet(fw,message,jeton,fini){
 }
 function texteErrWallet(j){if(j&&j.erreur==='wallet_changement_trop_tot'&&typeof j.changementPossibleLe==='number')return T('err.wallet_changement_trop_tot_d',dateHeureLocale(j.changementPossibleLe));return texteErreur(j);}
 function ouvrirFeuilleWallet(changer){
-  if(!connecte())return;
+  if(!connecte()||STORE)return;
   var w=NIV.d&&NIV.d.wallet||{},f=NIV.feuille={etat:'charge',changer:!!changer,avant:(w.signe?String(w.court||''):''),t:Date.now()};
   apiAppel('POST','/api/wallet/defi',{}).then(function(r){if(NIV.feuille!==f)return;var j=r.json||{};
-    if(r.statut===200&&typeof j.message==='string'&&/^[A-Za-z0-9_-]{43}$/.test(String(j.jeton||''))){f.defi=j;f.etat='pret';return;}
+    if(r.statut===200&&typeof j.message==='string'&&/^[A-Za-z0-9_-]{43}$/.test(String(j.jeton||''))){f.defi=j;f.etat='pret';if(!fournisseurWallet()&&surOrdinateur())demarrerQR(f);return;}
     f.etat='erreur';f.msg=r.statut===0?T('net.horsLigne'):texteErrWallet(j);});
 }
-function fermerFeuilleWallet(){var f=NIV.feuille;NIV.feuille=null;if(f&&f.etat==='attente')NIV.attente={quoi:'wallet',t:Date.now()};retourProfil(f);}
+function fermerFeuilleWallet(){var f=NIV.feuille;NIV.feuille=null;if(f&&f.qr)NIV.sonde=0;if(f&&f.etat==='attente')NIV.attente={quoi:'wallet',t:Date.now()};retourProfil(f);}
 /* 0.13 : feuille ouverte depuis le profil : on y revient en la fermant ou une fois le wallet relié */
 function retourProfil(f){if(f&&f.de==='profil'&&ecran==='niveau')allerEcran('profil');}
 /* 0.14.3 : la page de signature avec le jeton dans la REQUÊTE (?wj=) au lieu du fragment (#wj=) : un lien intent:// ou un schéma
@@ -14831,6 +14892,9 @@ function ouvrirAppWallet(app){
   f.etat='attente';f.app=app;f.info='';f.via=o.via;NIV.attente={quoi:'wallet',t:Date.now()};NIV.dernierLienWallet=o.url;
   surveillerOuverture(f);
   if(NET.mode==='dev'&&o.via!=='telegram'){NIV.attente=null;sonderWallet();return;}   /* développement : rien n'est ouvert (le lien Telegram passe par openLink, simulé par l'essai) */
+  naviguerVersApp(o);
+}
+function naviguerVersApp(o){
   try{
     if(o.via==='telegram'){var w=dansTelegram();if(w&&w.openLink){w.openLink(o.url);return;}}
     if(o.via==='intent'){location.href=o.url;return;}
@@ -14886,10 +14950,10 @@ function walletDetecte(){
   NIV.feuille=null;NIV.sonde=0;afficherMsg(T('niv.walletOk',String(w.court||'')),C.vert);son('nouvelle');rafraichir();retourProfil(f);return true;
 }
 /* sonde du niveau après l'ouverture de l'app du wallet : toutes les 5 s pendant 3 minutes */
-function sonderWallet(){
+function sonderWallet(max){
   var id=NIV.sonde=Date.now(),n=0;
-  var pas=function(){if(NIV.sonde!==id)return;if(++n>36||!connecte()){NIV.sonde=0;return;}
-    chargerNiveau().then(function(){if(NIV.sonde!==id)return;if(!walletDetecte())setTimeout(pas,5000);});};
+  var pas=function(){if(NIV.sonde!==id)return;if(++n>(max||36)||!connecte()){NIV.sonde=0;return;}
+    chargerNiveau().then(function(r){if(NIV.sonde!==id)return;if(r)NIV.sondeKo=r.statut===200?0:(NIV.sondeKo||0)+1;if(!walletDetecte())setTimeout(pas,5000);});};
   setTimeout(pas,NET.mode==='dev'?300:2000);
 }
 function retirerWallet(){
@@ -15166,11 +15230,12 @@ function carteDetCalmeNiv(yy,mesure){
 }
 /* l'échelle : les essais par jour dans les ronds, le niveau du joueur en or, les niveaux franchis en vert */
 function echelleNiv(y,n,bonus){
-  var i,k=NIVEAUX.indexOf(n),xs=[56,138.67,221.33,304],yc=y+48;
+  /* 46.189 : dans l'app, l'échelle s'arrête à Dzodzet (les deux niveaux de détenteur n'y sont montrés qu'à qui les a déjà) */
+  var i,k=NIVEAUX.indexOf(n),nb=STORE&&k<2?2:4,xs=nb===2?[110,250]:[56,138.67,221.33,304],yc=y+48;
   tn(T('niv.legende'),180,y+10,10.5,COUL_NIV.gris,'center',2);
-  cx.fillStyle='#2B3550';cx.beginPath();rrect(cx,56,yc-2,248,4,2);cx.fill();
-  if(k>0){cx.fillStyle='#3DFF7F';cx.beginPath();rrect(cx,56,yc-2,xs[k]-56,4,2);cx.fill();}
-  for(i=0;i<4;i++){var moi=i===k,ok=i<k,r=moi?26:22,x=xs[i],e=''+essaisNiveau(NIVEAUX[i]);
+  cx.fillStyle='#2B3550';cx.beginPath();rrect(cx,xs[0],yc-2,xs[nb-1]-xs[0],4,2);cx.fill();
+  if(k>0){cx.fillStyle='#3DFF7F';cx.beginPath();rrect(cx,xs[0],yc-2,xs[k]-xs[0],4,2);cx.fill();}
+  for(i=0;i<nb;i++){var moi=i===k,ok=i<k,r=moi?26:22,x=xs[i],e=''+essaisNiveau(NIVEAUX[i]);
     if(moi){cx.fillStyle='rgba(255,210,63,0.18)';cx.beginPath();cx.arc(x,yc,r+5,0,PI2);cx.fill();
       cx.globalCompositeOperation='lighter';cx.globalAlpha=0.5;cx.drawImage(SPR.haloOr,x-46,yc-46,92,92);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
       var gr=cx.createLinearGradient(0,yc-r,0,yc+r);gr.addColorStop(0,'#FFE27A');gr.addColorStop(1,'#F2A900');cx.fillStyle=gr;}
@@ -15223,10 +15288,10 @@ function rendreNiveau(){
   if(memb){
     /* bonus « 987NES dans le nom X » : affiché seulement si le serveur l'annonce (retiré le 23.11.2026) */
     if(reglesNiv().bonusNom&&!(reglesNiv().x&&reglesNiv().x.api===false))y=carteNiv(y,'or',carteBonusNiv);
-    y=carteNiv(y,'cyan',carteDetenteurNiv);
-    if(d.wallet&&d.wallet.relie)y=carteNiv(y,'calme',carteGestionWalletNiv);
+    if(!STORE)y=carteNiv(y,'cyan',carteDetenteurNiv);
+    if(!STORE&&d.wallet&&d.wallet.relie)y=carteNiv(y,'calme',carteGestionWalletNiv);
     if(!perdu)y=carteNiv(y,'calme',function(yy,m){return 4+ligneNiv(yy+4,{puce:true,etat:'fait',texte:'Dzodzet',sous:T('niv.dzodzetRecap',compteX())})+4;});
-  }else y=carteNiv(y,'calme',carteDetCalmeNiv);
+  }else if(!STORE)y=carteNiv(y,'calme',carteDetCalmeNiv);
   y=carteNiv(y,'calme',carteMesPartiesNiv);
   NIV.hTot=y-(y0-NIV.defil)+8;
   if(NIV.hTot>BAS_DEFIL-2-y0&&NIV.defil<NIV.hTot-(BAS_DEFIL-2-y0)-2)indiceSuite(0,352,BAS_DEFIL);
@@ -15253,6 +15318,7 @@ function listeBoutonsWallet(f){
 function lignesMono(s,larg,px){cx.font='400 '+px+'px '+F_CHIFFRE;var out=[],P=String(s).split('\n'),i,mots,l,k,e;
   for(i=0;i<P.length;i++){mots=P[i].split(' ');l='';for(k=0;k<mots.length;k++){e=l?l+' '+mots[k]:mots[k];if(cx.measureText(e).width>larg&&l){out.push(l);l=mots[k];}else l=e;}out.push(l);}return out;}
 function rendreFeuilleWallet(){
+  if(NIV.feuille&&NIV.feuille.qr&&NIV.feuille.defi&&!fournisseurWallet()){rendreFeuilleQR(NIV.feuille);return;}
   var f=NIV.feuille,fw=fournisseurWallet(),i,P=[T('niv.f1'),T('niv.f2'),T('niv.f3'),T('niv.f4')],hP=0,LM=f.defi?lignesMono(f.defi.message,292,11):[],h,y;
   zone('nivVoile',0,0,360,640,function(){});
   cx.fillStyle='rgba(4,4,8,0.72)';cx.fillRect(0,0,360,640);
@@ -15291,6 +15357,135 @@ function rendreFeuilleWallet(){
   var ep=zone('nivPasMaintenant',100,yy,160,30,fermerFeuilleWallet),tpm=T('niv.pasMaintenant');
   tn(tpm,180,yy+14,12.5,ep?C.creme:'#9FDCF0','center',2);cx.font=police(12.5,2);var wl=cx.measureText(tpm).width;cx.fillStyle=ep?C.creme:'#9FDCF0';cx.fillRect(180-wl/2,yy+22,wl,1);
 }
+/* ---- 46.185 : QR code (mode octet, correction L) pour signer avec le téléphone quand le jeu est ouvert sur un ordinateur ---- */
+/* QR code, mode octet, correction L, versions 1 à 10 (jusqu'à 271 octets) : qrMatrice(texte) -> {n, m} (m[y*n+x] = 1 noir) ou null */
+function qrMatrice(texte){
+  var EC=[0,7,10,15,20,26,18,20,24,30,18],NB=[0,1,1,1,1,1,2,2,2,2,4];
+  var oct=[],i,j,k,c;
+  texte=unescape(encodeURIComponent(String(texte)));for(i=0;i<texte.length;i++)oct.push(texte.charCodeAt(i));
+  var brut=function(v){var r=(16*v+128)*v+64;if(v>=2){var na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36;}return r;};
+  var v,cap=0;
+  for(v=1;v<=10;v++){cap=Math.floor(brut(v)/8)-EC[v]*NB[v];if(4+(v<10?8:16)+oct.length*8<=cap*8)break;}
+  if(v>10)return null;
+  /* données */
+  var bits=[],ajout=function(val,n){for(var b=n-1;b>=0;b--)bits.push((val>>>b)&1);};
+  ajout(4,4);ajout(oct.length,v<10?8:16);for(i=0;i<oct.length;i++)ajout(oct[i],8);
+  ajout(0,Math.min(4,cap*8-bits.length));ajout(0,(8-bits.length%8)%8);
+  for(c=0xEC;bits.length<cap*8;c^=0xEC^0x11)ajout(c,8);
+  var don=[];for(i=0;i<bits.length;i+=8){for(c=0,j=0;j<8;j++)c=(c<<1)|bits[i+j];don.push(c);}
+  /* Reed-Solomon */
+  var mul=function(x,y){for(var z=0,b=7;b>=0;b--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>b)&1)*x;}return z;};
+  var deg=EC[v],div=[],rac=1;for(i=0;i<deg;i++)div.push(0);div[deg-1]=1;
+  for(i=0;i<deg;i++){for(j=0;j<deg;j++){div[j]=mul(div[j],rac);if(j+1<deg)div[j]^=div[j+1];}rac=mul(rac,2);}
+  var reste=function(d){var r=[],a,f;for(a=0;a<deg;a++)r.push(0);for(a=0;a<d.length;a++){f=d[a]^r.shift();r.push(0);for(var b=0;b<deg;b++)r[b]^=mul(div[b],f);}return r;};
+  var nb=NB[v],tot=Math.floor(brut(v)/8),nc=nb-tot%nb,lc=Math.floor(tot/nb),blocs=[];
+  for(i=0,k=0;i<nb;i++){var d=don.slice(k,k+lc-deg+(i<nc?0:1));k+=d.length;var e=reste(d);if(i<nc)d.push(0);blocs.push(d.concat(e));}
+  var cw=[];for(i=0;i<blocs[0].length;i++)for(j=0;j<nb;j++)if(i!==lc-deg||j>=nc)cw.push(blocs[j][i]);
+  /* matrice */
+  var n=v*4+17,m=new Uint8Array(n*n),fn=new Uint8Array(n*n);
+  var pose=function(x,y,b){m[y*n+x]=b?1:0;fn[y*n+x]=1;};
+  for(i=0;i<n;i++){pose(6,i,i%2===0);pose(i,6,i%2===0);}
+  var chercheur=function(cx0,cy0){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var dd=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx0+dx,yy=cy0+dy;if(xx>=0&&xx<n&&yy>=0&&yy<n)pose(xx,yy,dd!==2&&dd!==4);}};
+  chercheur(3,3);chercheur(n-4,3);chercheur(3,n-4);
+  if(v>1){var na=Math.floor(v/7)+2,pas=Math.ceil((v*4+4)/(na*2-2))*2,pos=[6],p;
+    for(i=0,p=n-7;i<na-1;i++,p-=pas)pos.splice(1,0,p);
+    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)pose(pos[i]+ax,pos[j]+ay,Math.max(Math.abs(ax),Math.abs(ay))!==1);}}
+  var format=function(masque){var dd=(1<<3)|masque,r=dd;for(var a=0;a<10;a++)r=(r<<1)^((r>>>9)*0x537);var b=((dd<<10)|r)^0x5412,g=function(q){return(b>>>q)&1;};
+    for(a=0;a<=5;a++)pose(8,a,g(a));pose(8,7,g(6));pose(8,8,g(7));pose(7,8,g(8));for(a=9;a<15;a++)pose(14-a,8,g(a));
+    for(a=0;a<8;a++)pose(n-1-a,8,g(a));for(a=8;a<15;a++)pose(8,n-15+a,g(a));pose(8,n-8,1);};
+  format(0);
+  if(v>=7){var r7=v;for(i=0;i<12;i++)r7=(r7<<1)^((r7>>>11)*0x1F25);var b7=(v<<12)|r7;
+    for(i=0;i<18;i++){var bt=(b7>>>i)&1,a1=n-11+i%3,b1=Math.floor(i/3);pose(a1,b1,bt);pose(b1,a1,bt);}}
+  /* placement des mots */
+  var t=0,dr,vt,x,y,mont;
+  for(dr=n-1;dr>=1;dr-=2){if(dr===6)dr=5;for(vt=0;vt<n;vt++)for(j=0;j<2;j++){x=dr-j;mont=((dr+1)&2)===0;y=mont?n-1-vt:vt;
+    if(!fn[y*n+x]&&t<cw.length*8){m[y*n+x]=(cw[t>>>3]>>>(7-(t&7)))&1;t++;}}}
+  /* masque : le moins pénalisé */
+  var cond=function(q,x,y){switch(q){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;
+    case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0;}};
+  var masquer=function(q){for(var yy=0;yy<n;yy++)for(var xx=0;xx<n;xx++)if(!fn[yy*n+xx]&&cond(q,xx,yy))m[yy*n+xx]^=1;};
+  var penalite=function(){var p=0,a,b,run,prev,cur,noirs=0,L=function(a,b,h){return h?m[a*n+b]:m[b*n+a];};
+    for(var h=0;h<2;h++)for(a=0;a<n;a++){run=0;prev=-1;for(b=0;b<n;b++){cur=L(a,b,h);if(cur===prev){run++;if(run===5)p+=3;else if(run>5)p++;}else{run=1;prev=cur;}}
+      for(b=0;b+7<=n;b++){if(L(a,b,h)&&!L(a,b+1,h)&&L(a,b+2,h)&&L(a,b+3,h)&&L(a,b+4,h)&&!L(a,b+5,h)&&L(a,b+6,h)){
+        var av=true,ap=true;for(var z=1;z<=4;z++){if(b-z>=0&&L(a,b-z,h))av=false;if(b+6+z<n&&L(a,b+6+z,h))ap=false;}if(av||ap)p+=40;}}}
+    for(a=0;a<n-1;a++)for(b=0;b<n-1;b++){cur=m[a*n+b];if(cur===m[a*n+b+1]&&cur===m[(a+1)*n+b]&&cur===m[(a+1)*n+b+1])p+=3;}
+    for(a=0;a<n*n;a++)noirs+=m[a];p+=Math.floor(Math.abs(noirs*20-n*n*10)/(n*n))*10;return p;};
+  var meilleur=0,pm=1e9;
+  for(i=0;i<8;i++){masquer(i);format(i);var pp=penalite();if(pp<pm){pm=pp;meilleur=i;}masquer(i);}
+  masquer(meilleur);format(meilleur);
+  return{n:n,m:m,version:v};
+}
+/* ordinateur ? Telegram dit sa plateforme ; sinon l'agent (un iPad se présente parfois comme un Mac : écran tactile). window.__dzoOrdi : essais */
+function surOrdinateur(){
+  try{if(typeof window.__dzoOrdi==='boolean')return window.__dzoOrdi;
+    var w=dansTelegram(),p=w?String(w.platform||''):'';if(p==='ios'||p==='android')return false;if(p==='tdesktop'||p==='macos')return true;
+    var ua=navigator.userAgent||'';if(/Android|iPhone|iPad|iPod|Mobile/.test(ua))return false;if(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)return false;
+    return true;}catch(e){return false;}
+}
+/* le QR encode notre page de signature avec le jeton dans la requête : le téléphone l'ouvre, le joueur y choisit son wallet */
+function demarrerQR(f){
+  f.qr=true;f.qrFin=Date.now()+570000;f.qrUrl=lienSignatureRequete(String(f.defi.lienSignature||''),false);f.qrCv=null;f.qrN=0;NIV.sondeKo=0;
+  sonderWallet(114);
+}
+function imageQR(f){
+  if(f.qrCv||f.qrN<0)return f.qrCv;
+  var q=qrMatrice(f.qrUrl),i;if(!q){f.qrN=-1;return null;}
+  var c=document.createElement('canvas');c.width=c.height=q.n;var g=c.getContext('2d'),im=g.createImageData(q.n,q.n);
+  for(i=0;i<q.n*q.n;i++){var v=q.m[i]?0:255;im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255;}
+  g.putImageData(im,0,0);f.qrCv=c;f.qrN=q.n;return c;
+}
+function nouveauQR(f){var de=f.de;ouvrirFeuilleWallet(f.changer);if(NIV.feuille)NIV.feuille.de=de;}
+function rendreFeuilleQR(f){
+  var i,P=[T('niv.f1'),T('niv.f2'),T('niv.f3'),T('niv.f4')],hP=0,nA=lignes(T('qr.aide'),310,11.5,2).length,fini=Date.now()>=f.qrFin;
+  if(fini&&NIV.sonde)NIV.sonde=0;
+  zone('nivVoile',0,0,360,640,function(){});
+  cx.fillStyle='rgba(4,4,8,0.72)';cx.fillRect(0,0,360,640);
+  for(i=0;i<P.length;i++)hP+=lignes(P[i],290,12.5,2).length*16+4;
+  var h=14+36+hP+6+24+200+10+40+nA*14+8+26+30+12,y=Math.max(SAFE_H+8,640-h);
+  var gr=cx.createLinearGradient(0,y,0,640);gr.addColorStop(0,'#16223C');gr.addColorStop(1,'#0C1424');cx.fillStyle=gr;cx.beginPath();rrect(cx,0,y,360,660-y,18);cx.fill();
+  cx.fillStyle='#5FD8F5';cx.fillRect(14,y,332,2);
+  zone('nivFeuille',0,y,360,640-y,function(){});
+  var yy=y+14;
+  ttFit(T(f.changer?'niv.changerWallet':'niv.relierWallet'),180,yy+14,18,250,C.creme,'center',0,true);
+  var ef=zone('nivFermer',310,yy-4,44,44,fermerFeuilleWallet);cx.fillStyle=ef?'#33456B':'#22304D';cx.beginPath();cx.arc(332,yy+14,17,0,PI2);cx.fill();
+  cx.strokeStyle=C.creme;cx.lineWidth=2.4;cx.lineCap='round';cx.beginPath();cx.moveTo(326,yy+8);cx.lineTo(338,yy+20);cx.moveTo(338,yy+8);cx.lineTo(326,yy+20);cx.stroke();
+  yy+=36;
+  for(i=0;i<P.length;i++){tn('✓',26,yy+8,13,C.vert,'center',2);var n=para(P[i],42,yy+8,290,12.5,'#DFE6F5','left',2,16,false);yy+=n*16+4;}
+  yy+=6;
+  ttFit(T('qr.titre'),180,yy+10,14,300,C.creme,'center',2,false);yy+=24;
+  /* carte blanche 200 × 200 ; modules alignés sur les pixels de l'écran (au moins 3), sans lissage */
+  cx.fillStyle='#FFFFFF';cx.beginPath();rrect(cx,80,yy,200,200,8);cx.fill();
+  var im=imageQR(f);
+  if(im){var kk=K||1,mod=Math.max(3,Math.floor(164*kk/f.qrN))/kk,qs=mod*f.qrN,qx=180-qs/2,qy=yy+100-qs/2;
+    qx=Math.round(qx*kk)/kk;qy=Math.round(qy*kk)/kk;
+    cx.save();cx.imageSmoothingEnabled=false;cx.drawImage(im,qx,qy,qs,qs);cx.restore();}
+  if(fini){cx.fillStyle='rgba(12,20,36,0.92)';cx.beginPath();rrect(cx,80,yy,200,200,8);cx.fill();
+    ttFit(T('qr.expire'),180,yy+70,16,180,C.or,'center',1,true);
+    bouton('nivQrNouveau',100,yy+100,160,40,T('qr.nouveau'),3,function(){nouveauQR(f);},null,14);}
+  yy+=210;
+  if(!fini){
+    var ko=(NIV.sondeKo||0)>=3,reste=Math.max(0,Math.ceil((f.qrFin-Date.now())/1000)),mm=Math.floor(reste/60),ss=reste%60;
+    ttFit(T(ko?'qr.reseau':'qr.attente'),180,yy+8,12.5,320,ko?C.or:C.cyan,'center',2,false);
+    ttFit(T('qr.compte',mm+':'+(ss<10?'0':'')+ss),180,yy+28,11.5,300,reste<=60?C.or:C.creme,'center',2,false);
+    yy+=40;
+    para(T('qr.aide'),180,yy+6,310,11.5,COUL_NIV.petit,'center',2,14,false);yy+=nA*14+8;
+    var tc=f.info||T('niv.copierLien'),ec=zone('nivQrCopier',90,yy,180,26,function(){copierLienWallet();});
+    tn(tc,180,yy+12,12.5,f.info?C.vert:(ec?C.creme:C.cyan),'center',2);
+    if(!f.info){cx.font=police(12.5,2);var wc=cx.measureText(tc).width;cx.fillStyle=ec?C.creme:C.cyan;cx.fillRect(180-wc/2,yy+20,wc,1);}
+    yy+=26;}
+  else yy+=40+nA*14+8+26;
+  var ep=zone('nivPasMaintenant',100,yy,160,30,fermerFeuilleWallet),tpm=T('niv.pasMaintenant');
+  tn(tpm,180,yy+14,12.5,ep?C.creme:'#9FDCF0','center',2);cx.font=police(12.5,2);var wl=cx.measureText(tpm).width;cx.fillStyle=ep?C.creme:'#9FDCF0';cx.fillRect(180-wl/2,yy+22,wl,1);
+}
+/* page de signature ouverte dans le navigateur du téléphone (QR scanné, lien collé) : ouvrir l'app du wallet sur la même page */
+function ouvrirAppPage(app){
+  var s=WSIGNE;if(!s||!s.jeton)return;
+  var u;try{u=new URL(location.href);u.hash='';u.searchParams.delete('v');u.searchParams.delete('_needChain');u.searchParams.set('wj',s.jeton);}catch(e){return;}
+  var o=lienOuverture(app,u.toString());s.lienApp=o.url;
+  if(NET.mode==='dev')return;
+  naviguerVersApp(o);
+}
 /* ---- page de signature ouverte dans le navigateur de l'app du wallet (?w=signer#wj=<jeton>) : rien d'autre du jeu ---- */
 function chargerMessageSigne(){
   var s=WSIGNE;if(!s||!s.jeton){if(s)s.etat='invalide';return;}
@@ -15303,7 +15498,7 @@ function chargerMessageSigne(){
 /* le lien de cette page (jeton compris, qui n'est plus dans l'adresse) : à coller dans le navigateur du wallet */
 function copierLienPage(){
   var s=WSIGNE;if(!s||!s.jeton)return;
-  var u=new URL(location.origin+location.pathname+location.search);u.searchParams.set('wj',s.jeton);u.searchParams.set('_needChain','sol');
+  var u=new URL(location.origin+location.pathname+location.search);u.searchParams.delete('v');u.searchParams.set('wj',s.jeton);u.searchParams.set('_needChain','sol');
   copierTexte(u.toString(),function(ok){s.copie=ok;});
 }
 function signerPage(){
@@ -15311,7 +15506,7 @@ function signerPage(){
   s.etat='envoi';s.msg='';
   signerAvecWallet(fw,s.message,s.jeton,function(err,court,code){
     if(err){s.etat=code==='signature_invalide'||code==='annule'?'pret':'erreur';s.msg=err;return;}
-    s.etat='fait';s.court=court;try{window.sessionStorage.removeItem('dzoqa.wj');}catch(e){}son('nouvelle');});
+    s.etat='fait';s.court=court;try{window.sessionStorage.removeItem('dzoqa.wj');}catch(e){}try{window.localStorage.removeItem('dzoqa.wj');}catch(e){}son('nouvelle');});
 }
 /* compte Telegram que la signature va relier : bien visible, en texte brut, avec la consigne d'arrêt */
 function texteCompteTg(c){
@@ -15350,6 +15545,19 @@ function rendreSigner(){
   if(!fw){
     /* 0.14.2 : les wallets s'annoncent parfois après le chargement : 2,5 s de recherche, puis le message et le lien à copier */
     if(Date.now()-s.t0<(dansBitget()?10000:2500)){ttFit(T('niv.signerRecherche'),180,y+16,13,300,C.cyan,'center',2,false);pointsAttente(168,y+36,C.cyan);return;}
+    if(!surOrdinateur()){
+      /* 46.185 : téléphone (QR scanné, lien collé) : les wallets s'ouvrent sur cette page, avec le même jeton */
+      var nc=para(T('tel.choisir'),180,y+12,300,13,C.creme,'center',2,17,true),yw=y+nc*17+10,np=lignes(T('tel.pasWallet'),300,11.5,2).length;
+      var place=632-yw-26-np*14-8,pasB=42,kB=Math.max(1,Math.min(4,Math.floor(place/pasB)-1)),L=s.autre?WALLETS.slice(kB):WALLETS.slice(0,kB),ib;
+      var ouvre=function(w){return function(){ouvrirAppPage(w.id);};};
+      for(ib=0;ib<L.length;ib++){bouton('signerApp'+L[ib].id,20,yw,320,36,T('niv.ouvrir',L[ib].nom.toUpperCase()),ib===0&&!s.autre?3:1,ouvre(L[ib]),null,14);yw+=pasB;}
+      if(!s.autre&&WALLETS.length>kB){bouton('signerAutre',20,yw,320,36,T('niv.autreWallet'),1,function(){s.autre=true;},null,14);yw+=pasB;}
+      else if(s.autre){bouton('signerRetour',20,yw,320,36,'‹ '+T('niv.retour').toUpperCase(),1,function(){s.autre=false;},null,14);yw+=pasB;}
+      var tcl=s.copie?T('niv.lienCopie'):T('niv.copierLien'),ecl=zone('signerCopier',90,yw,180,24,copierLienPage);
+      tn(tcl,180,yw+11,12,s.copie?C.vert:(ecl?C.creme:C.cyan),'center',2);
+      if(!s.copie){cx.font=police(12,2);var wcl=cx.measureText(tcl).width;cx.fillStyle=ecl?C.creme:C.cyan;cx.fillRect(180-wcl/2,yw+18,wcl,1);}
+      para(T('tel.pasWallet'),180,yw+36,300,11.5,COUL_NIV.petit,'center',2,14,false);
+      return;}
     var nl=para(T('niv.signerSansWallet'),180,y+16,300,13,C.or,'center',2,17,true),yb=y+nl*17+30;
     bouton('signerCopier',20,yb,320,44,T('niv.copierLien'),3,copierLienPage,null,16);
     if(s.copie)para(T('niv.lienCopie'),180,yb+66,300,12,C.vert,'center',2,15,true);
@@ -15469,6 +15677,7 @@ function rendreLots(){
   cx.fillStyle='rgba(246,241,231,0.14)';cx.fillRect(32,y+78,296,1);
   ys=y+96;
   cx.save();cx.beginPath();cx.rect(14,y+80,332,bas-y-82);cx.clip();
+  if(!STORE){   /* 46.189 : dans l'app, ni lots ni conditions (âge, wallet) : le règlement et les lots vivent sur le site */
   tt(T('lots.lots'),180,ys,14,C.or,'center',0);ys+=20;
   var txt=String(k.lots||'').split('\n'),liste=k.lotsListe||[];
   var px=k.dote&&k.prix&&typeof k.prix==='object'?k.prix:{},aPx=!!(px.joueur||px.recruteur||px.fidele);
@@ -15492,6 +15701,7 @@ function rendreLots(){
       if(!okW)ttFit(T('lots.condWalletLien'),326,ys+62.5,12,120,enfW?C.or:C.cyan,'right',2,false);}
     ys+=hb+4;}
   ys+=6;cx.fillStyle='rgba(246,241,231,0.14)';cx.fillRect(32,ys,296,1);ys+=16;
+  }
   var nv=k.essaisMembre!=null?k.essaisMembre:(reglesNiv()&&reglesNiv().essais&&reglesNiv().essais.dzodzet?reglesNiv().essais.dzodzet:k.essaisBase),bm=k.boostsMax?k.boostsMax.total:0;
   /* 0.20.3 (46.166) : avec les niveaux, le nombre d'essais est celui du niveau du joueur (le titre dit « Essai 1/5 ») : l'écran
      du concours annonçait le nombre de base (« 3 vies ») */
@@ -15499,7 +15709,8 @@ function rendreLots(){
   n=para(tv,180,ys,300,11.5,C.cyan,'center',2,15,false);ys+=n*15+4;
   n=para(T(k.modeClassement==='meilleur'?'lots.modeMeilleur':'lots.modeCumul'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);ys+=n*14+4;
   if(typeof k.ville==='string'&&k.ville){n=para(T('lots.carte',nomVilleJeu(k.ville)),180,ys,300,12.5,C.or,'center',2,16,false);ys+=n*16+4;}
-  if(k.dote)para(T('lots.verses'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);
+  if(STORE){}
+  else if(k.dote)para(T('lots.verses'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);
   else if(connecte()&&!NET.joueur.wallet)para(T('lots.wallet'),180,ys,300,11,C.or,'center',2,14,false);
   cx.restore();
   if(c)bouton('lotsCl',96,594,256,36,T('lots.voirCl'),3,function(){NET.cl.periode='concours';allerEcran('classement');},null,15);
@@ -15572,14 +15783,14 @@ function rendrePanneauNes(){
   colonne();nBT=0;
   cx.fillStyle='rgba(13,9,20,0.86)';cx.fillRect(0,0,360,640);
   /* hauteur du panneau ajustée au texte de présentation (3 à 5 lignes selon la langue) */
-  var y=SAFE_H+84,n=lignes(T('nes.texte'),290,13,2).length,s=DZO.grand,yb=Math.max(y+112+n*18,y+168),h=yb+246-y;
+  var y=SAFE_H+84,n=lignes(T('nes.texte'),290,13,2).length,s=DZO.grand,yb=STORE?y-6:Math.max(y+112+n*18,y+168),h=yb+246-y;   /* 46.189 : dans l'app, ni signature, ni présentation du jeton, ni lien vers son site */
   panneau(16,y,328,h,16,'rgba(46,33,70,0.97)','rgba(20,13,32,0.97)','rgba(255,210,63,0.6)',2);
   if(s){var hh=70,ww=hh*s.w/s.h;cx.drawImage(SPR.ombre,180-30,y-9,60,11);cx.drawImage(s.c,180-ww*s.ax/s.w,y-4-hh*s.ay/s.h,ww,hh);}
   tt(T('nes.titre'),180,y+28,30,C.or,'center',0);
-  ttFit(T('nes.signature'),180,y+56,12.5,300,C.creme,'center',0,true);
+  if(!STORE){ttFit(T('nes.signature'),180,y+56,12.5,300,C.creme,'center',0,true);
   cx.fillStyle='rgba(246,241,231,0.16)';cx.fillRect(40,y+72,280,1);
-  para(T('nes.texte'),180,y+94,290,13,C.creme,'center',2,18,false);
-  if(URL_SITE)bouton('nesSite',34,yb,292,54,T('nes.site'),2,function(){ouvrirLien(URL_SITE);},URL_SITE.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),17);
+  para(T('nes.texte'),180,y+94,290,13,C.creme,'center',2,18,false);}
+  if(URL_SITE&&!STORE)bouton('nesSite',34,yb,292,54,T('nes.site'),2,function(){ouvrirLien(URL_SITE);},URL_SITE.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),17);
   if(URL_X)bouton('nesX',34,yb+68,292,54,T('nes.x'),3,function(){ouvrirLien(URL_X);},URL_X.replace(/^https:\/\/(www\.)?/,''),17);
   if(URL_TG)bouton('nesTg',34,yb+136,292,54,T('nes.tg'),3,function(){ouvrirLien(URL_TG);},URL_TG.replace(/^https:\/\/(www\.)?/,''),17);
   ttFit(T('nes.ouvre'),180,yb+202,10.5,290,'rgba(246,241,231,0.6)','center',2,false);
@@ -15996,7 +16207,7 @@ function rendreEntree(){
   cx.globalAlpha=a*k;ttFit(T(tactile?'entree.touche':'entree.clic'),180,574,22,330,C.or,'center',0,true);
   cx.globalAlpha=a*0.7;ttFit(T('entree.son'),180,600,11,330,C.creme,'center',2,true);
   /* 0.9 : signature 987NES */
-  cx.globalAlpha=a*0.95;ttFit(T('nes.signature'),180,620,12,330,C.or,'center',0,true);
+  if(!STORE){cx.globalAlpha=a*0.95;ttFit(T('nes.signature'),180,620,12,330,C.or,'center',0,true);}
   cx.globalAlpha=a*0.45;tn(versionEcran(),352,634,8.5,C.creme,'right',2);
   cx.globalAlpha=1;
 }
@@ -16112,7 +16323,9 @@ function init(){
   window.requestAnimationFrame(function(ts){tPrec=ts/1000;window.requestAnimationFrame(boucle);});
 }
 window.__dzo={
-  version:VERSION,sim:SIM,atlas:function(){return{SPR:SPR,DZO:DZO,TUILES:TUILES};},
+  version:VERSION,
+  /* 46.185 : essais du QR de la feuille wallet (expirer le code, sonde, version du QR) */
+  walletQr:function(x){var f=NIV.feuille;if(x==='expirer'&&f)f.qrFin=Date.now()-1;return{sonde:NIV.sonde>0,version:f&&f.qrN>0?(f.qrN-17)/4:0};},sim:SIM,atlas:function(){return{SPR:SPR,DZO:DZO,TUILES:TUILES};},
   etat:function(){
     var o={version:VERSION,ecran:ecran,sous:sous,jour:JOUR,numeroJour:NUM_JOUR,essais:SAUV.essais,essaisMax:essaisMax(),record:SAUV.record,serie:SAUV.serie,boost:boostActif(),fps:Math.round(fpsMoy),msImage:Math.round(msImage*100)/100,audio:AU.c?AU.c.state:'absent',erreurs:nbErreurs,derniereErreur:derniereErreur,dzoPng:DZO.pret,robot:BOT,classee:classee,langue:LANGUE};
     if(S){o.graine=S.graine;o.px=Math.round(S.px);o.py=Math.round(S.py);o.pas=S.n;o.temps=S.n/60;o.pv=Math.round(S.pv);o.pvMax=S.pvMax;o.niveau=S.niveau;o.score=SIM.score(S);o.ennemis=S.nE;o.gemmes=S.nG;o.projectiles=S.nP;o.particules=pN;o.tues=S.tues;o.fini=!!S.fini;o.victoire=!!S.victoire;o.modal=S.modal;o.bossVivant=!!S.bossVivant;o.bossTue=!!S.bossTue;
@@ -16144,8 +16357,8 @@ window.__dzo={
     essaisRestants:essaisRestants(),essaisMax:essaisMax(),compteEssais:texteProchainsEssais(),fidelite:fidelite(),vieBonusPartie:!!(partieSrv&&partieSrv.vieBonus),
     /* 0.11 : boosts sans code (état X, attentes, dernier texte de post), langue de l'adresse */
     /* 0.12 : niveau du jour, revérification en cours, feuille du wallet, Touriste (compteur local) */
-    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille)}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
-    signer:WSIGNE?{etat:WSIGNE.etat,msg:WSIGNE.msg,message:WSIGNE.message,court:WSIGNE.court,compte:WSIGNE.compte||null,copie:WSIGNE.copie,bitget:dansBitget(),wallet:(function(){var f=fournisseurWallet();return f?f.nom:"";})()}:null,
+    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille),qr:NIV.feuille.qr?NIV.feuille.qrUrl:'',qrFin:NIV.feuille.qrFin||0}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
+    signer:WSIGNE?{etat:WSIGNE.etat,msg:WSIGNE.msg,message:WSIGNE.message,court:WSIGNE.court,compte:WSIGNE.compte||null,copie:WSIGNE.copie,bitget:dansBitget(),lienApp:WSIGNE.lienApp||'',ordi:surOrdinateur(),wallet:(function(){var f=fournisseurWallet();return f?f.nom:"";})()}:null,
     bx:{v2:boostsV2(),api:xApi(),x:BX.x,parrain:BX.parrain,charge:BX.charge,xVerif:BX.xVerif?BX.xVerif.etat:'',xMsg:msgBX(BX.xMsg),xFerme:BX.xFerme,tg:BX.tg?BX.tg.etat:'',tgMsg:msgBX(BX.tgMsg),coller:BX.coller,post:BX.dernierPost,tgLien:BX.dernierTg||'',lienSimule:BX.dernierLien,manif:MANIF.ids?MANIF.ids.length:0,xc:!!XRETOUR.jeton},langUrl:LANG_URL};},
   /* 0.11 : texte d'un post tel que le jeu le compose (cible : boost, fin, parr) */
   /* 0.12 : défilement de « Mon niveau » (essais automatiques) */
@@ -17030,6 +17243,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
