@@ -8230,9 +8230,11 @@ var WSIGNE=(function(){var j='',h=null,q='',u=null;
     /* 0.14.3 : le jeton peut aussi venir de la requête (?wj=) : les liens d'ouverture des apps l'y mettent, certains chemins
        (intent://, schémas des wallets) perdant le fragment. Même jeton (usage unique, 10 minutes), retiré de l'adresse aussitôt. */
     q=params.get('wj');if(!j&&q&&/^[A-Za-z0-9_-]{43}$/.test(q))j=q;
-    if(location.hash||q!==null){u=new URL(location.href);u.hash='';u.searchParams.delete('wj');history.replaceState(history.state,'',u.pathname+u.search);}}catch(e){}
-  if(j){try{window.sessionStorage.setItem('dzo.wj',JSON.stringify({j:j,t:Date.now()}));}catch(e){}}
-  else{try{var o=JSON.parse(window.sessionStorage.getItem('dzo.wj')||'null');if(o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<600000)j=o.j;}catch(e){}}
+    /* 46.185 : le jeton RESTE dans l'adresse (?wj=) : Phantom sur iPhone recharge l'adresse courante dans un nouvel onglet */
+    if(j&&(location.hash||q!==j)){u=new URL(location.href);u.hash='';u.searchParams.set('wj',j);history.replaceState(history.state,'',u.pathname+u.search);}}catch(e){}
+  var memo=[];try{memo.push(window.sessionStorage);}catch(e){}try{memo.push(window.localStorage);}catch(e){}
+  if(j){memo.forEach(function(m){try{m.setItem('dzo.wj',JSON.stringify({j:j,t:Date.now()}));}catch(e){}});}
+  else memo.forEach(function(m){try{var o=JSON.parse(m.getItem('dzo.wj')||'null');if(!j&&o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<600000)j=o.j;}catch(e){}});
   return{jeton:j,etat:j?'charge':'invalide',message:'',msg:'',court:'',t0:Date.now(),copie:false};})();
 /* 0.11 : ?lang=<fr|de|it|es|en> (pages de partage) : langue du jeu tant que le joueur n'en a pas choisi une */
 var LANG_URL=langueDe(params.get('lang'));
@@ -15144,7 +15146,7 @@ function chargerMessageSigne(){
 /* le lien de cette page (jeton compris, qui n'est plus dans l'adresse) : à coller dans le navigateur du wallet */
 function copierLienPage(){
   var s=WSIGNE;if(!s||!s.jeton)return;
-  var u=new URL(location.origin+location.pathname+location.search);u.searchParams.set('wj',s.jeton);u.searchParams.set('_needChain','sol');
+  var u=new URL(location.origin+location.pathname+location.search);u.searchParams.delete('v');u.searchParams.set('wj',s.jeton);u.searchParams.set('_needChain','sol');
   copierTexte(u.toString(),function(ok){s.copie=ok;});
 }
 function signerPage(){
@@ -15152,7 +15154,7 @@ function signerPage(){
   s.etat='envoi';s.msg='';
   signerAvecWallet(fw,s.message,s.jeton,function(err,court,code){
     if(err){s.etat=code==='signature_invalide'||code==='annule'?'pret':'erreur';s.msg=err;return;}
-    s.etat='fait';s.court=court;try{window.sessionStorage.removeItem('dzo.wj');}catch(e){}son('nouvelle');});
+    s.etat='fait';s.court=court;try{window.sessionStorage.removeItem('dzo.wj');}catch(e){}try{window.localStorage.removeItem('dzo.wj');}catch(e){}son('nouvelle');});
 }
 /* compte Telegram que la signature va relier : bien visible, en texte brut, avec la consigne d'arrêt */
 function texteCompteTg(c){
