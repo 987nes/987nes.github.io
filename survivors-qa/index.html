@@ -92,7 +92,7 @@ var EV_PARI=41,EV_CERCLE=42;
 var EV_TOUR=44;
 var M_CARTE=1,M_VOTE=2;
 var R_FONDUE=0,R_AIRDROP=1,R_BOUGIE=2,R_COFFRE=3;
-var B_MEUTE=0,B_BULL=1,B_DEV=2,B_LIQ=3,B_PAUSE=4,B_ELITE=5,B_CLOTURE=6;
+var B_MEUTE=0,B_BULL=1,B_DEV=2,B_LIQ=3,B_PAUSE=4,B_ELITE=5,B_CLOTURE=6,B_CORTEGE=7;
 
 /* Table de sinus arrondie au millionième : aucune fonction transcendante, nulle part dans la simulation.
    0.6 : la table elle-même est calculée par une série de Taylor (+ − × ÷ seulement, résultats identiques sur tous les
@@ -324,6 +324,11 @@ function jeuDeVille(P){
         if(HAB_CHAMPS.indexOf(f)<0||!o[f]||typeof o[f]!=='object'||Array.isArray(o[f])){err.push('jeu : champ d\'habillage inconnu ou mal formé');continue;}
         for(l in o[f])if(Object.prototype.hasOwnProperty.call(o[f],l)&&(HAB_LANGUES.indexOf(l)<0||typeof o[f][l]!=='string'||!o[f][l].length||o[f][l].length>120))err.push('jeu : texte d\'habillage mal formé');
         if(typeof o[f].fr!=='string')err.push('jeu : texte d\'habillage sans français');}}}
+  /* cortège (Dom, 30.11.2026 : Paris, « tu arrives dans une rue, il y a des centaines d'ennemis ») : règle propre à la ville */
+  c=J.cortege;
+  if(c!==undefined&&c!==null){
+    if(typeof c!=='object'||Array.isArray(c)||!Array.isArray(c.pas)||c.pas.length<1||c.pas.length>4||c.nb!==(c.nb|0)||c.nb<10||c.nb>120)err.push('jeu : cortège mal formé');
+    else for(i=0;i<c.pas.length;i++)if(c.pas[i]!==(c.pas[i]|0)||c.pas[i]<600||c.pas[i]>=DUREE)err.push('jeu : pas de cortège hors de la partie');}
   return{ok:change?ok:null,err:err};
 }
 /* XP du niveau n à n+1 : partie entière de 2 + 3n + 0,4n² (en entiers), × 1,5 dès le niveau 6 (hordes plus denses). */
@@ -1841,8 +1846,14 @@ function chrono(n){
     case DUREE:cloturer();break;   /* 0.14 : la partie continue */
     case MAXPAS:S.fini=1;S.plafond=1;ev(EV_FIN,1);break;   /* 0.14 : fin technique à 30:00, sans bonus */
   }
+  if(M&&M.ville&&M.ville.jeu&&M.ville.jeu.cortege&&M.ville.jeu.cortege.pas.indexOf(n)>=0)cortege(M.ville.jeu.cortege);
   if(n>DUREE)prolonger(n);
 }
+/* Cortège : une colonne serrée de C.nb manifestants (6 de front, un toutou sur cinq), à 330 px de DZÔ, qui marche sur lui.
+   Seulement dans une ville dont le paquet le demande (jeu.cortege) : ailleurs, aucun tirage n'est consommé. */
+function cortege(C){var a=Math.floor(S.rApp()*NA),ux=cs(a),uy=sn(a),i,d,l;
+  for(i=0;i<C.nb;i++){d=330+Math.floor(i/6)*24;l=(i%6-2.5)*24;naitre(i%5===4?T_TOUTOU:T_GREN,S.px+ux*d-uy*l,S.py+uy*d+ux*l);}
+  ev(EV_BANDEAU,B_CORTEGE);}
 /* 0.14 : bougie de clôture, une fois : +30 par PV restant, +5 000 si le boss est déjà mort (sa mort plus tard ne donne que sa prime) */
 function cloturer(){var b=Math.floor(S.pv)*30+(S.bossTue?5000:0);S.victoire=1;S.scoreBonus+=b;S.bonusCloture=b;S.prol=1;ev(EV_BANDEAU,B_CLOTURE);ev(EV_PROL,0,b);
   /* le marché clôture : la Liquidation redescend à PROL.liq0 crans (elle remonte ensuite par paliers) ; si PROL.balai, la bougie balaie les ordinaires à l'écran */
@@ -2221,6 +2232,7 @@ LANGUES.fr={
 "x.jour":"Jour {0} que je défends Fribourg à la fondue. Qui fait mieux sur la horde du jour ?",
 "carte.tenu":"Tenu {0}  ·  {1} éliminés  ·  niveau {2}",
 "bandeau.meute":"LA MEUTE !",
+"bandeau.cortege":"MANIFESTATION !",
 "bandeau.bull":"BULL RUN !",
 "bandeau.dev":"LE DEV ANONYME A REJOINT LE GROUPE",
 "bandeau.liq":"LIQUIDATION",
@@ -3493,6 +3505,7 @@ LANGUES.de={
 "x.jour":"Tag {0}, an dem ich Fribourg mit Fondue verteidige. Wer ist besser in der Tageshorde?",
 "carte.tenu":"Durchgehalten {0}  ·  {1} besiegt  ·  Stufe {2}",
 "bandeau.meute":"DAS RUDEL!",
+"bandeau.cortege":"DEMO!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"DER ANONYME DEV IST DER GRUPPE BEIGETRETEN",
 "bandeau.liq":"LIQUIDATION",
@@ -4763,6 +4776,7 @@ LANGUES.it={
 "x.jour":"Giorno {0} che difendo Fribourg a colpi di fonduta. Chi fa meglio sull'orda del giorno?",
 "carte.tenu":"Resistito {0}  ·  {1} eliminati  ·  livello {2}",
 "bandeau.meute":"IL BRANCO!",
+"bandeau.cortege":"MANIFESTAZIONE!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"IL DEV ANONIMO È ENTRATO NEL GRUPPO",
 "bandeau.liq":"LIQUIDAZIONE",
@@ -6034,6 +6048,7 @@ LANGUES.es={
 "x.jour":"Día {0} defendiendo Fribourg con fondue. ¿Quién da más en la horda del día?",
 "carte.tenu":"Aguantado {0}  ·  {1} eliminados  ·  nivel {2}",
 "bandeau.meute":"¡LA JAURÍA!",
+"bandeau.cortege":"¡MANIFESTACIÓN!",
 "bandeau.bull":"¡BULL RUN!",
 "bandeau.dev":"EL DEV ANÓNIMO SE HA UNIDO AL GRUPO",
 "bandeau.liq":"LIQUIDACIÓN",
@@ -7304,6 +7319,7 @@ LANGUES.en={
 "x.jour":"Day {0} of defending Fribourg with fondue. Who can beat me on the daily horde?",
 "carte.tenu":"Held {0}  ·  {1} kills  ·  level {2}",
 "bandeau.meute":"THE PACK!",
+"bandeau.cortege":"PROTEST MARCH!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"THE ANONYMOUS DEV JOINED THE GROUP",
 "bandeau.liq":"LIQUIDATION",
@@ -8332,7 +8348,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-qa7';
+var VERSION='0.26.2-qa8';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -9656,7 +9672,7 @@ function construireSprites(){THEME_ORIG=null;
   SPR.bordRouge=(function(){var c=toile(180,320),g=c.getContext('2d'),gr=g.createRadialGradient(90,160,70,90,160,200);gr.addColorStop(0,'rgba(255,59,92,0)');gr.addColorStop(1,'rgba(255,59,92,0.85)');g.fillStyle=gr;g.fillRect(0,0,180,320);return c;})();
   construireBornes();   /* 0.11 : oratoire du pari, rond de sciure, leurs icônes */
   /* thèmes par ville : les sprites d'origine sont gardés, puis la ville courante est habillée */
-  THEME_ORIG={fondue:SPR.fondue,caquelon:SPR.caquelon,bombe:SPR.bombe,jambon:SPR.jambon,meringue:SPR.tresors[I_TRES.meringue]};THEME_CACHE={};
+  THEME_ORIG={fondue:SPR.fondue,caquelon:SPR.caquelon,bombe:SPR.bombe,jambon:SPR.jambon,meringue:SPR.tresors[I_TRES.meringue],ennV:SPR.ennV.map(function(a){return a.slice();}),ennVB:SPR.ennVB.map(function(a){return a.slice();}),ennSV:SPR.ennSV.map(function(a){return a.slice();})};THEME_CACHE={};
   if(typeof MW!=='undefined'&&MW&&MW.ville)habillerArmes(MW.ville);
 }
 function chiffres(px,coul){
@@ -9891,7 +9907,7 @@ function viderEffets(){crT.fill(0);coT.fill(0);repasT=9;pluie.length=0;pN=0;nbT.
 function secouer(v){trauma=Math.min(1,trauma+v);}
 
 /* ---------- événements de la simulation ---------- */
-var TXT_BANDEAU=['bandeau.meute','bandeau.bull','bandeau.dev','bandeau.liq','bandeau.pause','bandeau.elite','bandeau.cloture'];
+var TXT_BANDEAU=['bandeau.meute','bandeau.bull','bandeau.dev','bandeau.liq','bandeau.pause','bandeau.elite','bandeau.cloture','bandeau.cortege'];
 function traiterEv(){
   var v=S.ev,n=S.evN,i,o,t,x,y,k,nNb=0;
   budgetPart=70;
@@ -10234,10 +10250,50 @@ var THEMES={
     'vote.tampon1':thL('PARIS','PARIS','PARIGI','PARÍS','PARIS'),
     'vote.493.refus':thL('Malheureusement, le Président en a décidé autrement.','Leider hat der Präsident anders entschieden.','Purtroppo il Presidente ha deciso diversamente.','Por desgracia, el Presidente ha decidido otra cosa.','Unfortunately, the President has decided otherwise.')}}}
 };
+/* DÉGUISEMENTS DES ENNEMIS (Dom, 30.11.2026 : « des ennemis spécifiques pour cette carte », « déguisement pendant des fêtes »).
+   Un déguisement se pose PAR-DESSUS le dessin de Fribourg : l'ennemi garde son comportement, sa taille et sa zone de contact.
+   Chaque fonction dessine dans la boîte du corps de l'ennemi, ramenée à 100 x 100 (0,0 = coin haut gauche du corps) ;
+   « sur » : parties peintes seulement sur le corps (gilet, écharpe) ; « d » : accessoires par-dessus (chapeau, pancarte). */
+var COSTUMES={
+  gilet:{sur:function(g){g.fillStyle='#F4E409';g.fillRect(-5,44,110,50);g.fillStyle='#C9CED6';g.fillRect(-5,58,110,7);g.fillRect(-5,76,110,7);
+      g.fillStyle='rgba(60,50,0,0.55)';g.beginPath();g.moveTo(40,44);g.lineTo(50,60);g.lineTo(60,44);g.closePath();g.fill();g.fillRect(49,60,2,34);}},
+  pancarte:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(84,70);g.lineTo(92,-4);g.stroke();
+      g.save();g.translate(92,-22);g.rotate(0.12);g.beginPath();rrect(g,-30,-20,60,36,4);thF(g,'#FFFDF2','#2A1608',2.4);
+      g.fillStyle='#E3001B';g.fillRect(-3,-14,6,15);g.beginPath();g.arc(0,8,3.4,0,6.2832);g.fill();g.restore();}},
+  drapeau:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(16,72);g.lineTo(8,-30);g.stroke();
+      g.beginPath();g.moveTo(9,-30);g.quadraticCurveTo(30,-40,48,-28);g.quadraticCurveTo(62,-20,74,-26);g.lineTo(72,2);g.quadraticCurveTo(60,8,46,0);g.quadraticCurveTo(28,-10,11,-2);g.closePath();thF(g,'#E3001B','#5A0008',2.2);}},
+  crs:{d:function(g){g.beginPath();g.moveTo(14,26);g.quadraticCurveTo(14,-14,50,-14);g.quadraticCurveTo(86,-14,86,26);g.closePath();thF(g,'#1F2A44','#0A0F1E',2.6);
+      g.fillStyle='#E9C46A';g.fillRect(44,-12,12,5);
+      g.beginPath();rrect(g,16,18,68,16,5);g.fillStyle='rgba(170,215,255,0.5)';g.fill();g.strokeStyle='#0A0F1E';g.lineWidth=2;g.stroke();
+      g.beginPath();rrect(g,58,40,50,62,9);g.fillStyle='rgba(200,230,255,0.42)';g.fill();g.strokeStyle='rgba(20,30,60,0.85)';g.lineWidth=2.6;g.stroke();
+      g.fillStyle='rgba(20,30,60,0.7)';g.fillRect(62,66,42,6);}},
+  megaphone:{
+    d:function(g){g.beginPath();g.moveTo(66,44);g.lineTo(104,24);g.lineTo(104,70);g.lineTo(66,56);g.closePath();thF(g,'#F4F1EA','#2A1608',2.4);
+      g.beginPath();rrect(g,56,43,12,14,3);thF(g,'#E3001B','#2A1608',2.2);g.beginPath();ell(g,104,47,5,23);thF(g,'#E3001B','#2A1608',2.2);
+      g.strokeStyle='#FFD86B';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(114,34);g.lineTo(122,28);g.moveTo(116,47);g.lineTo(126,47);g.moveTo(114,60);g.lineTo(122,66);g.stroke();}},
+  echarpe:{sur:function(g){g.save();g.translate(50,56);g.rotate(-0.6);g.fillStyle='#1F4FB5';g.fillRect(-90,-11,180,8);g.fillStyle='#FFFFFF';g.fillRect(-90,-3,180,8);g.fillStyle='#E3001B';g.fillRect(-90,5,180,8);
+      g.strokeStyle='rgba(20,20,40,0.6)';g.lineWidth=1.6;g.strokeRect(-90,-11,180,24);g.restore();},
+    d:function(g){g.beginPath();g.arc(30,74,7,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  beret:{d:function(g){g.beginPath();ell(g,48,2,36,13,-0.12);thF(g,'#22203A','#0A0A18',2.4);g.strokeStyle='#0A0A18';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(50,-10);g.lineTo(53,-17);g.stroke();
+      g.strokeStyle='rgba(255,255,255,0.25)';g.lineWidth=2;g.beginPath();g.moveTo(26,-2);g.quadraticCurveTo(40,-8,56,-6);g.stroke();}},
+  noel:{d:function(g){g.beginPath();g.moveTo(20,12);g.quadraticCurveTo(40,-34,84,-30);g.quadraticCurveTo(92,-12,80,12);g.closePath();thF(g,'#E3001B','#5A0008',2.4);
+      g.beginPath();rrect(g,14,5,72,13,6);thF(g,'#FFFFFF','#8A8FA0',2);g.beginPath();g.arc(88,-30,9,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',2);}},
+  sorciere:{d:function(g){g.beginPath();g.moveTo(26,6);g.lineTo(54,-52);g.quadraticCurveTo(66,-42,60,-34);g.lineTo(74,6);g.closePath();thF(g,'#2A1E3C','#0A0614',2.4);
+      g.beginPath();ell(g,50,8,46,9);thF(g,'#2A1E3C','#0A0614',2.4);g.fillStyle='#FF8A1E';g.fillRect(31,-6,39,7);g.fillStyle='#FFD86B';g.fillRect(45,-7,10,9);g.fillStyle='#2A1E3C';g.fillRect(48,-4.5,4,4);}},
+  pelerin:{d:function(g){g.beginPath();g.moveTo(30,6);g.lineTo(34,-32);g.lineTo(66,-32);g.lineTo(70,6);g.closePath();thF(g,'#1C1A22','#000000',2.4);
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}}
+};
+/* les ennemis qu'on peut déguiser (le chat à chapeau et sa coiffe, les piécettes et la bulle gardent leur dessin) */
+var ENN_COSTUMES=['grenouille','toutou','clown','pingouin','vendeur','baleine','boss'];
+(function(){var i,k,o;for(i=0;i<ENN_COSTUMES.length;i++){o={};for(k in COSTUMES)o[k]={c:COSTUMES[k]};THEMES['ennemi.'+ENN_COSTUMES[i]]=o;}})();
+/* FÊTES : un déguisement posé sur tous les ennemis déguisables, dans toutes les villes, entre deux dates (mois-jour, bornes comprises).
+   Le serveur dit laquelle est en cours (/api/sante, « fete », réglable dans la console) ; sans lui, le calendrier de l'appareil. */
+var FETES={halloween:{du:'10-24',au:'11-01',costume:'sorciere'},thanksgiving:{du:'11-20',au:'11-28',costume:'pelerin'},noel:{du:'12-01',au:'12-26',costume:'noel'}};
+function feteDuJour(d){var k,j=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);for(k in FETES)if(j>=FETES[k].du&&j<=FETES[k].au)return k;return'';}
 var THEMES_DEFAUT={
   'new-york':{'sol.fondue':'hamburger','arme.caquelon':'bretzel','arme.jambon':'hotdog','tresor.meringue':'donut'},
   'playa-del-carmen':{'sol.fondue':'tacos','arme.caquelon':'sombrero','arme.jambon':'burrito','arme.bombe':'piment','tresor.meringue':'churros'},
-  'paris':{'sol.fondue':'croissant','arme.jambon':'baguette','tresor.meringue':'macaron','vote':'493'},
+  'paris':{'sol.fondue':'croissant','arme.jambon':'baguette','tresor.meringue':'macaron','vote':'493','ennemi.grenouille':'gilet','ennemi.toutou':'pancarte','ennemi.clown':'echarpe','ennemi.pingouin':'crs','ennemi.vendeur':'megaphone','ennemi.baleine':'drapeau'},
   'ottawa':{'sol.fondue':'poutine'}
 };
 /*THEMES-FIN*/
@@ -10248,11 +10304,24 @@ function themeDe(P){
   for(i=0;i<L.length;i++)if(L[i]&&L[i].id===id&&L[i].theme&&typeof L[i].theme==='object')return L[i].theme;
   return THEMES_DEFAUT[id]||{};
 }
+function feteActive(){var f=typeof NET!=='undefined'&&NET&&typeof NET.fete==='string'?NET.fete:feteDuJour(new Date());return FETES[f]?f:'';}
+/* le sprite d'un ennemi avec ses déguisements : toile agrandie (un chapeau dépasse), même ancrage au sol */
+function costumer(s,L){
+  var W=s.c.width,H=s.c.height,px=Math.round(W*0.45),py=Math.round(H*0.45),c=toile(W+2*px,H+2*py),g=c.getContext('2d'),t=toile(W,H),tg=t.getContext('2d'),d,x,y,x0=W,y0=H,x1=-1,y1=-1,i,bw,bh,k=s.w/W;
+  d=s.c.getContext('2d').getImageData(0,0,W,H).data;
+  for(y=0;y<H;y+=2)for(x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x1<0)return s;bw=(x1-x0+1)/100;bh=(y1-y0+1)/100;
+  tg.drawImage(s.c,0,0);tg.globalCompositeOperation='source-atop';tg.translate(x0,y0);tg.scale(bw,bh);
+  for(i=0;i<L.length;i++)if(L[i].sur){tg.save();L[i].sur(tg);tg.restore();}
+  g.drawImage(t,px,py);g.translate(px+x0,py+y0);g.scale(bw,bh);
+  for(i=0;i<L.length;i++)if(L[i].d){g.save();L[i].d(g);g.restore();}
+  return{c:c,w:c.width*k,h:c.height*k,ax:s.ax+px*k,ay:s.ay+py*k};
+}
 function themeVar(th,el){var v=th[el],E=THEMES[el];return typeof v==='string'&&E&&Object.prototype.hasOwnProperty.call(E,v)?E[v]:null;}
 function themeSpr(el,th,forme,f){var V=themeVar(th,el),c;if(!V||!V.d)return null;c=el+':'+th[el]+':'+forme;return THEME_CACHE[c]||(THEME_CACHE[c]=f(V.d));}
 /* appelé par habillerArmes (changement de ville, nouvelle liste du serveur) et à la fin de construireSprites */
 function appliquerTheme(P){
-  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2);THEME_ACTIF=th;
+  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;
   for(el in THEMES){V=themeVar(th,el);if(V&&V.t)for(k in V.t){if(!HABT)HABT={};HABT[k]=V.t[k];}}
   if(!O)return;
   SPR.fondue=themeSpr('sol.fondue',th,'sol',function(d){return sprite(36,34,17,30,function(g){g.translate(2,2);d(g);});})||O.fondue;
@@ -10263,6 +10332,15 @@ function appliquerTheme(P){
   s=themeSpr('arme.caquelon',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.scale(2,2);d(g);},r2);});if(s)SPR.icoArme[I_ARME.caquelon]=s;
   s=themeSpr('arme.bombe',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.scale(2,2);d(g);},r2);});if(s)SPR.icoArme[I_ARME.bombe]=s;
   s=themeSpr('arme.jambon',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.translate(32,38);g.rotate(-0.65);g.translate(-32,-38);d(g);},r2);});if(s)SPR.icoArme[I_ARME.jambon]=s;
+  /* ennemis : déguisement de la ville, puis celui de la fête en cours par-dessus */
+  for(t=0;t<ENN.length;t++){cle=ENN[t].cle;if(ENN_COSTUMES.indexOf(cle)<0)continue;L=[];cc='';
+    V=themeVar(th,'ennemi.'+cle);if(V&&V.c){L.push(V.c);cc+=th['ennemi.'+cle];}
+    if(fe&&COSTUMES[FETES[fe].costume]&&COSTUMES[FETES[fe].costume]!==(V&&V.c)){L.push(COSTUMES[FETES[fe].costume]);cc+='+'+fe;}
+    for(v2=0;v2<O.ennV[t].length;v2++){
+      if(!L.length){SPR.ennV[t][v2]=O.ennV[t][v2];SPR.ennVB[t][v2]=O.ennVB[t][v2];SPR.ennSV[t][v2]=O.ennSV[t][v2];continue;}
+      k='enn:'+t+':'+v2+':'+cc;cv=THEME_CACHE[k]||(THEME_CACHE[k]=(function(o,L){var n=costumer(o,L);return[n,teinter(n,'#FFFFFF'),assombrir(n,0.35)];})(O.ennV[t][v2],L));
+      SPR.ennV[t][v2]=cv[0];SPR.ennVB[t][v2]=cv[1];SPR.ennSV[t][v2]=cv[2];}
+    SPR.enn[t]=SPR.ennV[t][0];SPR.ennB[t]=SPR.ennVB[t][0];SPR.ennS[t]=SPR.ennSV[t][0];}
 }
 /* textes et icônes des armes selon la ville (le paquet a déjà été contrôlé par la simulation : jeuDeVille) */
 function habillerArmes(P){
@@ -13774,10 +13852,10 @@ function visiteOuverture(){var r='',tg=0;try{r=document.referrer?new URL(documen
   try{tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?1:0;}catch(e){}
   visite('o',{ref:String(r).slice(0,80),l:String(navigator.language||'').slice(0,12),w:screen.width|0,h:screen.height|0,tg:tg});}
 function chargerVilles(){if(NET.villesVol)return;NET.villesVol=true;
-  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
+  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
 function sante(){
   return apiAppel('GET','/api/sante').then(function(r){NET.majT=Date.now();NET.etat=r.statut===200?'ok':'hors';
-    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
+    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
       if(typeof r.json.maintenant==='number'&&!connecte())NET.decalage=r.json.maintenant-Date.now();appliquerConcours(r.json);}return r;});
 }
 /* ---- 0.8 : concours ----
@@ -17501,6 +17579,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa7 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa8 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
