@@ -9,13 +9,13 @@
 <meta property="og:description" content="DZÔ Survivors — the 987NES arcade game. Survive the memecoin hordes in the old town of Fribourg. 987NES, the Swiss memecoin on Solana.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://987nes.com/survivors/">
-<meta property="og:image" content="https://987nes.com/survivors/assets/miniature.jpg">
+<meta property="og:image" content="https://987nes.com/survivors/assets/miniature.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DZÔ Survivors">
 <meta name="twitter:description" content="DZÔ Survivors — the 987NES arcade game. Survive the memecoin hordes in the old town of Fribourg. 987NES, the Swiss memecoin on Solana.">
-<meta name="twitter:image" content="https://987nes.com/survivors/assets/miniature.jpg">
+<meta name="twitter:image" content="https://987nes.com/survivors/assets/miniature.jpg?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icone.png">
 <link rel="apple-touch-icon" href="assets/icone.png">
 <script data-role="config">
@@ -92,7 +92,7 @@ var EV_PARI=41,EV_CERCLE=42;
 var EV_TOUR=44;
 var M_CARTE=1,M_VOTE=2;
 var R_FONDUE=0,R_AIRDROP=1,R_BOUGIE=2,R_COFFRE=3;
-var B_MEUTE=0,B_BULL=1,B_DEV=2,B_LIQ=3,B_PAUSE=4,B_ELITE=5,B_CLOTURE=6;
+var B_MEUTE=0,B_BULL=1,B_DEV=2,B_LIQ=3,B_PAUSE=4,B_ELITE=5,B_CLOTURE=6,B_CORTEGE=7;
 
 /* Table de sinus arrondie au millionième : aucune fonction transcendante, nulle part dans la simulation.
    0.6 : la table elle-même est calculée par une série de Taylor (+ − × ÷ seulement, résultats identiques sur tous les
@@ -324,6 +324,11 @@ function jeuDeVille(P){
         if(HAB_CHAMPS.indexOf(f)<0||!o[f]||typeof o[f]!=='object'||Array.isArray(o[f])){err.push('jeu : champ d\'habillage inconnu ou mal formé');continue;}
         for(l in o[f])if(Object.prototype.hasOwnProperty.call(o[f],l)&&(HAB_LANGUES.indexOf(l)<0||typeof o[f][l]!=='string'||!o[f][l].length||o[f][l].length>120))err.push('jeu : texte d\'habillage mal formé');
         if(typeof o[f].fr!=='string')err.push('jeu : texte d\'habillage sans français');}}}
+  /* cortège (Dom, 30.11.2026 : Paris, « tu arrives dans une rue, il y a des centaines d'ennemis ») : règle propre à la ville */
+  c=J.cortege;
+  if(c!==undefined&&c!==null){
+    if(typeof c!=='object'||Array.isArray(c)||!Array.isArray(c.pas)||c.pas.length<1||c.pas.length>4||c.nb!==(c.nb|0)||c.nb<10||c.nb>120)err.push('jeu : cortège mal formé');
+    else for(i=0;i<c.pas.length;i++)if(c.pas[i]!==(c.pas[i]|0)||c.pas[i]<600||c.pas[i]>=DUREE)err.push('jeu : pas de cortège hors de la partie');}
   return{ok:change?ok:null,err:err};
 }
 /* XP du niveau n à n+1 : partie entière de 2 + 3n + 0,4n² (en entiers), × 1,5 dès le niveau 6 (hordes plus denses). */
@@ -390,7 +395,7 @@ function creer(graine,tab,ville){
   s.rApp=mulberry32(melange(graine,11));s.rCar=mulberry32(melange(graine,22));s.rBut=mulberry32(melange(graine,33));s.rCbt=mulberry32(melange(graine,44));
   s.n=0;s.fini=0;s.victoire=0;s.modal=0;s.tueur=-1;s.tueurV=0;s.xpTot=0;   /* 46.177 : XP ramassée au total (poletzes) */
   s.decret=decretDe(graine);s.dec=DECRETS[s.decret];s.sur=new Int32Array(SURCHARGES.length);s.nEvo=0;s.ouv=0;s.sansCoup=0;s.bonusSC=0;s.degMult=1;s.vitDec=s.dec.vitEnn||1;s.dist=0;s.bFuiteT=0;
-  s.px=0;s.py=0;s.opx=0;s.opy=0;s.dx=1;s.dy=0;s.face=1;s.marche=0;s.jkx=0;s.jky=0;s.dir=0;
+  s.px=0;s.py=0;s.opx=0;s.opy=0;s.dx=1;s.dy=0;s.face=1;s.marche=0;s.jkx=0;s.jky=0;s.lx=0;s.ly=0;s.dir=0;
   s.pv=100;s.pvMax=100;s.inv=0;s.vit=120;s.regen=0;s.rayonRam=32;
   s.niveau=1;s.xp=0;s.xpSuiv=XPT[1];s.attente=0;s.relances=1;
   s.armes=tableau(4,function(){return{id:-1,niv:0,evo:0,cd:0,t:0,actif:0,deg:0,cdMax:0,r:0,nb:0,perce:0,portee:0,pousse:0,duree:0,lent:0,repos:0,arc:0,peur:0,rebonds:0};});s.nA=0;
@@ -869,28 +874,50 @@ function placeLibre(x,y,r){
 /* Diagnostic (tests) : 0 libre, 1 dans un obstacle, 2 dans l'eau. */
 function chevauche(st,x,y,r){lier(st);if(heurter(x,y,r-0.5,0))return 1;return dansEau(x,y)?2:0;}
 /* ---- champ de flux : distances depuis DZÔ sur 36 × 36 cellules de 32, l'eau coûte 2,5 fois plus ---- */
-var FN=36,FNN=FN*FN,FD=new Uint16Array(FNN),FDIR=new Int8Array(FNN),FB=new Uint8Array(FNN),FWt=new Uint8Array(FNN),FQc=new Int16Array(FNN*8+16),FQn=new Int32Array(FNN*8+16),FQh=new Int32Array(64),ffc0=0,ffr0=0;
+var FN=36,FNN=FN*FN,FD=new Uint16Array(FNN),FDIR=new Int8Array(FNN),FB=new Uint8Array(FNN),FWt=new Uint8Array(FNN),FQc=new Int16Array(FNN*8+16),FQn=new Int32Array(FNN*8+16),FQh=new Int32Array(64),ffc0=0,ffr0=0,ffx0=0,ffy0=0;
+/* 0.26.2 (audit 46.188, cachettes 46.133) : DZÔ dans une fente ou une cour que la grille de 32 px croit fermée. Le flux ne sortait
+   pas de sa case : aucun ennemi ne recevait de direction, tous butaient sur les murs et DZÔ était intouchable. Quand le flux
+   atteint moins de FLUX_POCHE cases, il est refait en comptant comme franchissables les cases bloquées où un ennemi (rayon
+   FLUX_R) tient réellement, sans la règle des coins : les ennemis reçoivent un chemin par la fente. Hors d'une poche, rien ne change. */
+var FLUX_POCHE=40,FLUX_R=10,FLUX_TRAVERSE=320,FPOCHE=0;
+/* FPOCHE : DZÔ est dans une poche (le flux normal ne sort pas de sa case). Tant qu'il y reste, les ennemis à moins de FLUX_TRAVERSE px
+   vont droit sur lui SANS collision avec les murs : une fente où lui seul se faufile ne protège plus personne (essai des cachettes,
+   New York : ruelle en diagonale de 24 px, aucun coup en cinq minutes). Dès qu'il en sort, les ennemis sont remis hors des murs. */
 var D8X=[1,0.70710678,0,-0.70710678,-1,-0.70710678,0,0.70710678],D8Y=[0,0.70710678,1,0.70710678,0,-0.70710678,-1,-0.70710678],O8I=[1,1,0,-1,-1,-1,0,1],O8J=[0,1,1,1,0,-1,-1,-1];
 function flux(){
-  var i,j,c,t,tc0,tr0,np=0,pend=0,d=0,b,node,nx_,k,ni,nj,n,cost,nd,best,bd;
-  ffc0=Math.floor(S.px/CL)-18;ffr0=Math.floor(S.py/CL)-18;
-  tc0=((ffc0+M.ofu/CL)%NCL+NCL)%NCL;tr0=((ffr0+M.ofv/CL)%NCL+NCL)%NCL;
+  var i,j,c,t,tc0,tr0,np=0,pend=0,d=0,b,node,nx_,k,ni,nj,n,cost,nd,best,bd,passe,poche=0,ouv,qx,qy;
+  /* 0.26.2 (audit 46.188) : la fenêtre est calée sur les cases du MONDE. En ville, le départ (M.ofu, M.ofv) n'est pas un multiple de
+     32 px : l'ancien calcul (cases du joueur + M.ofu/CL) tombait entre deux cases, lisait M.blk hors grille et ne voyait AUCUN mur ;
+     les ennemis fonçaient tout droit et restaient coincés derrière les bâtiments. ffx0, ffy0 : coin de la fenêtre, repère du joueur.
+     Ancienne carte (départ multiple de 32) : mêmes cases qu'avant, rien ne change. */
+  ffc0=Math.floor((S.px+M.ofu)/CL)-18;ffr0=Math.floor((S.py+M.ofv)/CL)-18;ffx0=ffc0*CL-M.ofu;ffy0=ffr0*CL-M.ofv;
+  tc0=(ffc0%NCL+NCL)%NCL;tr0=(ffr0%NCL+NCL)%NCL;
   for(j=0;j<FN;j++){t=((tr0+j)%NCL)*NCL;for(i=0;i<FN;i++){c=t+(tc0+i)%NCL;FB[j*FN+i]=M.blk[c];FWt[j*FN+i]=M.wat[c];}}
   FD.fill(65535);FQh.fill(-1);
   c=18*FN+18;FD[c]=0;FQc[0]=c;FQn[0]=-1;FQh[0]=0;np=1;pend=1;
+  for(passe=0;passe<2;passe++){
   while(pend>0&&d<65000){
     b=d&63;node=FQh[b];FQh[b]=-1;
     while(node>=0){c=FQc[node];nx_=FQn[node];pend--;
       if(FD[c]===d){i=c%FN;j=(c-i)/FN;
         for(k=0;k<8;k++){ni=i+O8I[k];nj=j+O8J[k];if(ni<0||nj<0||ni>=FN||nj>=FN)continue;n=nj*FN+ni;if(FB[n])continue;
-          if(k&1){if(FB[j*FN+ni]||FB[nj*FN+i])continue;cost=FWt[n]?35:14;}else cost=FWt[n]?25:10;
+          if(k&1){if(!poche&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;cost=FWt[n]?35:14;}else cost=FWt[n]?25:10;
           nd=d+cost;if(nd<FD[n]){FD[n]=nd;FQc[np]=n;FQn[np]=FQh[nd&63];FQh[nd&63]=np;np++;pend++;}}}
       node=nx_;}
     d++;
   }
+  if(!passe)FPOCHE=np<FLUX_POCHE?1:0;
+  if(passe||np>=FLUX_POCHE)break;
+  /* poche : les cases dites bloquées où un ennemi tient pourtant (au centre ou à 8 px) deviennent franchissables, et le flux est refait */
+  ouv=0;
+  for(j=0;j<FN;j++)for(i=0;i<FN;i++){c=j*FN+i;if(!FB[c])continue;qx=ffx0+i*CL+CL/2;qy=ffy0+j*CL+CL/2;
+    if(!heurter(qx,qy,FLUX_R,0)||!heurter(qx-8,qy,FLUX_R,0)||!heurter(qx+8,qy,FLUX_R,0)||!heurter(qx,qy-8,FLUX_R,0)||!heurter(qx,qy+8,FLUX_R,0)){FB[c]=0;ouv++;}}
+  if(!ouv)break;
+  poche=1;FD.fill(65535);FQh.fill(-1);c=18*FN+18;FD[c]=0;FQc[0]=c;FQn[0]=-1;FQh[0]=0;np=1;pend=1;d=0;
+  }
   for(c=0;c<FNN;c++){i=c%FN;j=(c-i)/FN;best=-1;bd=FD[c];
     for(k=0;k<8;k++){ni=i+O8I[k];nj=j+O8J[k];if(ni<0||nj<0||ni>=FN||nj>=FN)continue;n=nj*FN+ni;
-      if((k&1)&&!FB[c]&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;if(FD[n]<bd){bd=FD[n];best=k;}}
+      if((k&1)&&!poche&&!FB[c]&&(FB[j*FN+ni]||FB[nj*FN+i]))continue;if(FD[n]<bd){bd=FD[n];best=k;}}
     FDIR[c]=best;}
 }
 /* ---- funiculaire : position de la cabine, fonction pure du temps ---- */
@@ -1419,7 +1446,7 @@ function majEnnemis(n){
     /* 0.5 : près d'un mur ou de l'eau, on suit le champ de flux (contourner, préférer les ponts) ; la Sarine ralentit */
     if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);
       if(M.near[tc]){
-        if(d>40){gi=Math.floor(e.x/CL)-ffc0;gj=Math.floor(e.y/CL)-ffr0;
+        if(d>40&&!(FPOCHE&&d<FLUX_TRAVERSE)){gi=Math.floor((e.x-ffx0)/CL);gj=Math.floor((e.y-ffy0)/CL);
           if(gi>=0&&gj>=0&&gi<FN&&gj<FN){k=FDIR[gj*FN+gi];if(k>=0){sx=D8X[k]*0.8+nx*0.2;sy=D8Y[k]*0.8+ny*0.2;s=Math.sqrt(sx*sx+sy*sy);if(s>0.001){nx=sx/s;ny=sy/s;}}}}
         if(dansEau(e.x,e.y)){v*=EAU_LENT;fe=EAU_LENT;}
       }
@@ -1444,7 +1471,7 @@ function majEnnemis(n){
       }
     }
     /* 0.5 : les murs en dernier (glissement le long des bords) */
-    if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);if(M.cd[tc+1]>M.cd[tc]){heurter(e.x,e.y,e.r,0);e.x=CX;e.y=CY;}}
+    if(M&&!ENN[e.t].vole){tc=celT(e.x,e.y);if(M.cd[tc+1]>M.cd[tc]&&!(FPOCHE&&d<FLUX_TRAVERSE)){heurter(e.x,e.y,e.r,0);e.x=CX;e.y=CY;}}
     if(dx>1)e.face=1;else if(dx<-1)e.face=-1;
     if(e.deg>0&&S.inv<=0){cx=px-e.x;cy=py-e.y;rr=e.r+12;if(cx*cx+cy*cy<rr*rr)blesserJoueur(e.deg,e.t,e.v);}
   }
@@ -1819,8 +1846,14 @@ function chrono(n){
     case DUREE:cloturer();break;   /* 0.14 : la partie continue */
     case MAXPAS:S.fini=1;S.plafond=1;ev(EV_FIN,1);break;   /* 0.14 : fin technique à 30:00, sans bonus */
   }
+  if(M&&M.ville&&M.ville.jeu&&M.ville.jeu.cortege&&M.ville.jeu.cortege.pas.indexOf(n)>=0)cortege(M.ville.jeu.cortege);
   if(n>DUREE)prolonger(n);
 }
+/* Cortège : une colonne serrée de C.nb manifestants (6 de front, un toutou sur cinq), à 330 px de DZÔ, qui marche sur lui.
+   Seulement dans une ville dont le paquet le demande (jeu.cortege) : ailleurs, aucun tirage n'est consommé. */
+function cortege(C){var a=Math.floor(S.rApp()*NA),ux=cs(a),uy=sn(a),i,d,l;
+  for(i=0;i<C.nb;i++){d=330+Math.floor(i/6)*24;l=(i%6-2.5)*24;naitre(i%5===4?T_TOUTOU:T_GREN,S.px+ux*d-uy*l,S.py+uy*d+ux*l);}
+  ev(EV_BANDEAU,B_CORTEGE);}
 /* 0.14 : bougie de clôture, une fois : +30 par PV restant, +5 000 si le boss est déjà mort (sa mort plus tard ne donne que sa prime) */
 function cloturer(){var b=Math.floor(S.pv)*30+(S.bossTue?5000:0);S.victoire=1;S.scoreBonus+=b;S.bonusCloture=b;S.prol=1;ev(EV_BANDEAU,B_CLOTURE);ev(EV_PROL,0,b);
   /* le marché clôture : la Liquidation redescend à PROL.liq0 crans (elle remonte ensuite par paliers) ; si PROL.balai, la bougie balaie les ordinaires à l'écran */
@@ -1836,7 +1869,14 @@ function prolonger(n){
 }
 
 /* 0.5 : DZÔ glisse le long des murs (deux passes : coins et murs voisins). */
-function resoudreJoueur(){for(var k=0;k<2;k++){if(!heurter(S.px,S.py,11,1))break;S.px=CX;S.py=CY;}}
+/* 0.26.2 (audit 46.188) : S.lx, S.ly = dernier endroit où DZÔ était libre. Encore dans un mur après deux essais (recul de 20 px par
+   pas à travers une façade : vu à Lausanne, DZÔ restait figé dans le bâtiment jusqu'à la mort) : quatre essais de plus, puis retour
+   au dernier endroit libre. Tant que deux essais suffisent, les positions sont exactement celles d'avant. */
+function resoudreJoueur(){var k;
+  for(k=0;k<2;k++){if(!heurter(S.px,S.py,11,1)){S.lx=S.px;S.ly=S.py;return;}S.px=CX;S.py=CY;}
+  for(k=0;k<4;k++){if(!heurter(S.px,S.py,11,1)){S.lx=S.px;S.ly=S.py;return;}S.px=CX;S.py=CY;}
+  if(heurter(S.px,S.py,11,1)){S.px=S.lx;S.py=S.ly;S.jkx=0;S.jky=0;}
+}
 /* Un pas de simulation. dir : 0 = arrêt, 1 à 16 = direction (1 = droite, sens horaire à l'écran). */
 function pas(st,dir){
   lier(st);
@@ -2192,6 +2232,7 @@ LANGUES.fr={
 "x.jour":"Jour {0} que je défends Fribourg à la fondue. Qui fait mieux sur la horde du jour ?",
 "carte.tenu":"Tenu {0}  ·  {1} éliminés  ·  niveau {2}",
 "bandeau.meute":"LA MEUTE !",
+"bandeau.cortege":"MANIFESTATION !",
 "bandeau.bull":"BULL RUN !",
 "bandeau.dev":"LE DEV ANONYME A REJOINT LE GROUPE",
 "bandeau.liq":"LIQUIDATION",
@@ -2908,8 +2949,28 @@ LANGUES.fr={
 "cartes.seuil":"Prends {0} drapeaux à {1}",
 "cartes.reste":"Plus que {0}",
 "cartes.cnx":"Connecte-toi pour débloquer",
-"fin.carte":"Carte débloquée : {0}",
-"err.carte_verrouillee":"Carte verrouillée : prends {0} drapeaux à {1}.",
+"cartes.gagne":"Gagne {0} poletzes à {1}",
+"cartes.gagnes":"{0}/{1} gagnés",
+"cartes.gagnesOk":"✓ {0} poletzes gagnés",
+"cartes.manque":"Ton solde : {0}. Il t'en manque {1}.",
+"cartes.retard":"Les bonus de la boutique retardent la carte.",
+"cartes.debloquer":"DÉBLOQUER · {0}",
+"cartes.solde":"Solde : {0}",
+"cartes.avant":"Ouvre d'abord {0}",
+"cartes.bientot":"BIENTÔT",
+"cartes.bientotMsg":"{0} ouvre bientôt.",
+"cartes.prixDe":"{0} · {1} poletzes",
+"ca.titre":"Ouvrir {0} ?",
+"ca.ligne":"Prix : {0} · Solde : {1}",
+"ca.reste":"Il te restera {0} poletzes.",
+"ca.def":"Achat définitif, la carte reste à toi.",
+"ca.ok":"OUVRIR {0}",
+"ca.annuler":"Annuler",
+"ca.fait":"{0} est à toi.",
+"ca.solde":"Solde trop bas, réessaie.",
+"fin.carte":"{0} t'attend : {1} poletzes gagnés.",
+"err.carte_verrouillee":"{0} se débloque dans CARTES : {1} poletzes.",
+"err.carteAvant":"Ouvre d'abord {0}.",
 "titre.essaiConcours":"Essai {0}/{1} · concours",
 "titre.essaiHors":"Essai {0}/{1} · hors concours",
 "concours.resteCarte":"Carte {0} · fin dans {1} ▸",
@@ -3110,7 +3171,16 @@ LANGUES.fr={
 "niv.aideBitget":"Si Bitget demande de changer de portefeuille, touche Annuler.",
 "niv.signerFait":"C'est relié, retourne dans le jeu.",
 "niv.signerEnvoi":"Envoi de la signature…",
-"niv.signerLien":"Lien de signature invalide. Recommence depuis le jeu.",
+"niv.signerLien":"Ce lien n'est plus valable : il a déjà servi ou a expiré. Dans le jeu, rouvre « Relier mon wallet ».",
+"qr.titre":"Scanne avec ton téléphone",
+"qr.attente":"En attente de la signature sur ton téléphone…",
+"qr.compte":"Expire dans {0}",
+"qr.expire":"Code expiré",
+"qr.nouveau":"NOUVEAU CODE",
+"qr.reseau":"Connexion perdue, on réessaie…",
+"qr.aide":"Pas de wallet dans ce navigateur ? Installe l'extension Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Choisis ton wallet pour signer.",
+"tel.pasWallet":"Pas de wallet ? Installe Phantom, puis reviens sur cette page.",
 "niv.chargement":"Chargement…",
 "niv.finTouriste":"Touriste : partie hors classement",
 "niv.profilWallet":"WALLET SOLANA",
@@ -3437,6 +3507,7 @@ LANGUES.de={
 "x.jour":"Tag {0}, an dem ich Fribourg mit Fondue verteidige. Wer ist besser in der Tageshorde?",
 "carte.tenu":"Durchgehalten {0}  ·  {1} besiegt  ·  Stufe {2}",
 "bandeau.meute":"DAS RUDEL!",
+"bandeau.cortege":"DEMO!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"DER ANONYME DEV IST DER GRUPPE BEIGETRETEN",
 "bandeau.liq":"LIQUIDATION",
@@ -4151,8 +4222,28 @@ LANGUES.de={
 "cartes.seuil":"Hol {0} Fahnen in {1}",
 "cartes.reste":"Noch {0}",
 "cartes.cnx":"Melde dich an zum Freischalten",
-"fin.carte":"Karte freigeschaltet: {0}",
-"err.carte_verrouillee":"Karte gesperrt: hol {0} Fahnen in {1}.",
+"cartes.gagne":"Verdiene {0} Poletzes in {1}",
+"cartes.gagnes":"{0}/{1} verdient",
+"cartes.gagnesOk":"✓ {0} Poletzes verdient",
+"cartes.manque":"Dein Guthaben: {0}. Dir fehlen {1}.",
+"cartes.retard":"Boni aus dem Shop verzögern die Karte.",
+"cartes.debloquer":"FREISCHALTEN · {0}",
+"cartes.solde":"Guthaben: {0}",
+"cartes.avant":"Öffne zuerst {0}",
+"cartes.bientot":"BALD",
+"cartes.bientotMsg":"{0} öffnet bald.",
+"cartes.prixDe":"{0} · {1} Poletzes",
+"ca.titre":"{0} öffnen?",
+"ca.ligne":"Preis: {0} · Guthaben: {1}",
+"ca.reste":"Dir bleiben {0} Poletzes.",
+"ca.def":"Endgültiger Kauf, die Karte gehört dir.",
+"ca.ok":"{0} ÖFFNEN",
+"ca.annuler":"Abbrechen",
+"ca.fait":"{0} gehört dir.",
+"ca.solde":"Guthaben zu niedrig, versuch es nochmal.",
+"fin.carte":"{0} wartet: {1} Poletzes verdient.",
+"err.carte_verrouillee":"{0} schaltest du unter KARTEN frei: {1} Poletzes.",
+"err.carteAvant":"Öffne zuerst {0}.",
 "titre.essaiConcours":"Versuch {0}/{1} · Wettbewerb",
 "titre.essaiHors":"Versuch {0}/{1} · ohne Wertung",
 "concours.resteCarte":"Karte {0} · endet in {1} ▸",
@@ -4353,7 +4444,16 @@ LANGUES.de={
 "niv.aideBitget":"Wenn Bitget fragt, das Wallet zu wechseln, tippe auf Abbrechen.",
 "niv.signerFait":"Verbunden, geh zurück ins Spiel.",
 "niv.signerEnvoi":"Signatur wird gesendet…",
-"niv.signerLien":"Ungültiger Signaturlink. Starte im Spiel neu.",
+"niv.signerLien":"Dieser Link ist nicht mehr gültig: Er wurde schon benutzt oder ist abgelaufen. Öffne im Spiel erneut « Mein Wallet verbinden ».",
+"qr.titre":"Scanne mit deinem Handy",
+"qr.attente":"Warte auf die Signatur auf deinem Handy…",
+"qr.compte":"Läuft ab in {0}",
+"qr.expire":"Code abgelaufen",
+"qr.nouveau":"NEUER CODE",
+"qr.reseau":"Verbindung verloren, neuer Versuch…",
+"qr.aide":"Kein Wallet in diesem Browser? Installiere die Phantom-Erweiterung (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Wähle dein Wallet zum Signieren.",
+"tel.pasWallet":"Kein Wallet? Installiere Phantom und öffne diese Seite erneut.",
 "niv.chargement":"Wird geladen…",
 "niv.finTouriste":"Tourist: Runde ohne Rangliste",
 "niv.profilWallet":"SOLANA-WALLET",
@@ -4680,6 +4780,7 @@ LANGUES.it={
 "x.jour":"Giorno {0} che difendo Fribourg a colpi di fonduta. Chi fa meglio sull'orda del giorno?",
 "carte.tenu":"Resistito {0}  ·  {1} eliminati  ·  livello {2}",
 "bandeau.meute":"IL BRANCO!",
+"bandeau.cortege":"MANIFESTAZIONE!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"IL DEV ANONIMO È ENTRATO NEL GRUPPO",
 "bandeau.liq":"LIQUIDAZIONE",
@@ -5395,8 +5496,28 @@ LANGUES.it={
 "cartes.seuil":"Prendi {0} bandiere a {1}",
 "cartes.reste":"Ancora {0}",
 "cartes.cnx":"Accedi per sbloccare",
-"fin.carte":"Mappa sbloccata: {0}",
-"err.carte_verrouillee":"Mappa bloccata: prendi {0} bandiere a {1}.",
+"cartes.gagne":"Guadagna {0} poletzes a {1}",
+"cartes.gagnes":"{0}/{1} guadagnati",
+"cartes.gagnesOk":"✓ {0} poletzes guadagnati",
+"cartes.manque":"Saldo: {0}. Te ne mancano {1}.",
+"cartes.retard":"I bonus del negozio ritardano la mappa.",
+"cartes.debloquer":"SBLOCCA · {0}",
+"cartes.solde":"Saldo: {0}",
+"cartes.avant":"Apri prima {0}",
+"cartes.bientot":"PRESTO",
+"cartes.bientotMsg":"{0} apre presto.",
+"cartes.prixDe":"{0} · {1} poletzes",
+"ca.titre":"Aprire {0}?",
+"ca.ligne":"Prezzo: {0} · Saldo: {1}",
+"ca.reste":"Ti resteranno {0} poletzes.",
+"ca.def":"Acquisto definitivo, la mappa resta tua.",
+"ca.ok":"APRI {0}",
+"ca.annuler":"Annulla",
+"ca.fait":"{0} è tua.",
+"ca.solde":"Saldo troppo basso, riprova.",
+"fin.carte":"{0} ti aspetta: {1} poletzes guadagnati.",
+"err.carte_verrouillee":"{0} si sblocca in MAPPE: {1} poletzes.",
+"err.carteAvant":"Apri prima {0}.",
 "titre.essaiConcours":"Tentativo {0}/{1} · concorso",
 "titre.essaiHors":"Tentativo {0}/{1} · fuori concorso",
 "concours.resteCarte":"Mappa {0} · fine tra {1} ▸",
@@ -5597,7 +5718,16 @@ LANGUES.it={
 "niv.aideBitget":"Se Bitget chiede di cambiare portafoglio, tocca Annulla.",
 "niv.signerFait":"Collegato, torna nel gioco.",
 "niv.signerEnvoi":"Invio della firma…",
-"niv.signerLien":"Link di firma non valido. Ricomincia dal gioco.",
+"niv.signerLien":"Questo link non è più valido: è già stato usato o è scaduto. Nel gioco, riapri « Collega il mio wallet ».",
+"qr.titre":"Scansiona con il telefono",
+"qr.attente":"In attesa della firma sul tuo telefono…",
+"qr.compte":"Scade tra {0}",
+"qr.expire":"Codice scaduto",
+"qr.nouveau":"NUOVO CODICE",
+"qr.reseau":"Connessione persa, nuovo tentativo…",
+"qr.aide":"Nessun wallet in questo browser? Installa l'estensione Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Scegli il tuo wallet per firmare.",
+"tel.pasWallet":"Nessun wallet? Installa Phantom, poi riapri questa pagina.",
 "niv.chargement":"Caricamento…",
 "niv.finTouriste":"Turista: partita fuori classifica",
 "niv.profilWallet":"WALLET SOLANA",
@@ -5924,6 +6054,7 @@ LANGUES.es={
 "x.jour":"Día {0} defendiendo Fribourg con fondue. ¿Quién da más en la horda del día?",
 "carte.tenu":"Aguantado {0}  ·  {1} eliminados  ·  nivel {2}",
 "bandeau.meute":"¡LA JAURÍA!",
+"bandeau.cortege":"¡MANIFESTACIÓN!",
 "bandeau.bull":"¡BULL RUN!",
 "bandeau.dev":"EL DEV ANÓNIMO SE HA UNIDO AL GRUPO",
 "bandeau.liq":"LIQUIDACIÓN",
@@ -6638,8 +6769,28 @@ LANGUES.es={
 "cartes.seuil":"Consigue {0} banderas en {1}",
 "cartes.reste":"Faltan {0}",
 "cartes.cnx":"Conéctate para desbloquear",
-"fin.carte":"Mapa desbloqueado: {0}",
-"err.carte_verrouillee":"Mapa bloqueado: consigue {0} banderas en {1}.",
+"cartes.gagne":"Gana {0} poletzes en {1}",
+"cartes.gagnes":"{0}/{1} ganados",
+"cartes.gagnesOk":"✓ {0} poletzes ganados",
+"cartes.manque":"Tu saldo: {0}. Te faltan {1}.",
+"cartes.retard":"Los bonus de la tienda retrasan el mapa.",
+"cartes.debloquer":"DESBLOQUEAR · {0}",
+"cartes.solde":"Saldo: {0}",
+"cartes.avant":"Abre primero {0}",
+"cartes.bientot":"PRONTO",
+"cartes.bientotMsg":"{0} abre pronto.",
+"cartes.prixDe":"{0} · {1} poletzes",
+"ca.titre":"¿Abrir {0}?",
+"ca.ligne":"Precio: {0} · Saldo: {1}",
+"ca.reste":"Te quedarán {0} poletzes.",
+"ca.def":"Compra definitiva, el mapa es tuyo.",
+"ca.ok":"ABRIR {0}",
+"ca.annuler":"Cancelar",
+"ca.fait":"{0} es tuyo.",
+"ca.solde":"Saldo insuficiente, inténtalo de nuevo.",
+"fin.carte":"{0} te espera: {1} poletzes ganados.",
+"err.carte_verrouillee":"{0} se desbloquea en MAPAS: {1} poletzes.",
+"err.carteAvant":"Abre primero {0}.",
 "titre.essaiConcours":"Intento {0}/{1} · concurso",
 "titre.essaiHors":"Intento {0}/{1} · fuera de concurso",
 "concours.resteCarte":"Mapa {0} · termina en {1} ▸",
@@ -6840,7 +6991,16 @@ LANGUES.es={
 "niv.aideBitget":"Si Bitget pide cambiar de billetera, toca Cancelar.",
 "niv.signerFait":"Vinculado, vuelve al juego.",
 "niv.signerEnvoi":"Enviando la firma…",
-"niv.signerLien":"Enlace de firma no válido. Vuelve a empezar desde el juego.",
+"niv.signerLien":"Este enlace ya no es válido: ya se usó o ha caducado. En el juego, vuelve a abrir « Vincular mi wallet ».",
+"qr.titre":"Escanea con tu móvil",
+"qr.attente":"Esperando la firma en tu móvil…",
+"qr.compte":"Caduca en {0}",
+"qr.expire":"Código caducado",
+"qr.nouveau":"NUEVO CÓDIGO",
+"qr.reseau":"Conexión perdida, reintentando…",
+"qr.aide":"¿No hay wallet en este navegador? Instala la extensión Phantom (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Elige tu wallet para firmar.",
+"tel.pasWallet":"¿Sin wallet? Instala Phantom y vuelve a abrir esta página.",
 "niv.chargement":"Cargando…",
 "niv.finTouriste":"Turista: partida sin ranking",
 "niv.profilWallet":"WALLET SOLANA",
@@ -7167,6 +7327,7 @@ LANGUES.en={
 "x.jour":"Day {0} of defending Fribourg with fondue. Who can beat me on the daily horde?",
 "carte.tenu":"Held {0}  ·  {1} kills  ·  level {2}",
 "bandeau.meute":"THE PACK!",
+"bandeau.cortege":"PROTEST MARCH!",
 "bandeau.bull":"BULL RUN!",
 "bandeau.dev":"THE ANONYMOUS DEV JOINED THE GROUP",
 "bandeau.liq":"LIQUIDATION",
@@ -7880,8 +8041,28 @@ LANGUES.en={
 "cartes.seuil":"Take {0} flags in {1}",
 "cartes.reste":"{0} to go",
 "cartes.cnx":"Sign in to unlock",
-"fin.carte":"Map unlocked: {0}",
-"err.carte_verrouillee":"Map locked: take {0} flags in {1}.",
+"cartes.gagne":"Earn {0} poletzes in {1}",
+"cartes.gagnes":"{0}/{1} earned",
+"cartes.gagnesOk":"✓ {0} poletzes earned",
+"cartes.manque":"Your balance: {0}. You need {1} more.",
+"cartes.retard":"Shop bonuses delay the map.",
+"cartes.debloquer":"UNLOCK · {0}",
+"cartes.solde":"Balance: {0}",
+"cartes.avant":"Open {0} first",
+"cartes.bientot":"SOON",
+"cartes.bientotMsg":"{0} opens soon.",
+"cartes.prixDe":"{0} · {1} poletzes",
+"ca.titre":"Open {0}?",
+"ca.ligne":"Price: {0} · Balance: {1}",
+"ca.reste":"You will have {0} poletzes left.",
+"ca.def":"Final purchase, the map stays yours.",
+"ca.ok":"OPEN {0}",
+"ca.annuler":"Cancel",
+"ca.fait":"{0} is yours.",
+"ca.solde":"Balance too low, try again.",
+"fin.carte":"{0} awaits: {1} poletzes earned.",
+"err.carte_verrouillee":"Unlock {0} in MAPS: {1} poletzes.",
+"err.carteAvant":"Open {0} first.",
 "titre.essaiConcours":"Try {0}/{1} · contest",
 "titre.essaiHors":"Try {0}/{1} · not in contest",
 "concours.resteCarte":"{0} map · ends in {1} ▸",
@@ -8082,7 +8263,16 @@ LANGUES.en={
 "niv.aideBitget":"If Bitget asks you to switch wallet, tap Cancel.",
 "niv.signerFait":"Linked, go back to the game.",
 "niv.signerEnvoi":"Sending the signature…",
-"niv.signerLien":"Invalid signing link. Start again from the game.",
+"niv.signerLien":"This link is no longer valid: it was already used or has expired. In the game, open « Link my wallet » again.",
+"qr.titre":"Scan with your phone",
+"qr.attente":"Waiting for the signature on your phone…",
+"qr.compte":"Expires in {0}",
+"qr.expire":"Code expired",
+"qr.nouveau":"NEW CODE",
+"qr.reseau":"Connection lost, retrying…",
+"qr.aide":"No wallet in this browser? Install the Phantom extension (Chrome, Brave, Edge, Firefox).",
+"tel.choisir":"Choose your wallet to sign.",
+"tel.pasWallet":"No wallet? Install Phantom, then open this page again.",
 "niv.chargement":"Loading…",
 "niv.finTouriste":"Tourist: run not ranked",
 "niv.profilWallet":"SOLANA WALLET",
@@ -8168,7 +8358,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.25.2-proto';
+var VERSION='0.26.2-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -8222,15 +8412,16 @@ var XRETOUR=(function(){var r='',j='',h=null;
   else{try{var o=JSON.parse(window.sessionStorage.getItem('dzo.xc')||'null');if(o&&/^[A-Za-z0-9_-]{43}$/.test(o.j)&&Date.now()-o.t<300000)j=o.j;else window.sessionStorage.removeItem('dzo.xc');}catch(e){}}
   return{r:/^[a-z_]{1,20}$/.test(r)?r:'',jeton:j,vu:false};})();
 /* 0.12 : page de signature du wallet (?w=signer#wj=<jeton>), ouverte dans le navigateur de l'app Phantom ou Solflare :
-   le jeton (capacité à usage unique, 10 minutes) est lu dans le fragment avant tout, retiré de l'adresse et gardé dans
-   l'onglet (sessionStorage) le temps de la signature */
+   le jeton (capacité à usage unique, 10 minutes) est lu dans le fragment avant tout.
+   46.185 (28.11.2026) : le jeton RESTE dans l'adresse, dans la requête (?wj=). Le navigateur de Phantom sur iPhone charge la page
+   deux fois : le second chargement reprenait l'adresse nettoyée dans un nouvel onglet (sessionStorage vide) et affichait « lien
+   invalide » à tous les joueurs. Le jeton est aussi gardé 10 minutes dans l'onglet et dans la mémoire locale, effacé une fois signé. */
 var WSIGNE=(function(){var j='',h=null,q='',u=null;
   try{if(params.get('w')!=='signer')return null;
     h=/(?:^#|&)wj=([A-Za-z0-9_-]{43})(?:&|$)/.exec(location.hash||'');if(h)j=h[1];
     /* 0.14.3 : le jeton peut aussi venir de la requête (?wj=) : les liens d'ouverture des apps l'y mettent, certains chemins
        (intent://, schémas des wallets) perdant le fragment. Même jeton (usage unique, 10 minutes), retiré de l'adresse aussitôt. */
     q=params.get('wj');if(!j&&q&&/^[A-Za-z0-9_-]{43}$/.test(q))j=q;
-    /* 46.185 : le jeton RESTE dans l'adresse (?wj=) : Phantom sur iPhone recharge l'adresse courante dans un nouvel onglet */
     if(j&&(location.hash||q!==j)){u=new URL(location.href);u.hash='';u.searchParams.set('wj',j);history.replaceState(history.state,'',u.pathname+u.search);}}catch(e){}
   var memo=[];try{memo.push(window.sessionStorage);}catch(e){}try{memo.push(window.localStorage);}catch(e){}
   if(j){memo.forEach(function(m){try{m.setItem('dzo.wj',JSON.stringify({j:j,t:Date.now()}));}catch(e){}});}
@@ -9389,7 +9580,7 @@ function halo(coul,px,dur){var c=toile(px,px),g=c.getContext('2d'),gr=g.createRa
   gr.addColorStop(0,rgb(a,1));gr.addColorStop(dur||0.25,rgb(a,0.55));gr.addColorStop(0.6,rgb(a,0.16));gr.addColorStop(1,rgb(a,0));g.fillStyle=gr;g.fillRect(0,0,px,px);return c;}
 function anneau(coul){var px=256,c=toile(px,px),g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128),a=hex(coul);
   gr.addColorStop(0,rgb(a,0));gr.addColorStop(0.55,rgb(a,0.05));gr.addColorStop(0.86,rgb(a,0.35));gr.addColorStop(0.94,'rgba(255,255,255,0.95)');gr.addColorStop(1,rgb(a,0));g.fillStyle=gr;g.fillRect(0,0,px,px);return c;}
-function construireSprites(){
+function construireSprites(){THEME_ORIG=null;
   var t,k;
   /* une planche de sprites par variante d'apparence ; SPR.enn[t] reste la variante 0 (icônes, statistiques) */
   SPR.enn=[];SPR.ennB=[];SPR.ennV=[];SPR.ennVB=[];SPR.nuV=[];SPR.nuVB=[];
@@ -9490,6 +9681,9 @@ function construireSprites(){
   SPR.bordOr=(function(){var c=toile(180,320),g=c.getContext('2d'),gr=g.createRadialGradient(90,160,90,90,160,205);gr.addColorStop(0,'rgba(255,210,63,0)');gr.addColorStop(1,'rgba(255,210,63,0.7)');g.fillStyle=gr;g.fillRect(0,0,180,320);return c;})();
   SPR.bordRouge=(function(){var c=toile(180,320),g=c.getContext('2d'),gr=g.createRadialGradient(90,160,70,90,160,200);gr.addColorStop(0,'rgba(255,59,92,0)');gr.addColorStop(1,'rgba(255,59,92,0.85)');g.fillStyle=gr;g.fillRect(0,0,180,320);return c;})();
   construireBornes();   /* 0.11 : oratoire du pari, rond de sciure, leurs icônes */
+  /* thèmes par ville : les sprites d'origine sont gardés, puis la ville courante est habillée */
+  THEME_ORIG={fondue:SPR.fondue,caquelon:SPR.caquelon,bombe:SPR.bombe,jambon:SPR.jambon,meringue:SPR.tresors[I_TRES.meringue],ennV:SPR.ennV.map(function(a){return a.slice();}),ennVB:SPR.ennVB.map(function(a){return a.slice();}),ennSV:SPR.ennSV.map(function(a){return a.slice();})};THEME_CACHE={};
+  if(typeof MW!=='undefined'&&MW&&MW.ville)habillerArmes(MW.ville);
 }
 function chiffres(px,coul){
   var cw=Math.ceil(px*0.72),chh=Math.ceil(px*1.3),res=RES,c=toile(cw*10*res,chh*res),g=c.getContext('2d');g.scale(res,res);
@@ -9723,7 +9917,7 @@ function viderEffets(){crT.fill(0);coT.fill(0);repasT=9;pluie.length=0;pN=0;nbT.
 function secouer(v){trauma=Math.min(1,trauma+v);}
 
 /* ---------- événements de la simulation ---------- */
-var TXT_BANDEAU=['bandeau.meute','bandeau.bull','bandeau.dev','bandeau.liq','bandeau.pause','bandeau.elite','bandeau.cloture'];
+var TXT_BANDEAU=['bandeau.meute','bandeau.bull','bandeau.dev','bandeau.liq','bandeau.pause','bandeau.elite','bandeau.cloture','bandeau.cortege'];
 function traiterEv(){
   var v=S.ev,n=S.evN,i,o,t,x,y,k,nNb=0;
   budgetPart=70;
@@ -9934,6 +10128,729 @@ var PAL={herbe:'#2C4634',herbe2:'#34523C',herbe3:'#23392B',paves:'#252630',chemi
   molasse:['#8E9180','#A3A08A','#B8AE92','#C9B48A','#9FA6A0','#B79C8A','#D2C3A0','#A8B09A'],
   bv:['#C99A6B','#D6B28A','#B98A86','#9FB0B8','#C9B27A','#D9CCB0','#A6B48E','#C48E78'],
   toits:['#8A3A2A','#9C4A2E','#7A3326','#A85A3A','#93412F','#6E3A30'],ardoise:'#4D5562',fenetre:'#FFD58A',vitre:'#26354A'};
+/*THEMES-DEBUT*/
+/* THÈMES PAR VILLE (Dom, 30.11.2026 : « certaines armes/bonus doivent être en relation avec la carte, respectivement le pays »).
+   Affichage seulement : la simulation, les règles et le rejeu ne voient rien de tout cela. Chaque élément garde le dessin et le
+   nom de Fribourg, ou prend une variante. Le choix par ville vient du serveur (/api/sante, villes[].theme, réglé dans la console) ;
+   sans réponse du serveur, THEMES_DEFAUT. Même liste que serveur/villes/themes.json (tests/themes.js le vérifie).
+   Dessins : boîte 32 pour le sol, le caquelon et la bombe ; boîte 64, objet debout, pour le jambon ; boîte 56 pour le trésor. */
+function thF(g,c,o,l){g.fillStyle=c;g.fill();g.strokeStyle=o||'#2A1608';g.lineWidth=l||1.5;g.lineJoin='round';g.lineCap='round';g.stroke();}
+function thPts(g,c,L,r){var i;g.fillStyle=c;for(i=0;i<L.length;i+=2){g.beginPath();g.arc(L[i],L[i+1],r,0,6.2832);g.fill();}}
+function dThHamburger(g){
+  g.beginPath();rrect(g,5,22,22,6.5,3);thF(g,'#D9963F');
+  g.beginPath();rrect(g,3.5,17.5,25,5.5,2.6);thF(g,'#5A2E18');
+  g.beginPath();g.moveTo(4,17.5);g.lineTo(28,17.5);g.lineTo(24,21);g.lineTo(20,18);g.lineTo(15,21.5);g.lineTo(10,18);g.lineTo(7,20.5);g.closePath();thF(g,'#FFC83A','#8A5A00',1.1);
+  g.beginPath();g.moveTo(3,16.5);g.quadraticCurveTo(6,13.5,9,16.5);g.quadraticCurveTo(12.5,13.5,16,16.5);g.quadraticCurveTo(19.5,13.5,23,16.5);g.quadraticCurveTo(26,13.5,29,16.5);g.lineTo(28,18);g.lineTo(4,18);g.closePath();thF(g,'#6BBF3A','#1F5A14',1.1);
+  g.beginPath();g.moveTo(4,15.5);g.quadraticCurveTo(4,4,16,4);g.quadraticCurveTo(28,4,28,15.5);g.closePath();thF(g,'#E2A24A');
+  thPts(g,'#FFF3C8',[10,9,15,7,20,8.5,23,12,12.5,12,18,12],0.9);
+}
+function dThTacos(g){
+  thPts(g,'#6BBF3A',[8.5,13,13,10.5,18.5,10,23.5,12.5],4.6);thPts(g,'#E3001B',[11,13,20.5,12.5],2.4);thPts(g,'#FFC83A',[15.5,12.5,24,14.5,7.5,15],1.7);
+  g.beginPath();g.moveTo(2.5,13.5);g.bezierCurveTo(4,33,28,33,29.5,13.5);g.quadraticCurveTo(16,21,2.5,13.5);g.closePath();thF(g,'#F2C14E','#7A4A0A');
+  thPts(g,'#C98A1E',[9,21,14,24.5,19,23,23.5,20.5,16,20],0.9);
+}
+function dThCroissant(g){
+  g.beginPath();g.moveTo(3,22);g.quadraticCurveTo(16,-3,29,22);g.quadraticCurveTo(26,27.5,21.5,23.5);g.quadraticCurveTo(16,17.5,10.5,23.5);g.quadraticCurveTo(6,27.5,3,22);g.closePath();thF(g,'#E0A04A','#5A2E0A');
+  g.strokeStyle='#8A5218';g.lineWidth=1.2;g.beginPath();g.moveTo(7.5,13.5);g.lineTo(11,22);g.moveTo(12.5,8.5);g.lineTo(14,19);g.moveTo(19.5,8.5);g.lineTo(18,19);g.moveTo(24.5,13.5);g.lineTo(21,22);g.stroke();
+  g.strokeStyle='#FFE2A8';g.lineWidth=1.3;g.beginPath();g.moveTo(9,9.5);g.quadraticCurveTo(16,3.5,23,9.5);g.stroke();
+}
+function dThPoutine(g){
+  var i,F=[7,4,-0.35,11,2,-0.15,15.5,1,0.05,20,2.5,0.2,24,4.5,0.4];
+  for(i=0;i<F.length;i+=3){g.save();g.translate(F[i]+1.5,16);g.rotate(F[i+2]);g.beginPath();rrect(g,-1.7,F[i+1]-16,3.4,15,1);thF(g,'#F2C14E','#8A5A00',1.1);g.restore();}
+  g.beginPath();g.moveTo(5,15);g.quadraticCurveTo(10,10,16,13.5);g.quadraticCurveTo(22,10,27,15);g.lineTo(26,17.5);g.lineTo(6,17.5);g.closePath();thF(g,'#7A4A1E','#3A1E08',1.1);
+  thPts(g,'#FFF6DC',[10,14.5,15,15.5,20.5,14.5,24,16],1.5);
+  g.beginPath();g.moveTo(3.5,16.5);g.lineTo(28.5,16.5);g.quadraticCurveTo(27,28,21,28.5);g.lineTo(11,28.5);g.quadraticCurveTo(5,28,3.5,16.5);g.closePath();thF(g,'#F4F1EA','#3A2A4F');
+  g.fillStyle='#E3001B';g.fillRect(6,20.5,20,2.4);
+}
+function dThBretzel(g){
+  var k;for(k=0;k<2;k++){g.strokeStyle=k?'#B5651D':'#2A1608';g.lineWidth=k?4:6.6;g.lineCap='round';g.lineJoin='round';
+    g.beginPath();g.moveTo(9,27);g.bezierCurveTo(31,17,27,2,16,8.5);g.bezierCurveTo(5,2,1,17,23,27);g.stroke();}
+  g.strokeStyle='#E0934A';g.lineWidth=1.2;g.beginPath();g.moveTo(8,9);g.quadraticCurveTo(11,5.5,15,8);g.stroke();
+  thPts(g,'#FFFFFF',[7,13,11,20,16,10,21,20,25,13,19.5,6.5,14,23.5],0.85);
+}
+function dThSombrero(g){
+  g.beginPath();ell(g,16,21.5,13.5,5.6);thF(g,'#E8C15A','#6A4A0A');
+  g.strokeStyle='#E3001B';g.lineWidth=1.3;g.beginPath();ell(g,16,21.5,11,4);g.stroke();
+  thPts(g,'#1F9A4A',[5.5,22,10,25,16,26,22,25,26.5,22],0.9);
+  g.beginPath();g.moveTo(8.5,20.5);g.quadraticCurveTo(9.5,4.5,16,4.5);g.quadraticCurveTo(22.5,4.5,23.5,20.5);g.quadraticCurveTo(16,24,8.5,20.5);g.closePath();thF(g,'#F2D06B','#6A4A0A');
+  g.strokeStyle='#E3001B';g.lineWidth=2.4;g.beginPath();g.moveTo(9.3,17);g.quadraticCurveTo(16,20.4,22.7,17);g.stroke();
+  g.strokeStyle='#1F9A4A';g.lineWidth=1.1;g.beginPath();g.moveTo(9.8,14.3);g.quadraticCurveTo(16,17.4,22.2,14.3);g.stroke();
+}
+function dThPiment(g){
+  g.beginPath();g.moveTo(8,9);g.bezierCurveTo(27,5,30,22,13,30);g.bezierCurveTo(21,21,18,14,7,13.5);g.closePath();thF(g,'#E3001B','#5A0008');
+  g.strokeStyle='#FF8A8A';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(13,10.5);g.quadraticCurveTo(21,10.5,23,17);g.stroke();
+  g.beginPath();g.moveTo(9,8.5);g.quadraticCurveTo(4,9,3.5,13.5);g.quadraticCurveTo(6.5,14.5,8,13.6);g.quadraticCurveTo(10.5,11.5,9,8.5);g.closePath();thF(g,'#3FA63A','#14501A',1.2);
+  g.strokeStyle='#3FA63A';g.lineWidth=2;g.beginPath();g.moveTo(5,10.5);g.quadraticCurveTo(3,6,6,3.5);g.stroke();
+  thPts(g,'#FFD86B',[6.4,3],2.2);thPts(g,'#FFFFFF',[6.4,3],1);
+}
+function dThHotdog(g){
+  g.beginPath();rrect(g,19,15,26,47,12);thF(g,'#E2A24A','#3A1208',2.4);
+  g.beginPath();rrect(g,26,9,12,58,6);thF(g,'#B8432E','#3A1208',2.4);
+  g.strokeStyle='#FFD23A';g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(29,16);g.lineTo(35,22);g.lineTo(29,28);g.lineTo(35,34);g.lineTo(29,40);g.lineTo(35,46);g.lineTo(29,52);g.lineTo(35,58);g.stroke();
+  g.strokeStyle='#F3C98A';g.lineWidth=2;g.beginPath();g.moveTo(22.5,24);g.lineTo(22.5,52);g.stroke();
+}
+function dThBurrito(g){
+  g.beginPath();rrect(g,20,14,24,49,11);thF(g,'#EAD9B0','#3A2A10',2.4);
+  thPts(g,'#C9A66B',[26,24,37,29,30,34,39,20],1.6);
+  g.beginPath();ell(g,32,16,9.5,4.6);thF(g,'#7A4A1E','#3A2A10',1.8);thPts(g,'#6BBF3A',[28,15,34,17.5],2.2);thPts(g,'#E3001B',[32,14.5,37,15.5],1.7);thPts(g,'#FFF6DC',[29.5,17.5,35,13.8],1.2);
+  g.beginPath();g.moveTo(20,40);g.lineTo(44,36);g.lineTo(44,52);g.quadraticCurveTo(44,63,32,63);g.quadraticCurveTo(20,63,20,52);g.closePath();thF(g,'#C9D2DC','#3A4250',2.2);
+  g.strokeStyle='#F4F8FC';g.lineWidth=1.6;g.beginPath();g.moveTo(25,45);g.lineTo(30,55);g.moveTo(34,43);g.lineTo(39,54);g.stroke();
+}
+function dThBaguette(g){
+  var y;g.beginPath();rrect(g,24,7,16,58,8);thF(g,'#D9A04E','#4A2A08',2.4);
+  g.strokeStyle='#F6DDA6';g.lineWidth=3;g.lineCap='round';for(y=17;y<=55;y+=9.5){g.beginPath();g.moveTo(28,y+3);g.lineTo(36,y-3);g.stroke();}
+  g.strokeStyle='#B07A2E';g.lineWidth=1.4;g.beginPath();g.moveTo(27,12);g.lineTo(27,58);g.stroke();
+}
+function dThDonut(g){
+  var i,S=[14,27,0.4,20,22,-0.5,28,21,0.2,36,23,0.9,42,29,-0.3,17,35,1.1,39,36,0.5,24,40,-0.8,33,41,0.3],C=['#FFFFFF','#FFD23A','#3BB7E8','#6BBF3A'];
+  g.beginPath();ell(g,28,35,22,15.5);thF(g,'#D9963F','#3A1E08',1.8);
+  g.beginPath();g.moveTo(7.5,31);g.quadraticCurveTo(8,18.5,28,18.5);g.quadraticCurveTo(48,18.5,48.5,31);g.quadraticCurveTo(45,38,40,35);g.quadraticCurveTo(35,42.5,29,38);g.quadraticCurveTo(22,43.5,18,37);g.quadraticCurveTo(11,39.5,7.5,31);g.closePath();thF(g,'#FF7BB0','#8A1E4A',1.4);
+  g.beginPath();ell(g,28,29.5,6.6,3.8);thF(g,'#7A4A1E','#3A1E08',1.3);
+  g.lineWidth=2;g.lineCap='round';for(i=0;i<S.length;i+=3){g.strokeStyle=C[(i/3)%4];g.beginPath();g.moveTo(S[i]-Math.cos(S[i+2])*1.8,S[i+1]-Math.sin(S[i+2])*1.8);g.lineTo(S[i]+Math.cos(S[i+2])*1.8,S[i+1]+Math.sin(S[i+2])*1.8);g.stroke();}
+}
+function dThChurros(g){
+  var i,A=[-0.5,-0.12,0.28],y;
+  for(i=0;i<3;i++){g.save();g.translate(22+i*4,46);g.rotate(A[i]);g.beginPath();rrect(g,-4,-36,8,38,3.4);thF(g,'#D9963F','#3A1E08',1.6);
+    g.strokeStyle='#F3C98A';g.lineWidth=1.3;g.beginPath();g.moveTo(-1.3,-33);g.lineTo(-1.3,-2);g.stroke();g.strokeStyle='#A8661E';g.beginPath();g.moveTo(1.7,-33);g.lineTo(1.7,-2);g.stroke();
+    g.fillStyle='rgba(255,255,255,0.85)';for(y=-31;y<-4;y+=6){g.fillRect(-2.6+((y/6)&1)*3.6,y,1.3,1.3);}g.restore();}
+  g.beginPath();g.moveTo(11,36);g.lineTo(45,36);g.quadraticCurveTo(44,52,36,52);g.lineTo(20,52);g.quadraticCurveTo(12,52,11,36);g.closePath();thF(g,'#F4F1EA','#3A2A4F',1.7);
+  g.beginPath();ell(g,28,36,17,3.6);thF(g,'#5A2E18','#3A2A4F',1.3);
+  g.fillStyle='#E3001B';g.fillRect(14,42,28,2.6);
+}
+function dThMacaron(g){
+  g.beginPath();g.moveTo(7,41);g.lineTo(49,41);g.quadraticCurveTo(49,52,39,52);g.lineTo(17,52);g.quadraticCurveTo(7,52,7,41);g.closePath();thF(g,'#F58FB5','#7A1E4A',1.7);
+  g.beginPath();rrect(g,8.5,34,39,7.5,3.4);thF(g,'#FFF1D6','#7A5A2A',1.4);
+  g.beginPath();g.moveTo(7,34);g.quadraticCurveTo(7,15,28,15);g.quadraticCurveTo(49,15,49,34);g.closePath();thF(g,'#FF9EC2','#7A1E4A',1.7);
+  thPts(g,'#F58FB5',[10,33.2,14.5,33.4,19,33.2,23.5,33.4,28,33.2,32.5,33.4,37,33.2,41.5,33.4,46,33.2],1.7);
+  g.strokeStyle='#FFD3E4';g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(14,24);g.quadraticCurveTo(20,18.5,29,18.5);g.stroke();
+}
+/* Genève, Zurich, Lausanne, Sydney (Dom, 30.11.2026 : « au minimum 4 spécialités par ville ») */
+function thTraits(g,c,l,L){var i;g.strokeStyle=c;g.lineWidth=l;g.lineCap='round';g.beginPath();for(i=0;i<L.length;i+=4){g.moveTo(L[i],L[i+1]);g.lineTo(L[i+2],L[i+3]);}g.stroke();}
+function thMeche(g,x,y,x1,y1,x2,y2){g.strokeStyle='#8A5218';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x1,y1,x2,y2);g.stroke();thPts(g,'#FFD86B',[x2+0.4,y2+0.4],2.2);thPts(g,'#FFFFFF',[x2+0.4,y2+0.4],1);}
+function dThPerche(g){
+  g.beginPath();ell(g,16,19,13.5,8.5);thF(g,'#F4F1EA','#3A2A4F');
+  g.beginPath();g.moveTo(15,12.5);g.arc(20,12.5,5,3.1416,0,false);g.closePath();thF(g,'#FFE14A','#8A6A00',1.1);thTraits(g,'#C9A800',0.8,[20,12.5,20,8.5,20,12.5,17,9.5,20,12.5,23,9.5]);
+  g.beginPath();ell(g,12,18.5,7.2,3.1,-0.35);thF(g,'#E2A24A','#7A4A0A',1.2);g.beginPath();ell(g,19,21.5,7.2,3.1,-0.2);thF(g,'#EDB45A','#7A4A0A',1.2);
+  thTraits(g,'#FFE2A8',1,[8.5,18.5,13,16.5,15.5,21.5,20.5,20]);thPts(g,'#3FA63A',[7.5,23,25.5,17.5,24,24],1.1);
+}
+function dThRosti(g){
+  g.beginPath();ell(g,16,20,13.5,8);thF(g,'#F4F1EA','#3A2A4F');
+  g.beginPath();ell(g,16,18.5,10.8,6.2);thF(g,'#E0A23A','#6A3E08',1.3);
+  thTraits(g,'#A8661E',1,[8,18,12.5,16,11,22,15.5,20,14.5,15.5,19.5,17.5,18,22,22.5,20,20.5,15.5,24,17.5,9,20.5,11,19.5]);
+  thTraits(g,'#FFE2A8',1,[10,15.5,13,14.3,17,14,20,14.6]);thPts(g,'#3FA63A',[15,18.5,18,19.6],0.9);
+}
+function dThPapet(g){
+  g.beginPath();g.moveTo(3.5,15);g.lineTo(28.5,15);g.quadraticCurveTo(27,28,21,28.5);g.lineTo(11,28.5);g.quadraticCurveTo(5,28,3.5,15);g.closePath();thF(g,'#F4F1EA','#3A2A4F');
+  g.beginPath();ell(g,16,15,12.5,4.4);thF(g,'#B9D27A','#4A6A1E',1.2);thPts(g,'#F2E2A0',[8.5,15.5,23.5,15.5,16,17.6],1.3);
+  g.beginPath();rrect(g,7.5,7.5,17,6.5,3.2);thF(g,'#9A3A2A','#3A1208',1.3);thTraits(g,'#D98A6A',1.2,[10.5,9.5,21,9.5]);
+  g.fillStyle='#1F9A4A';g.fillRect(6,21,20,2.4);
+}
+function dThMeatpie(g){
+  g.beginPath();g.moveTo(4,17);g.lineTo(28,17);g.lineTo(25.5,27.5);g.lineTo(6.5,27.5);g.closePath();thF(g,'#C9853A','#4A2A08');
+  thTraits(g,'#8A5218',1,[8,21,8.8,25.5,12,21.5,12.4,26,16,21.5,16,26,20,21.5,19.6,26,24,21,23.2,25.5]);
+  g.beginPath();g.moveTo(2.5,17.5);g.quadraticCurveTo(4,8,16,8);g.quadraticCurveTo(28,8,29.5,17.5);g.quadraticCurveTo(16,20.5,2.5,17.5);g.closePath();thF(g,'#E2A24A','#4A2A08');
+  g.beginPath();g.moveTo(11,11.5);g.quadraticCurveTo(16,7.5,21,11.5);g.quadraticCurveTo(22,15,18,14);g.quadraticCurveTo(15,17,12.5,14);g.quadraticCurveTo(9.5,14,11,11.5);g.closePath();thF(g,'#D11A1A','#5A0008',1.1);
+  thTraits(g,'#FF8A8A',1,[13,11.5,16,10.3]);
+}
+function dThMontre(g){
+  g.beginPath();rrect(g,11.5,1.5,9,29,2.5);thF(g,'#5A3210','#2A1608');thTraits(g,'#8A5A32',1,[13.5,3.5,13.5,6.5,13.5,26,13.5,28.5]);
+  g.beginPath();rrect(g,25.5,14.5,3.5,3,1);thF(g,'#E9C46A','#6A4A0A',1);
+  g.beginPath();g.arc(16,16,10.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A');g.beginPath();g.arc(16,16,7.8,0,6.2832);thF(g,'#FFFDF2','#6A4A0A',1.1);
+  thPts(g,'#2A1608',[16,9.8,22.2,16,16,22.2,9.8,16],0.7);thTraits(g,'#2A1608',1.6,[16,16,16,10.8,16,16,20,18]);thPts(g,'#E3001B',[16,16],1.2);
+}
+function dThBircher(g){
+  g.beginPath();g.moveTo(3,14);g.lineTo(29,14);g.quadraticCurveTo(28,28,20,28.5);g.lineTo(12,28.5);g.quadraticCurveTo(4,28,3,14);g.closePath();thF(g,'#3B7FC4','#14305A');
+  g.fillStyle='#FFFFFF';g.fillRect(6.5,20.5,19,2.2);
+  g.beginPath();ell(g,16,14,13,4.8);thF(g,'#F6EBCF','#7A5A2A',1.2);
+  thPts(g,'#C9A66B',[8.5,14,13,16.3,19,16,23.5,13.6,16,12.2],0.9);thPts(g,'#D11A1A',[11,12.6,20.5,13],1.8);thPts(g,'#3A2A8A',[15,15,24,15.6,7.5,15.6],1.3);
+  g.beginPath();g.moveTo(14.5,11);g.quadraticCurveTo(17.5,8,20.5,10.5);g.lineTo(19.5,12);g.quadraticCurveTo(17.5,10.3,15.5,12.3);g.closePath();thF(g,'#DFF0B0','#5E9A2E',0.9);
+}
+function dThBarbie(g){
+  thTraits(g,'#2A1608',2,[11,21,7,30,21,21,25,30,16,22,16,29]);
+  g.beginPath();g.moveTo(4,14);g.lineTo(28,14);g.quadraticCurveTo(27,23.5,16,23.5);g.quadraticCurveTo(5,23.5,4,14);g.closePath();thF(g,'#2A2A33','#0A0A12');
+  thTraits(g,'#5A5A66',1.2,[8,17,10,20.5]);
+  g.beginPath();rrect(g,3,12.3,26,3.2,1.4);thF(g,'#8A8FA0','#2A2A33',1.1);
+  g.beginPath();rrect(g,6,7.8,9.5,4.4,2.2);thF(g,'#B8432E','#3A1208',1.1);g.beginPath();rrect(g,16.5,7.8,9.5,4.4,2.2);thF(g,'#B8432E','#3A1208',1.1);
+  thTraits(g,'#3A1208',0.9,[8.5,8.6,8.5,11.4,11,8.6,11,11.4,13.5,8.6,13.5,11.4,19,8.6,19,11.4,21.5,8.6,21.5,11.4,24,8.6,24,11.4]);
+  g.strokeStyle='#FF8A1E';g.lineWidth=1.5;g.lineCap='round';g.beginPath();g.moveTo(10,6);g.quadraticCurveTo(8.5,4,10.5,2.3);g.moveTo(21.5,6);g.quadraticCurveTo(20,4,22,2.3);g.moveTo(15.8,5.2);g.quadraticCurveTo(14.5,3.5,16,1.8);g.stroke();
+}
+function dThMarmite(g){
+  thPts(g,'#3A1E08',[9,28.3,16,29.2,23,28.3],1.8);
+  g.strokeStyle='#2A1206';g.lineWidth=1.8;g.beginPath();ell(g,3.6,16,2.2,3.2);g.stroke();g.beginPath();ell(g,28.4,16,2.2,3.2);g.stroke();
+  g.beginPath();g.moveTo(5,11);g.lineTo(27,11);g.quadraticCurveTo(30,27,16,27.5);g.quadraticCurveTo(2,27,5,11);g.closePath();thF(g,'#6A3A1A','#2A1206');
+  g.fillStyle='#E3001B';g.fillRect(5.6,16.5,10.4,3.2);g.fillStyle='#FFD23A';g.fillRect(16,16.5,10.4,3.2);
+  g.strokeStyle='#A86A3A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(8,22);g.quadraticCurveTo(9,25,13,25.6);g.stroke();
+  thPts(g,'#FF8A1E',[11.5,7.6],2.1);thPts(g,'#5E9A2E',[16.5,6.6],2.2);thPts(g,'#D11A1A',[21,7.8],1.9);
+  g.beginPath();rrect(g,3.5,8.6,25,3.8,1.8);thF(g,'#7A4A22','#2A1206',1.3);
+}
+function dThBoogg(g){
+  g.beginPath();g.arc(16,19.5,10.3,0,6.2832);thF(g,'#F7F9FC','#3A4250');
+  g.beginPath();rrect(g,10,3.2,12,7.5,1.5);thF(g,'#1C1A22','#000000');g.beginPath();rrect(g,7,9.6,18,2.6,1.2);thF(g,'#1C1A22','#000000');
+  g.fillStyle='#E3001B';g.fillRect(10.6,7.6,10.8,1.6);
+  thPts(g,'#1C1A22',[12,17.5,20,17.5],1.4);thPts(g,'#1C1A22',[11,24,13.5,25.5,16,26,18.5,25.5,21,24],0.8);
+  g.beginPath();g.moveTo(16,19.6);g.lineTo(23.8,21.4);g.lineTo(16,22.6);g.closePath();thF(g,'#FF8A1E','#8A3A00',1);
+  thMeche(g,21,3.6,24.5,0.6,26.2,3.8);
+}
+function dThMalakoff(g){
+  g.beginPath();rrect(g,4,21,24,6.5,2.5);thF(g,'#E8CF9A','#7A5A2A');
+  g.beginPath();g.moveTo(5.5,22);g.quadraticCurveTo(5,6,16,6);g.quadraticCurveTo(27,6,26.5,22);g.closePath();thF(g,'#E0A23A','#6A3E08');
+  thPts(g,'#B5761E',[10,14.5,14,10.5,19.5,12,22.5,17,13,18.5,17.5,16],1);
+  g.strokeStyle='#FFE2A8';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(9,12);g.quadraticCurveTo(12,7.6,17,8);g.stroke();
+  g.beginPath();ell(g,25.5,26.3,3.6,1.6,-0.4);thF(g,'#5E9A2E','#1F5A14',1);
+}
+function dThCoco(g){
+  g.beginPath();g.arc(16,18.5,10.8,0,6.2832);thF(g,'#7A4A22','#2A1206');
+  thTraits(g,'#4A2A10',1,[7.5,17,9.5,20,10,24,12.5,26,22,25,24,22.5,23.5,15,25.5,17.5,13,10,15,11.5,19,9.5,21,11.5]);
+  thPts(g,'#2A1206',[12.3,15,19.7,15,16,20.5],1.8);
+  g.strokeStyle='#B8865A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(8.5,13.5);g.quadraticCurveTo(10.5,10,14,9);g.stroke();
+  thMeche(g,16,7.7,18,2.5,22,3.4);
+}
+function dThLongeole(g){
+  thTraits(g,'#F4F1EA',2.2,[32,10,32,4,32,56,32,62]);
+  g.beginPath();rrect(g,23,10,18,46,9);thF(g,'#A8553A','#3A1208',2.4);
+  thTraits(g,'#D98A6A',2.4,[27.5,18,27.5,47]);thPts(g,'#F3D9C0',[34,20,37,30,33,38,36,47,31.5,28,34.5,53],1.3);thPts(g,'#5E9A2E',[36,24,32,44,37,39],1);
+}
+function dThBratwurst(g){
+  var y;g.beginPath();rrect(g,24,6,16,52,8);thF(g,'#F0D9B0','#5A3A10',2.4);
+  g.strokeStyle='#8A5218';g.lineWidth=2.6;g.lineCap='round';for(y=15;y<=50;y+=8.5){g.beginPath();g.moveTo(27.5,y+3);g.lineTo(36.5,y-3);g.stroke();}
+  thTraits(g,'#FFF6E0',1.6,[27,11,27,50]);
+  g.beginPath();ell(g,32,59,8,3.8);thF(g,'#FFD23A','#8A6A00',1.6);thTraits(g,'#FFF0A0',1.2,[28,58.2,33,57.6]);
+}
+function dThSaucisseChoux(g){
+  g.strokeStyle='#E8D9B0';g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(32,11);g.quadraticCurveTo(25,1,34,3);g.quadraticCurveTo(40,5,32,11);g.stroke();
+  g.beginPath();rrect(g,22,11,20,47,10);thF(g,'#8A3A2A','#2A0E06',2.4);
+  thTraits(g,'#C96A52',2.2,[26.5,19,26.5,49]);thPts(g,'#8FBF5A',[31,19,37,25,31,32,37,39,30,45,35.5,51,34.5,15.5],1.5);
+  thTraits(g,'#E8D9B0',1.6,[23,54,41,54]);
+}
+function dThBoomerang(g){
+  g.beginPath();g.moveTo(10,55);g.quadraticCurveTo(5,49,11,44);g.lineTo(27,13);g.quadraticCurveTo(32,5,37,13);g.lineTo(53,44);g.quadraticCurveTo(59,49,54,55);g.quadraticCurveTo(48,59,44,51);g.lineTo(32,28);g.lineTo(20,51);g.quadraticCurveTo(16,59,10,55);g.closePath();thF(g,'#C98A3E','#3A1E08',2.4);
+  thTraits(g,'#E3001B',3,[13.5,44.5,21,48,50.5,44.5,43,48]);thTraits(g,'#2A1608',2,[27,19,37,19]);
+  thPts(g,'#FFF6DC',[20,37,23.5,30.5,40.5,30.5,44,37,32,13.5,13,51,51,51],1.5);
+  thTraits(g,'#E8B66A',1.4,[16,40,25,22.5]);
+}
+function dThPave(g){
+  g.beginPath();g.moveTo(10,25);g.lineTo(28,34);g.lineTo(28,53);g.lineTo(10,44);g.closePath();thF(g,'#5A3218','#2A1206',1.7);
+  g.beginPath();g.moveTo(46,25);g.lineTo(28,34);g.lineTo(28,53);g.lineTo(46,44);g.closePath();thF(g,'#3E2210','#2A1206',1.7);
+  g.beginPath();g.moveTo(28,16);g.lineTo(46,25);g.lineTo(28,34);g.lineTo(10,25);g.closePath();thF(g,'#8A5A32','#2A1206',1.7);
+  thPts(g,'#C9A27A',[22,24,28,20.5,33,26,27,28.5,37,24,19,27,31,23],1);thTraits(g,'#7A4A28',1.2,[13,31,13,41]);
+}
+function dThTruffe(g){
+  g.beginPath();g.arc(19,37,10,0,6.2832);thF(g,'#5A3218','#2A1206',1.7);g.beginPath();g.arc(37,37,10,0,6.2832);thF(g,'#6A3A1A','#2A1206',1.7);
+  g.beginPath();g.moveTo(6,43);g.lineTo(50,43);g.lineTo(45,53);g.lineTo(11,53);g.closePath();thF(g,'#F4F1EA','#8A8FA0',1.5);thTraits(g,'#C9CED6',1.1,[14,44,16,52,22,44,23,52,34,44,33,52,42,44,40,52]);
+  g.beginPath();g.arc(28,24,10,0,6.2832);thF(g,'#4A2810','#2A1206',1.7);
+  thPts(g,'#C9A27A',[13,33,17,30,23,35,34,32,40,31,43,36],1);
+  g.strokeStyle='#F4F1EA';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(20.5,25);g.lineTo(24,20);g.lineTo(27.5,26);g.lineTo(31.5,20);g.lineTo(35.5,25);g.stroke();
+}
+function dThRaisinee(g){
+  g.beginPath();ell(g,28,38,22,13);thF(g,'#D9A04E','#4A2A08',1.8);
+  g.beginPath();ell(g,28,34,22,13);thF(g,'#E6B866','#4A2A08',1.8);g.beginPath();ell(g,28,34,17.5,9.5);thF(g,'#4A2412','#2A1206',1.4);
+  g.strokeStyle='#8A5A32';g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(17,31);g.quadraticCurveTo(24,26.5,33,28);g.stroke();
+  thPts(g,'#F6DDA6',[8,33,12,26.5,20,23,28,22,36,23,44,26.5,48,33],1.2);
+}
+function dThPavlova(g){
+  g.beginPath();g.moveTo(8,49);g.quadraticCurveTo(3,37,12,32);g.lineTo(44,32);g.quadraticCurveTo(53,37,48,49);g.closePath();thF(g,'#FFF6E6','#8A7A5A',1.7);
+  g.strokeStyle='#E6D6B8';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(13,38.5);g.quadraticCurveTo(28,42.5,43,38.5);g.moveTo(12,44);g.quadraticCurveTo(28,48,44,44);g.stroke();
+  g.beginPath();g.moveTo(10,32.5);g.quadraticCurveTo(12,24,19,27);g.quadraticCurveTo(22,19.5,28,24.5);g.quadraticCurveTo(34,19.5,37,27);g.quadraticCurveTo(44,24,46,32.5);g.closePath();thF(g,'#FFFFFF','#8A8FA0',1.5);
+  thPts(g,'#E3001B',[17.5,24.5,37.5,24.5],4.2);thPts(g,'#FFB0B0',[16.3,23.3,36.3,23.3],1.1);thPts(g,'#7BC043',[27.5,20.5],4.6);thPts(g,'#F7F9E0',[27.5,20.5],1.7);
+  thPts(g,'#1C1A22',[25.5,19.5,29.5,19.5,27.5,22.8,25.3,22,29.7,22],0.5);thPts(g,'#FFC83A',[22.5,29.5,32.5,29.5,27.5,30.5],1.6);
+}
+function thL(fr,de,it,es,en){return{fr:fr,de:de,it:it,es:es,en:en};}
+/* Tokyo, Kyoto, Séoul, Montréal, Los Angeles, Miami, Dubaï, Singapour, Zoug, Lisbonne (Dom, 30.11.2026) */
+function thBol(g,c,o,bande){g.beginPath();g.moveTo(3,14);g.lineTo(29,14);g.quadraticCurveTo(28,28,20,28.5);g.lineTo(12,28.5);g.quadraticCurveTo(4,28,3,14);g.closePath();thF(g,c,o);if(bande){g.fillStyle=bande;g.fillRect(6.5,20.5,19,2);}}
+function dThRamen(g){
+  thTraits(g,'#8A5218',1.6,[19,2,24,13,22.5,1.5,27,12.5]);thBol(g,'#C8281E','#4A0A08','#1C1A22');
+  g.beginPath();ell(g,16,14,13,4.8);thF(g,'#F2D27A','#7A5A1E',1.2);
+  g.strokeStyle='#C9962E';g.lineWidth=1;g.beginPath();g.moveTo(6,14);g.quadraticCurveTo(9,11.5,12,14);g.quadraticCurveTo(15,16.5,18,14);g.moveTo(8,16);g.quadraticCurveTo(11,13.5,14,16);g.stroke();
+  g.beginPath();ell(g,21.5,13.5,3.2,2.3);thF(g,'#FFFFFF','#8A8FA0',0.9);thPts(g,'#FFB02E',[21.5,13.5],1.2);thPts(g,'#3FA63A',[10,12.3,14.5,12],0.9);
+}
+function dThSushi(g){
+  thTraits(g,'#4A2A08',2,[7,26,7,28.5,25,26,25,28.5]);g.beginPath();rrect(g,2.5,21,27,5,1.5);thF(g,'#C98A3E','#4A2A08');
+  g.beginPath();rrect(g,4.5,14.5,10.5,7,3);thF(g,'#FFFFFF','#8A8FA0',1.1);g.beginPath();rrect(g,3.5,11,12.5,5.5,2.6);thF(g,'#FF8A4A','#8A3A0A',1.1);thTraits(g,'#FFD0B0',0.9,[6,12.2,8,15.3,9.5,12.2,11.5,15.3,13,12.2,14.5,15]);
+  g.beginPath();rrect(g,17,14.5,10.5,7,3);thF(g,'#FFFFFF','#8A8FA0',1.1);g.beginPath();rrect(g,16,11,12.5,5.5,2.6);thF(g,'#D11A3A','#5A0010',1.1);thTraits(g,'#FF8AA0',0.9,[19,12.5,25,12.5]);
+  thPts(g,'#3FA63A',[15.8,7.5],2);
+}
+function dThBibimbap(g){
+  thBol(g,'#2A2A33','#0A0A12');g.beginPath();ell(g,16,14,13,5.2);thF(g,'#F6EBCF','#3A2A10',1.2);
+  thPts(g,'#FF8A1E',[8.5,13.5],2.4);thPts(g,'#3FA63A',[12.5,10.8],2.3);thPts(g,'#7A4A1E',[19.5,10.8],2.3);thPts(g,'#D11A1A',[23.5,13.5],2.4);thPts(g,'#F2E2A0',[11.5,16.8,20.5,16.8],2);
+  g.beginPath();ell(g,16,14,3.8,2.6);thF(g,'#FFFFFF','#8A8FA0',0.9);thPts(g,'#FFB02E',[16,14],1.5);
+}
+function dThCubain(g){
+  g.beginPath();rrect(g,3,20.5,26,6,2.5);thF(g,'#D9A04E','#4A2A08');
+  g.fillStyle='#F2A0A0';g.fillRect(4,17.6,24,3.2);g.fillStyle='#FFD23A';g.fillRect(4,15.6,24,2.2);g.fillStyle='#5E9A2E';g.fillRect(4,14.2,24,1.6);
+  g.strokeStyle='#2A1608';g.lineWidth=1;g.strokeRect(4,14.2,24,6.6);
+  g.beginPath();g.moveTo(3,14.5);g.quadraticCurveTo(3,8,9,8);g.lineTo(23,8);g.quadraticCurveTo(29,8,29,14.5);g.closePath();thF(g,'#E2A24A','#4A2A08');
+  thTraits(g,'#8A5218',1.2,[8,9.5,6.5,13.5,13,9,11.5,13.5,18,9,16.5,13.5,23,9.5,21.5,13.5]);
+}
+function dThShawarma(g){
+  g.beginPath();g.moveTo(8,8);g.lineTo(24,8);g.lineTo(20,29);g.lineTo(12,29);g.closePath();thF(g,'#EAD9B0','#3A2A10');
+  g.beginPath();ell(g,16,8,8.2,3.6);thF(g,'#7A4A1E','#3A2A10',1.2);thPts(g,'#6BBF3A',[12,7.5,19,9],1.8);thPts(g,'#E3001B',[15.5,6.8,21,7.2],1.5);thPts(g,'#FFF6DC',[13.5,9.6,17.8,8],1.1);
+  g.beginPath();g.moveTo(9.4,16);g.lineTo(22.6,16);g.lineTo(20,29);g.lineTo(12,29);g.closePath();thF(g,'#F4F1EA','#8A8FA0',1.2);thTraits(g,'#D11A1A',1.4,[10.5,19.5,21.5,19.5,11.2,23.5,20.8,23.5]);
+}
+function dThCrabe(g){
+  g.beginPath();ell(g,16,22,13.5,6.5);thF(g,'#F4F1EA','#3A2A4F');g.beginPath();ell(g,16,22,10.5,4.4);thF(g,'#E0531E','#8A2A0A',1);
+  thTraits(g,'#8A1208',1.6,[9,17,4.5,13,23,17,27.5,13,9,20,5,21,23,20,27,21]);
+  g.beginPath();ell(g,16,17.5,7.5,5);thF(g,'#E3301E','#6A0A08');
+  g.beginPath();g.arc(5,10.5,3,0,6.2832);thF(g,'#E3301E','#6A0A08',1.2);g.beginPath();g.arc(27,10.5,3,0,6.2832);thF(g,'#E3301E','#6A0A08',1.2);
+  thPts(g,'#FFFFFF',[13.5,14.5,18.5,14.5],1.5);thPts(g,'#1C1A22',[13.5,14.5,18.5,14.5],0.7);
+}
+function dThSardines(g){
+  var k,y;g.beginPath();ell(g,16,19,13.5,8.5);thF(g,'#F4F1EA','#3A2A4F');
+  for(k=0;k<2;k++){y=16.5+k*6;g.beginPath();g.moveTo(5,y);g.quadraticCurveTo(13,y-4.2,22,y);g.lineTo(26.5,y-2.6);g.lineTo(26.5,y+2.6);g.lineTo(22,y);g.quadraticCurveTo(13,y+4.2,5,y);g.closePath();thF(g,'#9FB4C8','#2A3A50',1.1);
+    thTraits(g,'#3A2A10',1,[10,y-2,11.5,y+2,13.5,y-2.4,15,y+2.4,17,y-2,18.5,y+2]);thPts(g,'#1C1A22',[7.5,y-0.5],0.7);}
+  g.beginPath();g.moveTo(18,11);g.arc(22,11,4,3.1416,0,false);g.closePath();thF(g,'#FFE14A','#8A6A00',1);
+}
+function dThMaki(g){
+  g.beginPath();g.arc(16,16,12,0,6.2832);thF(g,'#1C2A22','#0A120E');g.beginPath();g.arc(16,16,9.2,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1);
+  thPts(g,'#E6E9EE',[11,12,20.5,11.5,21.5,20,11,20.5,16,22.5,16,9.5],0.9);
+  g.beginPath();rrect(g,12,12,5,5,1.2);thF(g,'#FF8A4A','#8A3A0A',1);g.beginPath();rrect(g,16.5,15.5,4,4.5,1.2);thF(g,'#6BBF3A','#1F5A14',1);thPts(g,'#FFD23A',[13.5,19],1.6);
+}
+function dThEventail(g){
+  g.beginPath();g.moveTo(16,27);g.lineTo(2.5,13);g.quadraticCurveTo(16,-1,29.5,13);g.closePath();thF(g,'#D11A3A','#5A0010');
+  thTraits(g,'#FFD86B',1,[16,27,6,10.5,16,27,11,7.5,16,27,16,6,16,27,21,7.5,16,27,26,10.5]);
+  g.strokeStyle='#FFD86B';g.lineWidth=1.4;g.beginPath();g.moveTo(5.5,15.5);g.quadraticCurveTo(16,4.5,26.5,15.5);g.stroke();
+  thPts(g,'#FFFFFF',[10,12,16,9.5,22,12],1.1);thPts(g,'#2A1608',[16,27],1.8);thPts(g,'#FFD86B',[16,27],0.8);
+}
+function dThManette(g){
+  g.beginPath();g.moveTo(6,9);g.lineTo(26,9);g.quadraticCurveTo(31,11,30,22);g.quadraticCurveTo(29,27,25,25.5);g.lineTo(21,20);g.lineTo(11,20);g.lineTo(7,25.5);g.quadraticCurveTo(3,27,2,22);g.quadraticCurveTo(1,11,6,9);g.closePath();thF(g,'#3A3A46','#0A0A12');
+  g.fillStyle='#F4F1EA';g.fillRect(7.5,12.2,1.8,6);g.fillRect(5.4,14.3,6,1.8);
+  thPts(g,'#E3001B',[25,13],1.4);thPts(g,'#3BB7E8',[22,15.5],1.4);thPts(g,'#FFD23A',[25,18],1.4);thPts(g,'#6BBF3A',[28,15.5],1.4);
+  thPts(g,'#1C1A22',[13,16.5,19,16.5],2);thPts(g,'#6A6A78',[13,16.5,19,16.5],0.9);
+}
+function thAnneau(g,c,o){g.strokeStyle=o;g.lineWidth=10.2;g.beginPath();g.arc(16,16,8.2,0,6.2832);g.stroke();g.strokeStyle=c;g.lineWidth=7.4;g.beginPath();g.arc(16,16,8.2,0,6.2832);g.stroke();}
+function dThBagel(g){
+  thAnneau(g,'#D9963F','#4A2A08');
+  g.strokeStyle='#F3C98A';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.arc(16,16,10,3.6,4.9);g.stroke();
+  thPts(g,'#FFF6DC',[8.5,13,10,20.5,15,24,22,22,24,15,20.5,9,14,8,23.5,19],0.8);thPts(g,'#2A1608',[11.5,9.5,8,17,18,24.3,24.3,11.5,12.5,23],0.6);
+}
+function dThEtoile(g){
+  var i,a,r;g.beginPath();g.arc(16,16,13,0,6.2832);thF(g,'#3A3A46','#0A0A12');
+  g.beginPath();for(i=0;i<10;i++){a=-1.5708+i*0.62832;r=i%2?4.8:11.5;g[i?'lineTo':'moveTo'](16+Math.cos(a)*r,16.5+Math.sin(a)*r);}g.closePath();thF(g,'#F58FB5','#C9962E',1.6);
+  g.beginPath();g.arc(16,17,2.4,0,6.2832);thF(g,'#C9962E','#6A4A0A',0.9);thPts(g,'#8A8FA0',[6,10,26,10,8,24,24,24.5],0.6);
+}
+function dThBouee(g){
+  var i;thAnneau(g,'#FFFFFF','#2A1608');
+  g.strokeStyle='#FF5FA2';g.lineWidth=7.4;g.lineCap='butt';for(i=0;i<4;i++){g.beginPath();g.arc(16,16,8.2,i*1.5708+0.35,i*1.5708+1.2);g.stroke();}
+  g.strokeStyle='rgba(255,255,255,0.7)';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.arc(16,16,10.2,3.7,4.6);g.stroke();
+}
+function dThJeton(g){
+  g.beginPath();g.arc(16,16,12.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A');g.beginPath();g.arc(16,16,9.6,0,6.2832);thF(g,'#F6D98A','#B8862E',1);
+  thTraits(g,'#6A4A0A',1.8,[13.5,10.5,12.5,21.5,19.5,10.5,18.5,21.5,10.5,13.8,22,13.8,10,18.2,21.5,18.2]);
+  g.strokeStyle='#FFF3C8';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.arc(16,16,11,3.5,4.6);g.stroke();
+}
+function dThTakoyaki(g){
+  g.beginPath();g.arc(16,19,10.5,0,6.2832);thF(g,'#D9963F','#4A2A08');
+  g.beginPath();g.moveTo(6.5,15.5);g.quadraticCurveTo(16,6,25.5,15.5);g.quadraticCurveTo(22,19,19,16.5);g.quadraticCurveTo(16,20,12.5,17);g.quadraticCurveTo(9,19.5,6.5,15.5);g.closePath();thF(g,'#5A2E18','#2A1206',1);
+  g.strokeStyle='#FFF6DC';g.lineWidth=1.2;g.lineJoin='round';g.beginPath();g.moveTo(9,14);g.lineTo(12,11.5);g.lineTo(14.5,14.5);g.lineTo(17.5,11);g.lineTo(20,14);g.lineTo(23,12.5);g.stroke();
+  thPts(g,'#3FA63A',[11,16,16,13,21,16],0.8);thMeche(g,17,9,19,3.5,23,4);
+}
+function dThLanterne(g){
+  thTraits(g,'#FFD86B',1.2,[14,28,14,31,16,28,16,31.5,18,28,18,31]);
+  g.beginPath();rrect(g,11,4.5,10,3,1);thF(g,'#1C1A22','#000000',1);g.beginPath();rrect(g,11,25,10,3,1);thF(g,'#1C1A22','#000000',1);
+  g.beginPath();ell(g,16,16,10.5,9.5);thF(g,'#E3301E','#6A0A08');
+  g.strokeStyle='#8A1208';g.lineWidth=1;g.beginPath();ell(g,16,16,6.5,9.5);g.stroke();g.beginPath();ell(g,16,16,2.5,9.5);g.stroke();
+  g.strokeStyle='#FFB0A0';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(8,13);g.quadraticCurveTo(9,9.5,12,8.5);g.stroke();
+  thMeche(g,16,4.5,18,0.8,21.5,1.6);
+}
+function dThKimchi(g){
+  g.beginPath();g.moveTo(8,10);g.quadraticCurveTo(1,19,8,28);g.lineTo(24,28);g.quadraticCurveTo(31,19,24,10);g.closePath();thF(g,'#7A4A22','#2A1206');
+  g.beginPath();ell(g,16,10,8.5,3.4);thF(g,'#E3301E','#6A0A08',1.2);thPts(g,'#FF8A4A',[12,9.5,19.5,10.5],1.4);thPts(g,'#6BBF3A',[16,8.6,21,9],1.1);
+  g.strokeStyle='#A86A3A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(7.5,15);g.quadraticCurveTo(6,19,8,23.5);g.stroke();
+  g.fillStyle='#F4F1EA';g.beginPath();rrect(g,11.5,16,9,7,1.2);g.fill();thPts(g,'#E3001B',[16,19.5],2);thMeche(g,16,7,18.5,2.5,22.5,3);
+}
+function dThRondelle(g){
+  g.beginPath();g.moveTo(3,13);g.lineTo(3,21);g.quadraticCurveTo(16,29.5,29,21);g.lineTo(29,13);g.closePath();thF(g,'#1C1A22','#000000');
+  thTraits(g,'#6A6A78',1,[6,19,6,22,10,21,10,24.3,22,21,22,24.3,26,19,26,22]);
+  g.beginPath();ell(g,16,13,13,6);thF(g,'#3A3A46','#000000');g.strokeStyle='#6A6A78';g.lineWidth=1.1;g.beginPath();ell(g,16,13,9.5,4);g.stroke();
+  g.beginPath();g.moveTo(16,9.6);g.lineTo(17.4,12);g.lineTo(20,12.4);g.lineTo(18,14.2);g.lineTo(18.6,16.6);g.lineTo(16,15.4);g.lineTo(13.4,16.6);g.lineTo(14,14.2);g.lineTo(12,12.4);g.lineTo(14.6,12);g.closePath();g.fillStyle='#E3001B';g.fill();
+  thMeche(g,24,9,27,4,30,6);
+}
+function dThAvocat(g){
+  g.beginPath();g.moveTo(16,4);g.bezierCurveTo(9,6,3,16,5,22);g.bezierCurveTo(7,30,25,30,27,22);g.bezierCurveTo(29,16,23,6,16,4);g.closePath();thF(g,'#3E7A2A','#143A0E');
+  g.beginPath();g.moveTo(16,7);g.bezierCurveTo(11,9,6.5,16.5,8,21.5);g.bezierCurveTo(10,27.5,22,27.5,24,21.5);g.bezierCurveTo(25.5,16.5,21,9,16,7);g.closePath();thF(g,'#D9E88A','#7A9A2E',1);
+  g.beginPath();g.arc(16,20,4.6,0,6.2832);thF(g,'#7A4A22','#2A1206',1.2);thPts(g,'#B8865A',[14.5,18.5],1.2);thMeche(g,16,4,18.5,0.5,22,1.5);
+}
+function dThLampe(g){
+  g.beginPath();ell(g,16,27,6,2);thF(g,'#C9962E','#6A4A0A',1.1);thTraits(g,'#6A4A0A',2.2,[16,23,16,26.5]);
+  g.strokeStyle='#6A4A0A';g.lineWidth=1.8;g.beginPath();g.arc(6.5,18.5,3.4,0.6,5.2);g.stroke();
+  g.beginPath();g.moveTo(8,17);g.quadraticCurveTo(8,24,16,24);g.quadraticCurveTo(22,24,24,19);g.quadraticCurveTo(27,15,31,13.5);g.quadraticCurveTo(27,13,23,15);g.lineTo(9,15);g.closePath();thF(g,'#E9C46A','#6A4A0A');
+  g.beginPath();g.moveTo(11,15);g.quadraticCurveTo(15,9,19,15);g.closePath();thF(g,'#E9C46A','#6A4A0A',1.2);thPts(g,'#E3001B',[15,11],1.3);thTraits(g,'#FFF3C8',1.2,[11,18,12.5,21]);
+  g.strokeStyle='#B79CFF';g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(30,12);g.quadraticCurveTo(26,8,29,5);g.quadraticCurveTo(31,3,28.5,1.5);g.stroke();
+}
+function dThDurian(g){
+  var i,a;thTraits(g,'#5A3A10',2.4,[16,8,16.5,4.5]);
+  g.beginPath();for(i=0;i<24;i++){a=i*0.2618;g[i?'lineTo':'moveTo'](16+Math.cos(a)*(i%2?9.2:12.6),18.5+Math.sin(a)*(i%2?8.4:11.6));}g.closePath();thF(g,'#A8B43A','#3A4A0E');
+  thTraits(g,'#6A7A1E',1,[11,14,13,16,18,13,20,15,13,21,15,23,20,20,22,22,16,17,17.5,19]);
+  g.strokeStyle='#D9E08A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(9.5,15);g.quadraticCurveTo(11,11.5,14.5,10.5);g.stroke();
+  thMeche(g,16.5,4.5,19,0.8,22.5,2);
+}
+function dThCerise(g){
+  g.beginPath();g.arc(16,20,9.8,0,6.2832);thF(g,'#C8102E','#4A0010');
+  g.strokeStyle='#FF8AA0';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(9.5,17);g.quadraticCurveTo(11,13,14.5,12);g.stroke();
+  g.beginPath();g.moveTo(17.5,7);g.quadraticCurveTo(24,2,28,7);g.quadraticCurveTo(23,10.5,17.5,7);g.closePath();thF(g,'#3FA63A','#14501A',1.1);
+  g.strokeStyle='#5A3A10';g.lineWidth=1.8;g.beginPath();g.moveTo(16,10.5);g.quadraticCurveTo(15.5,6,13,3.5);g.stroke();thPts(g,'#FFD86B',[12.6,3.2],2.2);thPts(g,'#FFFFFF',[12.6,3.2],1);
+}
+function dThChataigne(g){
+  g.beginPath();g.moveTo(16,5);g.bezierCurveTo(24,9,29,17,27,23);g.quadraticCurveTo(16,31,5,23);g.bezierCurveTo(3,17,8,9,16,5);g.closePath();thF(g,'#7A3E1A','#2A1206');
+  g.beginPath();g.moveTo(6.5,23.5);g.quadraticCurveTo(16,30,25.5,23.5);g.quadraticCurveTo(16,21,6.5,23.5);g.closePath();thF(g,'#D9B88A','#5A3A10',1);
+  g.beginPath();g.moveTo(13,10);g.quadraticCurveTo(16,16,19,10.5);g.quadraticCurveTo(16,12,13,10);g.closePath();thF(g,'#F2E2A0','#5A3A10',0.9);
+  g.strokeStyle='#B8703A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(8.5,18);g.quadraticCurveTo(9,13,12,10.5);g.stroke();thMeche(g,16,5,18.5,1,22,2.2);
+}
+function dThYakitori(g){
+  var y,i=0;thTraits(g,'#C9A66B',3,[32,4,32,62]);
+  for(y=10;y<=40;y+=10){g.beginPath();rrect(g,23,y,18,9,3.5);if(i++%2)thF(g,'#8FBF5A','#2A5A14',2);else thF(g,'#B8632E','#3A1208',2);}
+  thTraits(g,'#5A2E10',1.6,[26,13,38,16,26,33,38,36]);thTraits(g,'#F3C98A',1.4,[26,12.5,30,12.5,26,32.5,30,32.5]);
+}
+function dThKatana(g){
+  g.beginPath();g.moveTo(29.5,44);g.lineTo(29.5,10);g.quadraticCurveTo(30,4,34.5,3);g.lineTo(34.5,44);g.closePath();thF(g,'#E6E9EE','#3A4250',2);thTraits(g,'#FFFFFF',1.2,[31,40,31,10]);
+  g.beginPath();rrect(g,28.5,47,7,15,2);thF(g,'#1C1A22','#000000',2);thTraits(g,'#F4F1EA',1.3,[29,50,35,53,29,54,35,57,29,58,35,61,35,50,29,53,35,54,29,57]);
+  g.beginPath();ell(g,32,45.5,7.5,2.6);thF(g,'#E9C46A','#6A4A0A',1.8);
+}
+function dThClavier(g){
+  var x,y,n=0;g.beginPath();rrect(g,20,5,24,55,3.5);thF(g,'#2A2A33','#0A0A12',2.4);
+  for(y=9;y<52;y+=6.2)for(x=23;x<40;x+=6.2){n++;g.fillStyle=n%7===0?'#E3001B':n%5===0?'#3BB7E8':'#F4F1EA';g.fillRect(x,y,4.6,4.6);}
+  g.fillStyle='#6BBF3A';g.fillRect(23,53,17,3);
+}
+function dThHockey(g){
+  g.beginPath();g.moveTo(34,3);g.lineTo(39,3);g.lineTo(35,50);g.quadraticCurveTo(34.5,57,28,58.5);g.lineTo(16,61);g.quadraticCurveTo(12,61,12.5,57.5);g.quadraticCurveTo(13,55,17,54.5);g.lineTo(27,53);g.quadraticCurveTo(30,52,30.3,48);g.closePath();thF(g,'#D9A04E','#3A1E08',2.4);
+  g.fillStyle='#1C1A22';g.fillRect(33.8,4.2,5.2,7);g.beginPath();g.moveTo(14,56.3);g.lineTo(26,54.4);g.lineTo(26.4,57.8);g.lineTo(15,59.9);g.closePath();g.fill();
+  g.fillStyle='#E3001B';g.fillRect(32.6,22,5.2,3);g.fillStyle='#FFFFFF';g.fillRect(32.3,26,5.2,2);
+}
+function dThSkate(g){
+  g.fillStyle='#8A8FA0';g.fillRect(37,13,5,3);g.fillRect(37,48,5,3);
+  g.beginPath();rrect(g,41,10.5,6,8,2.5);thF(g,'#F4F1EA','#2A2A33',1.6);g.beginPath();rrect(g,41,45.5,6,8,2.5);thF(g,'#F4F1EA','#2A2A33',1.6);
+  g.beginPath();rrect(g,23,4,15,56,7.5);thF(g,'#E86A1E','#3A1E08',2.4);
+  thTraits(g,'#FFD23A',2.2,[26,16,35,22,26,26,35,32,26,36,35,42]);thPts(g,'#3BB7E8',[30.5,9.5,30.5,54.5],1.6);
+}
+function dThFlamant(g){
+  thTraits(g,'#F27BA0',2.6,[33,36,33,60]);thTraits(g,'#F27BA0',2,[33,60,27,62]);
+  g.strokeStyle='#8A1E4A';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(40,24);g.quadraticCurveTo(48,16,40,10);g.quadraticCurveTo(36,7,38,5);g.stroke();
+  g.strokeStyle='#FF8FB8';g.lineWidth=4;g.beginPath();g.moveTo(40,24);g.quadraticCurveTo(48,16,40,10);g.quadraticCurveTo(36,7,38,5);g.stroke();
+  g.beginPath();ell(g,32,28,11,8.5,-0.2);thF(g,'#FF8FB8','#8A1E4A',2.2);
+  g.beginPath();g.moveTo(22,24);g.quadraticCurveTo(15,26,18,33);g.quadraticCurveTo(24,31,26,26);g.closePath();thF(g,'#FF6FA2','#8A1E4A',1.6);
+  g.beginPath();g.arc(39,5.5,4,0,6.2832);thF(g,'#FF8FB8','#8A1E4A',1.8);
+  g.beginPath();g.moveTo(35.5,5);g.lineTo(28.5,7);g.lineTo(31,10.5);g.lineTo(36,8.5);g.closePath();thF(g,'#1C1A22','#000000',1.2);thPts(g,'#1C1A22',[39.5,4.5],0.9);
+}
+function dThKebab(g){
+  thTraits(g,'#C9CED6',2.6,[32,3,32,56]);g.strokeStyle='#8A8FA0';g.lineWidth=2.4;g.beginPath();g.arc(32,59,3.4,0,6.2832);g.stroke();
+  g.beginPath();rrect(g,24,9,16,9,3);thF(g,'#8A4A22','#2A1206',2);g.beginPath();g.arc(32,23.5,5.6,0,6.2832);thF(g,'#E3301E','#6A0A08',2);
+  g.beginPath();rrect(g,24,29,16,9,3);thF(g,'#8A4A22','#2A1206',2);g.beginPath();rrect(g,25,39.5,14,6.5,2.5);thF(g,'#6BBF3A','#1F5A14',2);
+  g.beginPath();rrect(g,24,47,16,7,3);thF(g,'#8A4A22','#2A1206',2);thTraits(g,'#3A1E08',1.4,[27,11.5,37,14.5,27,31.5,37,34.5]);
+}
+function dThSatay(g){
+  var y;thTraits(g,'#C9A66B',3,[32,4,32,62]);
+  for(y=8;y<=34;y+=13){g.beginPath();rrect(g,24,y,16,12,5);thF(g,'#C9782E','#3A1E08',2);thTraits(g,'#5A2E10',1.6,[27,y+3,37,y+6,27,y+7,37,y+10]);}
+  g.beginPath();ell(g,44,52,7,4.2);thF(g,'#B8763A','#3A1E08',1.6);thPts(g,'#E8C08A',[42,51,46,53],1.2);
+}
+function dThChourico(g){
+  thTraits(g,'#F4F1EA',2.2,[32,10,32,4,32,56,32,62]);
+  g.beginPath();rrect(g,23,10,18,46,9);thF(g,'#B8301E','#3A0A06',2.4);
+  thTraits(g,'#E86A52',2.4,[27.5,18,27.5,47]);thPts(g,'#F3D9C0',[34,20,37,30,33,38,36,47,31.5,28,34.5,53],1.4);thTraits(g,'#3A0A06',1.4,[24,22,40,22,24,34,40,34,24,46,40,46]);
+}
+function dThDango(g){
+  thTraits(g,'#C9A66B',3,[28,12,28,56]);
+  g.beginPath();g.arc(28,17,8.5,0,6.2832);thF(g,'#FF9EC2','#8A1E4A',1.7);g.beginPath();g.arc(28,31,8.5,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.7);g.beginPath();g.arc(28,45,8.5,0,6.2832);thF(g,'#9FCF6A','#2A5A14',1.7);
+  thPts(g,'#FFFFFF',[25,14,25,42],1.6);thPts(g,'#E6E9EE',[25,28],1.6);
+}
+function dThMatcha(g){
+  g.strokeStyle='#DFF0B0';g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(24,20);g.quadraticCurveTo(20,15,25,11);g.moveTo(32,20);g.quadraticCurveTo(28,14,33,9);g.stroke();
+  g.beginPath();g.moveTo(7,28);g.lineTo(49,28);g.quadraticCurveTo(48,50,36,51);g.lineTo(20,51);g.quadraticCurveTo(8,50,7,28);g.closePath();thF(g,'#3A3A46','#0A0A12',1.8);
+  g.beginPath();ell(g,28,28,21,7.5);thF(g,'#8FBF3A','#2A4A0E',1.6);g.beginPath();ell(g,28,28,13,4);g.fillStyle='#B4DA6A';g.fill();thPts(g,'#DFF0B0',[22,27,30,29.5,34,26.5],1.5);
+  g.strokeStyle='#6A6A78';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(12,36);g.quadraticCurveTo(14,45,21,47.5);g.stroke();
+}
+function dThBingsu(g){
+  g.beginPath();rrect(g,20,50,16,3.5,1.5);thF(g,'#BFE6F5','#3A6A8A',1.4);
+  g.beginPath();g.moveTo(8,34);g.lineTo(48,34);g.quadraticCurveTo(46,49,34,50);g.lineTo(22,50);g.quadraticCurveTo(10,49,8,34);g.closePath();thF(g,'#BFE6F5','#3A6A8A',1.7);
+  g.beginPath();g.moveTo(10,34);g.quadraticCurveTo(12,14,28,12);g.quadraticCurveTo(44,14,46,34);g.closePath();thF(g,'#FFFFFF','#8A8FA0',1.7);
+  thPts(g,'#7A2A2A',[20,24,24,19,29,23,34,19.5,36,26,25,28],2.2);thPts(g,'#E3001B',[28,13],3.6);thPts(g,'#FFC83A',[17,30,39,30],2.4);thPts(g,'#7BC043',[32,29],2.4);
+}
+function dThKachang(g){
+  g.beginPath();g.moveTo(8,36);g.lineTo(48,36);g.quadraticCurveTo(46,50,34,51);g.lineTo(22,51);g.quadraticCurveTo(10,50,8,36);g.closePath();thF(g,'#F4F1EA','#8A8FA0',1.7);
+  g.beginPath();g.moveTo(10,36);g.quadraticCurveTo(16,10,28,8);g.quadraticCurveTo(40,10,46,36);g.closePath();thF(g,'#FFFFFF','#8A8FA0',1.7);
+  g.save();g.beginPath();g.moveTo(10,36);g.quadraticCurveTo(16,10,28,8);g.quadraticCurveTo(40,10,46,36);g.closePath();g.clip();
+  g.fillStyle='rgba(227,0,27,0.75)';g.fillRect(8,6,13,32);g.fillStyle='rgba(63,166,58,0.75)';g.fillRect(21,6,14,32);g.fillStyle='rgba(59,127,196,0.75)';g.fillRect(35,6,13,32);g.restore();
+  thPts(g,'#FFD23A',[20,33,28,31,36,33],2.2);thPts(g,'#7A2A2A',[24,34.5,32,34.5],1.8);
+}
+function dThErable(g){
+  g.strokeStyle='#4A2208';g.lineWidth=2.2;g.beginPath();g.arc(38,19,5,3.6,7.6);g.stroke();
+  g.beginPath();rrect(g,23,9,10,8,2);thF(g,'#C9962E','#4A2A08',1.6);
+  g.beginPath();g.moveTo(22,17);g.lineTo(34,17);g.quadraticCurveTo(44,24,44,36);g.lineTo(44,48);g.quadraticCurveTo(44,53,39,53);g.lineTo(17,53);g.quadraticCurveTo(12,53,12,48);g.lineTo(12,36);g.quadraticCurveTo(12,24,22,17);g.closePath();thF(g,'#B8601A','#4A2208',1.8);
+  g.beginPath();rrect(g,17,30,22,17,2.5);thF(g,'#FFF6DC','#4A2208',1.3);
+  g.beginPath();g.moveTo(28,32.5);g.lineTo(30,36);g.lineTo(33.5,35);g.lineTo(32.5,38.5);g.lineTo(35.5,40.5);g.lineTo(30.5,42);g.lineTo(28,45);g.lineTo(25.5,42);g.lineTo(20.5,40.5);g.lineTo(23.5,38.5);g.lineTo(22.5,35);g.lineTo(26,36);g.closePath();g.fillStyle='#E3001B';g.fill();
+  thTraits(g,'#E8A04A',1.6,[15.5,26,18,22.5]);
+}
+function dThKeylime(g){
+  g.beginPath();g.moveTo(6,40);g.lineTo(50,30);g.lineTo(50,42);g.lineTo(6,50);g.closePath();thF(g,'#D9A04E','#4A2A08',1.7);
+  g.beginPath();g.moveTo(6,40);g.lineTo(50,30);g.lineTo(44,20);g.closePath();thF(g,'#DDEB9A','#5E7A1E',1.7);
+  g.beginPath();g.moveTo(44,20);g.lineTo(50,30);g.lineTo(50,24);g.closePath();thF(g,'#E6B866','#4A2A08',1.4);
+  g.beginPath();g.arc(38,25,5.5,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.4);g.beginPath();g.arc(38,22,3,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.1);
+  g.beginPath();g.arc(24,31,5,0,6.2832);thF(g,'#8FCF3A','#2A5A14',1.3);thTraits(g,'#DFF0B0',1,[24,27,24,35,20.3,31,27.7,31]);
+}
+function dThLingot(g){
+  g.beginPath();g.moveTo(6,44);g.lineTo(50,44);g.lineTo(48,50);g.lineTo(8,50);g.closePath();thF(g,'#B8862E','#6A4A0A',1.8);
+  g.beginPath();g.moveTo(6,44);g.lineTo(14,28);g.lineTo(42,28);g.lineTo(50,44);g.closePath();thF(g,'#E9C46A','#6A4A0A',1.8);
+  g.beginPath();g.moveTo(14,28);g.lineTo(18,20);g.lineTo(38,20);g.lineTo(42,28);g.closePath();thF(g,'#F6D98A','#6A4A0A',1.8);
+  g.beginPath();rrect(g,20,32.5,16,7.5,1.5);g.strokeStyle='#8A6A1E';g.lineWidth=1.3;g.stroke();thTraits(g,'#8A6A1E',1.3,[23,36.2,33,36.2]);
+  thTraits(g,'#FFF8D8',1.6,[20,23,27,23]);thPts(g,'#FFFFFF',[44,18],1.6);thTraits(g,'#FFFFFF',1.1,[44,13.5,44,22.5,39.5,18,48.5,18]);
+}
+function dThKirschtorte(g){
+  g.beginPath();g.moveTo(6,30);g.lineTo(6,42);g.quadraticCurveTo(28,54,50,42);g.lineTo(50,30);g.closePath();thF(g,'#E6C89A','#6A4A1E',1.7);
+  thPts(g,'#C9A26A',[11,40,17,43.5,24,45.5,32,45.5,39,43.5,45,40,14,36.5,28,41,42,36.5],1.1);
+  g.beginPath();ell(g,28,30,22,10.5);thF(g,'#FFE3EC','#8A4A5A',1.7);
+  g.save();g.beginPath();ell(g,28,30,20.5,9.2);g.clip();thTraits(g,'#F2A8BC',1.1,[6,26,34,42,14,20,44,40,26,18,52,34,50,26,22,42,42,20,12,40,30,18,4,34]);g.restore();
+  thPts(g,'#C8102E',[28,29.5],3);thPts(g,'#FF8AA0',[27,28.5],1);
+}
+function dThNata(g){
+  g.beginPath();g.moveTo(7,30);g.lineTo(49,30);g.lineTo(43,49);g.quadraticCurveTo(28,54,13,49);g.closePath();thF(g,'#D9A04E','#4A2A08',1.8);
+  thTraits(g,'#B07A2E',1.2,[14,36,17,48.5,21,38,22.5,50.5,28,39,28,51,35,38,33.5,50.5,42,36,39,48.5]);
+  g.beginPath();ell(g,28,30,21,9);thF(g,'#E6B866','#4A2A08',1.8);g.beginPath();ell(g,28,30,16.5,6.5);thF(g,'#FFD86B','#B8862E',1.3);
+  thPts(g,'#7A3E12',[22,29,31,27.5,35,32,26,33],2.2);thPts(g,'#5A2A0A',[30,31,19,31.5],1.2);thTraits(g,'#FFF3C8',1.4,[17,27.5,23,25.5]);
+}
+/* Ottawa (1.12.2026) : tulipe du festival, pagaie de canot, boule de neige du Bal de Neige, queue de castor (la pâtisserie) */
+function dThTulipe(g){
+  g.strokeStyle='#2E6B2A';g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(16,29);g.quadraticCurveTo(15,22,16,16);g.stroke();
+  g.beginPath();g.moveTo(16,27);g.quadraticCurveTo(7,25,6,16);g.quadraticCurveTo(13,19,16,27);g.closePath();thF(g,'#4FA043','#1E4A1C',1.2);
+  g.beginPath();g.moveTo(16,27);g.quadraticCurveTo(25,25,26,17);g.quadraticCurveTo(19,20,16,27);g.closePath();thF(g,'#4FA043','#1E4A1C',1.2);
+  g.beginPath();g.moveTo(9,5);g.quadraticCurveTo(7,16,16,18);g.quadraticCurveTo(25,16,23,5);g.lineTo(19.5,9);g.lineTo(16,3.5);g.lineTo(12.5,9);g.closePath();thF(g,'#E3001B','#6A0A12',1.6);
+  g.beginPath();g.moveTo(16,4.5);g.quadraticCurveTo(12,11,16,17);g.quadraticCurveTo(20,11,16,4.5);g.closePath();thF(g,'#FF5A4A','#6A0A12',1);
+  thTraits(g,'#FFC0B0',1.2,[11,9,10.5,13]);
+}
+function dThNeige(g){
+  g.beginPath();g.arc(16,17,11.5,0,6.2832);thF(g,'#F4F8FF','#5A6E8A',1.8);
+  g.fillStyle='#C9D8EE';g.beginPath();g.arc(16,17,11.5,0.35,2.6);g.quadraticCurveTo(16,24,26.8,21);g.closePath();g.fill();
+  thPts(g,'#FFFFFF',[11,12,14.5,9.5],2.1);thPts(g,'#DDE8F8',[20,14,13,19,22,21,17,24.5],1.2);
+  thTraits(g,'#8FB4E8',1.3,[27,5,29,3,28,4,28,4,5,6,3,4,4,5,4,5]);thPts(g,'#FFFFFF',[28,4,4,5,26.5,9.5],1);
+}
+function dThPagaie(g){
+  g.beginPath();g.moveTo(34.2,3);g.lineTo(39.8,3);g.lineTo(40.6,6.5);g.lineTo(33.4,6.5);g.closePath();thF(g,'#8A5218','#3A1E08',1.8);
+  g.beginPath();g.moveTo(35.3,6.5);g.lineTo(38.7,6.5);g.lineTo(31.5,36);g.lineTo(27.5,35);g.closePath();thF(g,'#D9A04E','#3A1E08',2);
+  g.beginPath();g.moveTo(27,34);g.lineTo(32,35.2);g.quadraticCurveTo(34.5,47,28.5,58);g.quadraticCurveTo(24,62.5,19,59.5);g.quadraticCurveTo(14.5,56,17,48);g.quadraticCurveTo(20,39,27,34);g.closePath();thF(g,'#C0392B','#3A1E08',2.4);
+  g.beginPath();g.moveTo(21.5,48);g.lineTo(31.6,50.4);g.quadraticCurveTo(30.8,53,29.6,55.4);g.lineTo(19.2,52.8);g.quadraticCurveTo(20,50.3,21.5,48);g.closePath();g.fillStyle='#FFFFFF';g.fill();
+  thTraits(g,'#F3C98A',1.3,[36.4,9,31.6,29]);thTraits(g,'#E8705F',1.4,[26,38,21.5,45]);
+}
+function dThCastor(g){
+  g.beginPath();g.moveTo(28,8);g.quadraticCurveTo(43,10,45,28);g.quadraticCurveTo(46,47,31,54);g.quadraticCurveTo(22,57,15,50);g.quadraticCurveTo(8,41,11,26);g.quadraticCurveTo(14,10,28,8);g.closePath();thF(g,'#C98A3C','#4A2208',2.2);
+  g.beginPath();g.moveTo(28,12);g.quadraticCurveTo(39.5,14,41,28);g.quadraticCurveTo(41.5,43.5,30,50);g.quadraticCurveTo(22.5,52.5,17.5,47);g.quadraticCurveTo(12.5,39.5,15,27);g.quadraticCurveTo(17.5,14,28,12);g.closePath();thF(g,'#E6B866','#B8862E',1.2);
+  thTraits(g,'#B07A2E',1.4,[20,22,26,18,31,20,36,24,19,33,25,29,30,33,37,31,20,42,26,39,31,44,36,40]);
+  thPts(g,'#FFF6DC',[22,25,33,27,27,35,21,37,35,36,29,45,24,46,30,16],1.1);thPts(g,'#7A3E12',[25,23,34,31,23,31,31,39,26,42],0.9);
+  g.beginPath();g.arc(36.5,44,6.4,0,6.2832);thF(g,'#FFE14A','#B8862E',1.4);g.beginPath();g.arc(36.5,44,4.2,0,6.2832);thF(g,'#FFF3A0','#E0B030',0.8);
+  thTraits(g,'#E0B030',0.8,[36.5,40,36.5,48,32.5,44,40.5,44,33.7,41.2,39.3,46.8,39.3,41.2,33.7,46.8]);
+}
+/* textes fabriqués à partir du nom : « des X tournent », « frappe d'un X », « TURBO X ! » dans les 5 langues */
+function thTourneDe(nom,evo,plur,sing){return thTourne(nom,evo,thL(plur.fr+' tournent autour de toi.',plur.de+' kreisen um dich.',plur.it+' ti girano attorno.',plur.es+' giran a tu alrededor.',plur.en+' orbit around you.'),
+  thL(sing.fr+' tourne. Eux aussi.',sing.de+' dreht sich. Sie auch.',sing.it+' gira. Anche loro.',sing.es+' gira. Ellos también.',sing.en+' spins. So do they.'));}
+function thFrappeDe(nom,evo,avec){return thFrappe(nom,evo,thL('Frappe '+avec.fr+' les ennemis juste devant toi.','Schlägt Gegner direkt vor dir mit '+avec.de+'.','Colpisce con '+avec.it+' i nemici davanti a te.','Golpea con '+avec.es+' a los enemigos que tienes delante.','Whacks the enemies right in front of you with '+avec.en+'.'));}
+function thTresorDe(nom,x){return thTresor(nom,thL('TURBO '+x.fr+' !','TURBO-'+x.de+'!','TURBO '+x.it+'!','¡TURBO '+x.es+'!','TURBO '+x.en+'!'));}
+function thM(x){return thL(x,x,x,x,x);}
+/* textes d'une arme tournante (caquelon), d'une arme de frappe (jambon), d'une bombe, d'un trésor : mêmes clés que Fribourg */
+function thTourne(nom,evo,nouv,ligne){return{'arme.caquelon.nom':nom,'arme.caquelon.evo':evo,'arme.caquelon.nouv':nouv,'arme.caquelon.ligne':ligne};}
+function thFrappe(nom,evo,nouv){return{'arme.jambon.nom':nom,'arme.jambon.evo':evo,'arme.jambon.nouv':nouv};}
+function thBombe(nom,evo){return{'arme.bombe.nom':nom,'arme.bombe.evo':evo};}
+function thTresor(nom,mot){return{'tresor.meringue.nom':nom,'tresor.meringue.mot':mot};}
+var THEMES={
+  'sol.fondue':{hamburger:{d:dThHamburger},tacos:{d:dThTacos},croissant:{d:dThCroissant},poutine:{d:dThPoutine},
+    perche:{d:dThPerche},rosti:{d:dThRosti},papet:{d:dThPapet},meatpie:{d:dThMeatpie},
+    ramen:{d:dThRamen},sushi:{d:dThSushi},bibimbap:{d:dThBibimbap},cubain:{d:dThCubain},shawarma:{d:dThShawarma},crabe:{d:dThCrabe},sardines:{d:dThSardines}},
+  'arme.caquelon':{
+    maki:{d:dThMaki,t:thTourneDe(thL("Maki Orbital","Orbital-Maki","Maki Orbitale","Maki Orbital","Orbital Maki"),thL("Maki du Chef","Maki des Chefs","Maki dello Chef","Maki del Chef","Chef's Maki"),thL("Des makis","Makis","Dei maki","Unos makis","Maki rolls"),thL("Le maki","Das Maki","Il maki","El maki","The maki"))},
+    eventail:{d:dThEventail,t:thTourneDe(thL("Éventail Orbital","Orbital-Fächer","Ventaglio Orbitale","Abanico Orbital","Orbital Fan"),thL("Éventail de Geisha","Geisha-Fächer","Ventaglio della Geisha","Abanico de Geisha","Geisha Fan"),thL("Des éventails","Fächer","Dei ventagli","Unos abanicos","Fans"),thL("L'éventail","Der Fächer","Il ventaglio","El abanico","The fan"))},
+    manette:{d:dThManette,t:thTourneDe(thL("Manette Orbitale","Orbital-Controller","Controller Orbitale","Mando Orbital","Orbital Gamepad"),thL("Manette de Champion","Champion-Controller","Controller da Campione","Mando de Campeón","Champion Gamepad"),thL("Des manettes","Controller","Dei controller","Unos mandos","Gamepads"),thL("La manette","Der Controller","Il controller","El mando","The gamepad"))},
+    bagel:{d:dThBagel,t:thTourneDe(thL("Bagel Orbital","Orbital-Bagel","Bagel Orbitale","Bagel Orbital","Orbital Bagel"),thL("Bagel de Montréal","Montreal-Bagel","Bagel di Montréal","Bagel de Montreal","Montreal Bagel"),thL("Des bagels","Bagels","Dei bagel","Unos bagels","Bagels"),thL("Le bagel","Der Bagel","Il bagel","El bagel","The bagel"))},
+    tulipe:{d:dThTulipe,t:thTourneDe(thL("Tulipe Orbitale","Orbital-Tulpe","Tulipano Orbitale","Tulipán Orbital","Orbital Tulip"),thL("Tulipe du Festival","Festival-Tulpe","Tulipano del Festival","Tulipán del Festival","Festival Tulip"),thL("Des tulipes","Tulpen","Dei tulipani","Unos tulipanes","Tulips"),thL("La tulipe","Die Tulpe","Il tulipano","El tulipán","The tulip"))},
+    etoile:{d:dThEtoile,t:thTourneDe(thL("Étoile Orbitale","Orbital-Stern","Stella Orbitale","Estrella Orbital","Orbital Star"),thL("Étoile du Boulevard","Boulevard-Stern","Stella del Boulevard","Estrella del Bulevar","Boulevard Star"),thL("Des étoiles","Sterne","Delle stelle","Unas estrellas","Stars"),thL("L'étoile","Der Stern","La stella","La estrella","The star"))},
+    bouee:{d:dThBouee,t:thTourneDe(thL("Bouée Orbitale","Orbital-Schwimmring","Ciambella Orbitale","Flotador Orbital","Orbital Pool Float"),thL("Bouée de Miami Beach","Miami-Beach-Schwimmring","Ciambella di Miami Beach","Flotador de Miami Beach","Miami Beach Float"),thL("Des bouées","Schwimmringe","Delle ciambelle","Unos flotadores","Pool floats"),thL("La bouée","Der Schwimmring","La ciambella","El flotador","The float"))},
+    jeton:{d:dThJeton,t:thTourneDe(thL("Jeton Orbital","Orbital-Token","Token Orbitale","Token Orbital","Orbital Token"),thL("Jeton de la Crypto Valley","Crypto-Valley-Token","Token della Crypto Valley","Token del Crypto Valley","Crypto Valley Token"),thL("Des jetons","Tokens","Dei token","Unos tokens","Tokens"),thL("Le jeton","Der Token","Il token","El token","The token"))},
+    montre:{d:dThMontre,t:thTourne(thL('Montre Orbitale','Orbital-Uhr','Orologio Orbitale','Reloj Orbital','Orbital Watch'),thL('Grande Complication','Grande Complication','Grande Complication','Grande Complication','Grande Complication'),
+      thL('Des montres tournent autour de toi.','Uhren kreisen um dich.','Degli orologi ti girano attorno.','Unos relojes giran a tu alrededor.','Watches orbit around you.'),
+      thL('La montre tourne. Eux aussi.','Die Uhr dreht sich. Sie auch.','L\'orologio gira. Anche loro.','El reloj gira. Ellos también.','The watch spins. So do they.'))},
+    bircher:{d:dThBircher,t:thTourne(thL('Birchermüesli Orbital','Orbital-Birchermüesli','Birchermüesli Orbitale','Birchermüesli Orbital','Orbital Bircher Muesli'),thL('Grand Bol du Docteur Bircher','Doktor Birchers Riesenschüssel','Gran Ciotola del Dottor Bircher','Gran Bol del Doctor Bircher','Doctor Bircher\'s Big Bowl'),
+      thL('Des bols de birchermüesli tournent autour de toi.','Birchermüesli-Schüsseln kreisen um dich.','Delle ciotole di birchermüesli ti girano attorno.','Unos boles de birchermüesli giran a tu alrededor.','Bowls of Bircher muesli orbit around you.'),
+      thL('Le bol tourne. Eux aussi.','Die Schüssel dreht sich. Sie auch.','La ciotola gira. Anche loro.','El bol gira. Ellos también.','The bowl spins. So do they.'))},
+    barbie:{d:dThBarbie,t:thTourne(thL('Barbecue Orbital','Orbital-Grill','Barbecue Orbitale','Barbacoa Orbital','Orbital Barbie'),thL('Grand Barbie du Dimanche','Grosser Sonntagsgrill','Gran Barbecue della Domenica','Gran Barbacoa del Domingo','Big Sunday Barbie'),
+      thL('Des barbecues tournent autour de toi.','Grills kreisen um dich.','Dei barbecue ti girano attorno.','Unas barbacoas giran a tu alrededor.','Barbies orbit around you.'),
+      thL('Le barbecue tourne. Eux aussi.','Der Grill dreht sich. Sie auch.','Il barbecue gira. Anche loro.','La barbacoa gira. Ellos también.','The barbie spins. So do they.'))},
+    bretzel:{d:dThBretzel,t:{'arme.caquelon.nom':thL('Bretzel Orbital','Orbital-Brezel','Pretzel Orbitale','Pretzel Orbital','Orbital Pretzel'),
+      'arme.caquelon.evo':thL('Bretzel de Times Square','Times-Square-Brezel','Pretzel di Times Square','Pretzel de Times Square','Times Square Pretzel'),
+      'arme.caquelon.nouv':thL('Des bretzels tournent autour de toi.','Brezeln kreisen um dich.','Dei pretzel ti girano attorno.','Unos pretzels giran a tu alrededor.','Pretzels orbit around you.'),
+      'arme.caquelon.ligne':thL('Le bretzel tourne. Eux aussi.','Die Brezel dreht sich. Sie auch.','Il pretzel gira. Anche loro.','El pretzel gira. Ellos también.','The pretzel spins. So do they.')}},
+    sombrero:{d:dThSombrero,t:{'arme.caquelon.nom':thL('Sombrero Orbital','Orbital-Sombrero','Sombrero Orbitale','Sombrero Orbital','Orbital Sombrero'),
+      'arme.caquelon.evo':thL('Gran Sombrero','Gran Sombrero','Gran Sombrero','Gran Sombrero','Gran Sombrero'),
+      'arme.caquelon.nouv':thL('Des sombreros tournent autour de toi.','Sombreros kreisen um dich.','Dei sombreri ti girano attorno.','Unos sombreros giran a tu alrededor.','Sombreros orbit around you.'),
+      'arme.caquelon.ligne':thL('Le sombrero tourne. Eux aussi.','Der Sombrero dreht sich. Sie auch.','Il sombrero gira. Anche loro.','El sombrero gira. Ellos también.','The sombrero spins. So do they.')}}},
+  'arme.jambon':{
+    yakitori:{d:dThYakitori,t:thFrappeDe(thM("Yakitori"),thL("Yakitori Géant","Riesen-Yakitori","Yakitori Gigante","Yakitori Gigante","Giant Yakitori"),thL("d'un yakitori","einem Yakitori-Spiess","uno yakitori","un yakitori","a yakitori skewer"))},
+    katana:{d:dThKatana,t:thFrappeDe(thM("Katana"),thL("Katana du Shogun","Shogun-Katana","Katana dello Shogun","Katana del Shogun","Shogun's Katana"),thL("d'un katana","einem Katana","una katana","una katana","a katana"))},
+    clavier:{d:dThClavier,t:thFrappeDe(thL("Clavier mécanique","Mechanische Tastatur","Tastiera meccanica","Teclado mecánico","Mechanical Keyboard"),thL("Clavier de Pro-gamer","Progamer-Tastatur","Tastiera da Pro-gamer","Teclado de Pro-gamer","Pro Gamer Keyboard"),thL("d'un clavier","einer Tastatur","una tastiera","un teclado","a keyboard"))},
+    hockey:{d:dThHockey,t:thFrappeDe(thL("Crosse de hockey","Hockeyschläger","Bastone da hockey","Palo de hockey","Hockey Stick"),thL("Crosse de la Coupe","Pokal-Hockeyschläger","Bastone della Coppa","Palo de la Copa","Cup-Winning Stick"),thL("d'une crosse de hockey","einem Hockeyschläger","un bastone da hockey","un palo de hockey","a hockey stick"))},
+    pagaie:{d:dThPagaie,t:thFrappeDe(thL("Pagaie de canot","Kanupaddel","Pagaia da canoa","Remo de canoa","Canoe Paddle"),thL("Pagaie du Voyageur","Voyageur-Paddel","Pagaia del Voyageur","Remo del Voyageur","Voyageur's Paddle"),thL("d'une pagaie","einem Paddel","una pagaia","un remo","a paddle"))},
+    skate:{d:dThSkate,t:thFrappeDe(thM("Skateboard"),thL("Skate de Venice Beach","Venice-Beach-Skateboard","Skate di Venice Beach","Skate de Venice Beach","Venice Beach Skateboard"),thL("d'un skateboard","einem Skateboard","uno skateboard","un skateboard","a skateboard"))},
+    flamant:{d:dThFlamant,t:thFrappeDe(thL("Flamant rose","Flamingo","Fenicottero","Flamenco","Flamingo"),thL("Flamant Fluo","Neon-Flamingo","Fenicottero Fluo","Flamenco Fluorescente","Neon Flamingo"),thL("d'un flamant rose","einem Flamingo","un fenicottero","un flamenco","a flamingo"))},
+    kebab:{d:dThKebab,t:thFrappeDe(thL("Brochette","Grillspiess","Spiedino","Brocheta","Kebab Skewer"),thL("Brochette du Souk","Souk-Spiess","Spiedino del Souk","Brocheta del Zoco","Souk Skewer"),thL("d'une brochette","einem Grillspiess","uno spiedino","una brocheta","a kebab skewer"))},
+    satay:{d:dThSatay,t:thFrappeDe(thM("Satay"),thL("Satay du Hawker","Hawker-Satay","Satay dell'Hawker","Satay del Hawker","Hawker Satay"),thL("d'un satay","einem Satay-Spiess","un satay","un satay","a satay skewer"))},
+    chourico:{d:dThChourico,t:thFrappeDe(thM("Chouriço"),thL("Chouriço Flambé","Flambierte Chouriço","Chouriço Flambé","Chouriço Flambeado","Flame-Grilled Chouriço"),thL("d'un chouriço","einer Chouriço","un chouriço","un chouriço","a chouriço"))},
+    longeole:{d:dThLongeole,t:thFrappe(thL('Longeole','Longeole','Longeole','Longeole','Longeole'),thL('Longeole IGP','Longeole IGP','Longeole IGP','Longeole IGP','Longeole PGI'),
+      thL("Frappe d'une longeole les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Longeole.','Colpisce con una longeole i nemici davanti a te.','Golpea con una longeole a los enemigos que tienes delante.','Whacks the enemies right in front of you with a longeole sausage.'))},
+    bratwurst:{d:dThBratwurst,t:thFrappe(thL('Bratwurst','Bratwurst','Bratwurst','Bratwurst','Bratwurst'),thL('Bratwurst du Sechseläuten','Sechseläuten-Bratwurst','Bratwurst del Sechseläuten','Bratwurst del Sechseläuten','Sechseläuten Bratwurst'),
+      thL("Frappe d'une bratwurst les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Bratwurst.','Colpisce con una bratwurst i nemici davanti a te.','Golpea con una bratwurst a los enemigos que tienes delante.','Whacks the enemies right in front of you with a bratwurst.'))},
+    saucisse:{d:dThSaucisseChoux,t:thFrappe(thL('Saucisse aux choux','Kohlwurst','Salsiccia ai cavoli','Salchicha de col','Cabbage Sausage'),thL('Saucisse aux choux vaudoise','Waadtländer Kohlwurst','Salsiccia ai cavoli vodese','Salchicha de col valdense','Vaud Cabbage Sausage'),
+      thL("Frappe d'une saucisse aux choux les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Kohlwurst.','Colpisce con una salsiccia ai cavoli i nemici davanti a te.','Golpea con una salchicha de col a los enemigos que tienes delante.','Whacks the enemies right in front of you with a cabbage sausage.'))},
+    boomerang:{d:dThBoomerang,t:thFrappe(thL('Boomerang','Bumerang','Boomerang','Bumerán','Boomerang'),thL('Boomerang du Bush','Busch-Bumerang','Boomerang del Bush','Bumerán del Bush','Bush Boomerang'),
+      thL("Frappe d'un boomerang les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einem Bumerang.','Colpisce con un boomerang i nemici davanti a te.','Golpea con un bumerán a los enemigos que tienes delante.','Whacks the enemies right in front of you with a boomerang.'))},
+    hotdog:{d:dThHotdog,t:{'arme.jambon.nom':thL('Hot-dog géant','Riesen-Hotdog','Hot dog gigante','Hot dog gigante','Giant Hot Dog'),
+      'arme.jambon.evo':thL('Hot-dog de Coney Island','Coney-Island-Hotdog','Hot dog di Coney Island','Hot dog de Coney Island','Coney Island Hot Dog'),
+      'arme.jambon.nouv':thL("Frappe d'un hot-dog les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einem Hotdog.','Colpisce con un hot dog i nemici davanti a te.','Golpea con un hot dog a los enemigos que tienes delante.','Whacks the enemies right in front of you with a hot dog.')}},
+    burrito:{d:dThBurrito,t:{'arme.jambon.nom':thL('Burrito','Burrito','Burrito','Burrito','Burrito'),
+      'arme.jambon.evo':thL('Burrito Supremo','Burrito Supremo','Burrito Supremo','Burrito Supremo','Burrito Supremo'),
+      'arme.jambon.nouv':thL("Frappe d'un burrito les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einem Burrito.','Colpisce con un burrito i nemici davanti a te.','Golpea con un burrito a los enemigos que tienes delante.','Whacks the enemies right in front of you with a burrito.')}},
+    baguette:{d:dThBaguette,t:{'arme.jambon.nom':thL('Baguette','Baguette','Baguette','Baguette','Baguette'),
+      'arme.jambon.evo':thL('Baguette Tradition','Baguette Tradition','Baguette Tradition','Baguette Tradition','Baguette Tradition'),
+      'arme.jambon.nouv':thL("Frappe d'une baguette les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Baguette.','Colpisce con una baguette i nemici davanti a te.','Golpea con una baguette a los enemigos que tienes delante.','Whacks the enemies right in front of you with a baguette.')}}},
+  'arme.bombe':{
+    takoyaki:{d:dThTakoyaki,t:thBombe(thM("Takoyaki"),thL("Takoyaki à Fragmentation","Splitter-Takoyaki","Takoyaki a Frammentazione","Takoyaki de Fragmentación","Fragmentation Takoyaki"))},
+    lanterne:{d:dThLanterne,t:thBombe(thL("Lanterne Explosive","Explosive Laterne","Lanterna Esplosiva","Farolillo Explosivo","Exploding Lantern"),thL("Lanterne de Gion","Gion-Laterne","Lanterna di Gion","Farolillo de Gion","Gion Lantern"))},
+    kimchi:{d:dThKimchi,t:thBombe(thL("Bombe au Kimchi","Kimchi-Bombe","Bomba al Kimchi","Bomba de Kimchi","Kimchi Bomb"),thL("Kimchi à Fragmentation","Splitter-Kimchi","Kimchi a Frammentazione","Kimchi de Fragmentación","Fragmentation Kimchi"))},
+    rondelle:{d:dThRondelle,t:thBombe(thL("Rondelle Explosive","Explosiver Puck","Disco Esplosivo","Disco Explosivo","Exploding Puck"),thL("Lancer Frappé","Schlagschuss","Tiro di Potenza","Tiro de Golpe","Slapshot"))},
+    neige:{d:dThNeige,t:thBombe(thL("Boule de Neige Explosive","Explosiver Schneeball","Palla di Neve Esplosiva","Bola de Nieve Explosiva","Exploding Snowball"),thL("Avalanche du Bal de Neige","Winterlude-Lawine","Valanga del Winterlude","Avalancha del Winterlude","Winterlude Avalanche"))},
+    avocat:{d:dThAvocat,t:thBombe(thL("Bombe Avocat","Avocado-Bombe","Bomba all'Avocado","Bomba de Aguacate","Avocado Bomb"),thL("Guacamole à Fragmentation","Splitter-Guacamole","Guacamole a Frammentazione","Guacamole de Fragmentación","Fragmentation Guacamole"))},
+    lampe:{d:dThLampe,t:thBombe(thL("Lampe Magique","Wunderlampe","Lampada Magica","Lámpara Mágica","Magic Lamp"),thL("Lampe du Génie","Lampe des Dschinns","Lampada del Genio","Lámpara del Genio","Genie's Lamp"))},
+    durian:{d:dThDurian,t:thBombe(thL("Bombe Durian","Durian-Bombe","Bomba al Durian","Bomba de Durián","Durian Bomb"),thL("Durian à Fragmentation","Splitter-Durian","Durian a Frammentazione","Durián de Fragmentación","Fragmentation Durian"))},
+    cerise:{d:dThCerise,t:thBombe(thL("Cerise de Zoug","Zuger Kirsche","Ciliegia di Zugo","Cereza de Zug","Zug Cherry"),thL("Kirsch à Fragmentation","Splitter-Kirsch","Kirsch a Frammentazione","Kirsch de Fragmentación","Fragmentation Kirsch"))},
+    chataigne:{d:dThChataigne,t:thBombe(thL("Châtaigne Brûlante","Heisse Marroni","Castagna Rovente","Castaña Ardiente","Red-Hot Chestnut"),thL("Châtaigne à Fragmentation","Splitter-Marroni","Castagna a Frammentazione","Castaña de Fragmentación","Fragmentation Chestnut"))},
+    marmite:{d:dThMarmite,t:thBombe(thL('Marmite de l\'Escalade','Escalade-Topf','Marmitta dell\'Escalade','Marmita de la Escalade','Escalade Cauldron'),thL('Marmite de la Mère Royaume','Topf der Mère Royaume','Marmitta della Mère Royaume','Marmita de la Mère Royaume','Mère Royaume\'s Cauldron'))},
+    boogg:{d:dThBoogg,t:thBombe(thL('Böögg','Böögg','Böögg','Böögg','Böögg'),thL('Böögg du Sechseläuten','Sechseläuten-Böögg','Böögg del Sechseläuten','Böögg del Sechseläuten','Sechseläuten Böögg'))},
+    malakoff:{d:dThMalakoff,t:thBombe(thL('Malakoff','Malakoff','Malakoff','Malakoff','Malakoff'),thL('Malakoff à Fragmentation','Splitter-Malakoff','Malakoff a Frammentazione','Malakoff de Fragmentación','Fragmentation Malakoff'))},
+    coco:{d:dThCoco,t:thBombe(thL('Bombe Coco','Kokosbombe','Bomba al Cocco','Bomba de Coco','Coconut Bomb'),thL('Noix de Coco à Fragmentation','Splitter-Kokosnuss','Cocco a Frammentazione','Coco de Fragmentación','Fragmentation Coconut'))},
+    piment:{d:dThPiment,t:{'arme.bombe.nom':thL('Bombe au Piment','Chili-Bombe','Bomba al Peperoncino','Bomba de Chile','Chili Bomb'),
+      'arme.bombe.evo':thL('Habanero à Fragmentation','Splitter-Habanero','Habanero a Frammentazione','Habanero de Fragmentación','Fragmentation Habanero')}}},
+  'tresor.meringue':{
+    dango:{d:dThDango,t:thTresorDe(thM("Dango"),thM("DANGO"))},
+    matcha:{d:dThMatcha,t:thTresorDe(thM("Matcha"),thM("MATCHA"))},
+    bingsu:{d:dThBingsu,t:thTresorDe(thM("Bingsu"),thM("BINGSU"))},
+    erable:{d:dThErable,t:thTresorDe(thL("Sirop d'érable","Ahornsirup","Sciroppo d'acero","Jarabe de arce","Maple Syrup"),thL("ÉRABLE","AHORN","ACERO","ARCE","MAPLE"))},
+    castor:{d:dThCastor,t:thTresorDe(thL("Queue de castor","Biberschwanz","Coda di castoro","Cola de castor","BeaverTail"),thL("CASTOR","BIBER","CASTORO","CASTOR","BEAVER"))},
+    keylime:{d:dThKeylime,t:thTresorDe(thM("Key lime pie"),thM("KEY LIME"))},
+    lingot:{d:dThLingot,t:thTresorDe(thL("Lingot d'or","Goldbarren","Lingotto d'oro","Lingote de oro","Gold Bar"),thL("LINGOT","GOLDBARREN","LINGOTTO","LINGOTE","GOLD BAR"))},
+    kachang:{d:dThKachang,t:thTresorDe(thM("Ice kachang"),thM("KACHANG"))},
+    kirschtorte:{d:dThKirschtorte,t:thTresorDe(thL("Tourte au kirsch de Zoug","Zuger Kirschtorte","Torta al kirsch di Zugo","Tarta de kirsch de Zug","Zug Kirsch Cake"),thM("KIRSCH"))},
+    nata:{d:dThNata,t:thTresorDe(thM("Pastel de nata"),thM("NATA"))},
+    pave:{d:dThPave,t:thTresor(thL('Pavé de Genève','Genfer Pflasterstein','Pavé di Ginevra','Pavé de Ginebra','Geneva Pavé'),thL('TURBO PAVÉ !','TURBO-PAVÉ!','TURBO PAVÉ!','¡TURBO PAVÉ!','TURBO PAVÉ!'))},
+    truffe:{d:dThTruffe,t:thTresor(thL('Truffes au chocolat','Schokoladentruffes','Tartufi al cioccolato','Trufas de chocolate','Chocolate Truffles'),thL('TURBO TRUFFES !','TURBO-TRUFFES!','TURBO TARTUFI!','¡TURBO TRUFAS!','TURBO TRUFFLES!'))},
+    raisinee:{d:dThRaisinee,t:thTresor(thL('Tarte à la raisinée','Raisinée-Kuchen','Torta alla raisinée','Tarta de raisinée','Raisinée Tart'),thL('TURBO RAISINÉE !','TURBO-RAISINÉE!','TURBO RAISINÉE!','¡TURBO RAISINÉE!','TURBO RAISINÉE!'))},
+    pavlova:{d:dThPavlova,t:thTresor(thL('Pavlova','Pavlova','Pavlova','Pavlova','Pavlova'),thL('TURBO PAVLOVA !','TURBO-PAVLOVA!','TURBO PAVLOVA!','¡TURBO PAVLOVA!','TURBO PAVLOVA!'))},
+    donut:{d:dThDonut,t:{'tresor.meringue.nom':thL('Donut','Donut','Donut','Dónut','Donut'),'tresor.meringue.mot':thL('TURBO DONUT !','TURBO-DONUT!','TURBO DONUT!','¡TURBO DÓNUT!','TURBO DONUT!')}},
+    churros:{d:dThChurros,t:{'tresor.meringue.nom':thL('Churros','Churros','Churros','Churros','Churros'),'tresor.meringue.mot':thL('TURBO CHURROS !','TURBO-CHURROS!','TURBO CHURROS!','¡TURBO CHURROS!','TURBO CHURROS!')}},
+    macaron:{d:dThMacaron,t:{'tresor.meringue.nom':thL('Macaron','Macaron','Macaron','Macaron','Macaron'),'tresor.meringue.mot':thL('TURBO MACARON !','TURBO-MACARON!','TURBO MACARON!','¡TURBO MACARON!','TURBO MACARON!')}}},
+  /* le 49.3 (Dom) : deux boutons, un seul valable. NON → « le Président en a décidé autrement », et c'est OUI. */
+  'vote':{'493':{t:{'vote.titre':thL('ARTICLE 49.3','ARTIKEL 49.3','ARTICOLO 49.3','ARTÍCULO 49.3','ARTICLE 49.3'),
+    'vote.sous':thL('République du Grand Dump · adoption sans vote','Republik des Grossen Dumps · Annahme ohne Abstimmung','Repubblica del Grande Dump · adozione senza voto','República del Gran Dump · adopción sin votación','Republic of the Great Dump · adopted without a vote'),
+    'vote.siNon':thL("Si NON : c'est OUI quand même.",'Bei NEIN: trotzdem JA.','Se NO: è SÌ lo stesso.','Si NO: es SÍ igualmente.','If NO: it is YES anyway.'),
+    'vote.tampon1':thL('PARIS','PARIS','PARIGI','PARÍS','PARIS'),
+    'vote.493.refus':thL('Malheureusement, le Président en a décidé autrement.','Leider hat der Präsident anders entschieden.','Purtroppo il Presidente ha deciso diversamente.','Por desgracia, el Presidente ha decidido otra cosa.','Unfortunately, the President has decided otherwise.')}}}
+};
+/* DÉGUISEMENTS DES ENNEMIS (Dom, 30.11.2026 : « des ennemis spécifiques pour cette carte », « déguisement pendant des fêtes »).
+   Un déguisement se pose PAR-DESSUS le dessin de Fribourg : l'ennemi garde son comportement, sa taille et sa zone de contact.
+   Chaque fonction dessine dans la boîte du corps de l'ennemi, ramenée à 100 x 100 (0,0 = coin haut gauche du corps) ;
+   « sur » : parties peintes seulement sur le corps (gilet, écharpe) ; « d » : accessoires par-dessus (chapeau, pancarte). */
+var COSTUMES={
+  gilet:{sur:function(g){g.fillStyle='#F4E409';g.fillRect(-5,44,110,50);g.fillStyle='#C9CED6';g.fillRect(-5,58,110,7);g.fillRect(-5,76,110,7);
+      g.fillStyle='rgba(60,50,0,0.55)';g.beginPath();g.moveTo(40,44);g.lineTo(50,60);g.lineTo(60,44);g.closePath();g.fill();g.fillRect(49,60,2,34);}},
+  pancarte:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(84,70);g.lineTo(92,-4);g.stroke();
+      g.save();g.translate(92,-22);g.rotate(0.12);g.beginPath();rrect(g,-30,-20,60,36,4);thF(g,'#FFFDF2','#2A1608',2.4);
+      g.fillStyle='#E3001B';g.fillRect(-3,-14,6,15);g.beginPath();g.arc(0,8,3.4,0,6.2832);g.fill();g.restore();}},
+  drapeau:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(16,72);g.lineTo(8,-30);g.stroke();
+      g.beginPath();g.moveTo(9,-30);g.quadraticCurveTo(30,-40,48,-28);g.quadraticCurveTo(62,-20,74,-26);g.lineTo(72,2);g.quadraticCurveTo(60,8,46,0);g.quadraticCurveTo(28,-10,11,-2);g.closePath();thF(g,'#E3001B','#5A0008',2.2);}},
+  crs:{d:function(g){g.beginPath();g.moveTo(14,26);g.quadraticCurveTo(14,-14,50,-14);g.quadraticCurveTo(86,-14,86,26);g.closePath();thF(g,'#1F2A44','#0A0F1E',2.6);
+      g.fillStyle='#E9C46A';g.fillRect(44,-12,12,5);
+      g.beginPath();rrect(g,16,18,68,16,5);g.fillStyle='rgba(170,215,255,0.5)';g.fill();g.strokeStyle='#0A0F1E';g.lineWidth=2;g.stroke();
+      g.beginPath();rrect(g,58,40,50,62,9);g.fillStyle='rgba(200,230,255,0.42)';g.fill();g.strokeStyle='rgba(20,30,60,0.85)';g.lineWidth=2.6;g.stroke();
+      g.fillStyle='rgba(20,30,60,0.7)';g.fillRect(62,66,42,6);}},
+  megaphone:{
+    d:function(g){g.beginPath();g.moveTo(66,44);g.lineTo(104,24);g.lineTo(104,70);g.lineTo(66,56);g.closePath();thF(g,'#F4F1EA','#2A1608',2.4);
+      g.beginPath();rrect(g,56,43,12,14,3);thF(g,'#E3001B','#2A1608',2.2);g.beginPath();ell(g,104,47,5,23);thF(g,'#E3001B','#2A1608',2.2);
+      g.strokeStyle='#FFD86B';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(114,34);g.lineTo(122,28);g.moveTo(116,47);g.lineTo(126,47);g.moveTo(114,60);g.lineTo(122,66);g.stroke();}},
+  echarpe:{sur:function(g){g.save();g.translate(50,56);g.rotate(-0.6);g.fillStyle='#1F4FB5';g.fillRect(-90,-11,180,8);g.fillStyle='#FFFFFF';g.fillRect(-90,-3,180,8);g.fillStyle='#E3001B';g.fillRect(-90,5,180,8);
+      g.strokeStyle='rgba(20,20,40,0.6)';g.lineWidth=1.6;g.strokeRect(-90,-11,180,24);g.restore();},
+    d:function(g){g.beginPath();g.arc(30,74,7,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  beret:{d:function(g){g.beginPath();ell(g,48,2,36,13,-0.12);thF(g,'#22203A','#0A0A18',2.4);g.strokeStyle='#0A0A18';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(50,-10);g.lineTo(53,-17);g.stroke();
+      g.strokeStyle='rgba(255,255,255,0.25)';g.lineWidth=2;g.beginPath();g.moveTo(26,-2);g.quadraticCurveTo(40,-8,56,-6);g.stroke();}},
+  noel:{d:function(g){g.beginPath();g.moveTo(20,12);g.quadraticCurveTo(40,-34,84,-30);g.quadraticCurveTo(92,-12,80,12);g.closePath();thF(g,'#E3001B','#5A0008',2.4);
+      g.beginPath();rrect(g,14,5,72,13,6);thF(g,'#FFFFFF','#8A8FA0',2);g.beginPath();g.arc(88,-30,9,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',2);}},
+  sorciere:{d:function(g){g.beginPath();g.moveTo(26,6);g.lineTo(54,-52);g.quadraticCurveTo(66,-42,60,-34);g.lineTo(74,6);g.closePath();thF(g,'#2A1E3C','#0A0614',2.4);
+      g.beginPath();ell(g,50,8,46,9);thF(g,'#2A1E3C','#0A0614',2.4);g.fillStyle='#FF8A1E';g.fillRect(31,-6,39,7);g.fillStyle='#FFD86B';g.fillRect(45,-7,10,9);g.fillStyle='#2A1E3C';g.fillRect(48,-4.5,4,4);}},
+  pelerin:{d:function(g){g.beginPath();g.moveTo(30,6);g.lineTo(34,-32);g.lineTo(66,-32);g.lineTo(70,6);g.closePath();thF(g,'#1C1A22','#000000',2.4);
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}}
+};
+/* les ennemis qu'on peut déguiser (le chat à chapeau et sa coiffe, les piécettes et la bulle gardent leur dessin) */
+var ENN_COSTUMES=['grenouille','toutou','clown','pingouin','vendeur','baleine','boss'];
+(function(){var i,k,o;for(i=0;i<ENN_COSTUMES.length;i++){o={};for(k in COSTUMES)o[k]={c:COSTUMES[k]};THEMES['ennemi.'+ENN_COSTUMES[i]]=o;}})();
+/* FÊTES : un déguisement posé sur tous les ennemis déguisables, dans toutes les villes.
+   1.12.2026 (Dom) : rien d'automatique, plus de dates ; seule la console allume une fête (/api/sante, « fete ») ; sans serveur, pas de fête. */
+var FETES={noel:{costume:'noel'},thanksgiving:{costume:'pelerin'},halloween:{costume:'sorciere'}};
+var THEMES_DEFAUT={
+  'new-york':{'sol.fondue':'hamburger','arme.caquelon':'bretzel','arme.jambon':'hotdog','tresor.meringue':'donut'},
+  'playa-del-carmen':{'sol.fondue':'tacos','arme.caquelon':'sombrero','arme.jambon':'burrito','arme.bombe':'piment','tresor.meringue':'churros'},
+  'paris':{'sol.fondue':'croissant','arme.jambon':'baguette','tresor.meringue':'macaron','vote':'493','ennemi.grenouille':'gilet','ennemi.toutou':'pancarte','ennemi.clown':'echarpe','ennemi.pingouin':'crs','ennemi.vendeur':'megaphone','ennemi.baleine':'drapeau'},
+  'ottawa':{'sol.fondue':'poutine','arme.caquelon':'tulipe','arme.jambon':'pagaie','arme.bombe':'neige','tresor.meringue':'castor'},
+  'geneve':{'sol.fondue':'perche','arme.caquelon':'montre','arme.jambon':'longeole','arme.bombe':'marmite','tresor.meringue':'pave'},
+  'zurich':{'sol.fondue':'rosti','arme.caquelon':'bircher','arme.jambon':'bratwurst','arme.bombe':'boogg','tresor.meringue':'truffe'},
+  'lausanne':{'sol.fondue':'papet','arme.jambon':'saucisse','arme.bombe':'malakoff','tresor.meringue':'raisinee'},
+  'sydney':{'sol.fondue':'meatpie','arme.caquelon':'barbie','arme.jambon':'boomerang','arme.bombe':'coco','tresor.meringue':'pavlova'},
+  'tokyo':{'sol.fondue':'ramen','arme.caquelon':'maki','arme.jambon':'yakitori','arme.bombe':'takoyaki','tresor.meringue':'dango'},
+  'kyoto':{'sol.fondue':'sushi','arme.caquelon':'eventail','arme.jambon':'katana','arme.bombe':'lanterne','tresor.meringue':'matcha'},
+  'seoul':{'sol.fondue':'bibimbap','arme.caquelon':'manette','arme.jambon':'clavier','arme.bombe':'kimchi','tresor.meringue':'bingsu'},
+  'montreal':{'sol.fondue':'poutine','arme.caquelon':'bagel','arme.jambon':'hockey','arme.bombe':'rondelle','tresor.meringue':'erable'},
+  'los-angeles':{'sol.fondue':'hamburger','arme.caquelon':'etoile','arme.jambon':'skate','arme.bombe':'avocat','tresor.meringue':'donut'},
+  'miami':{'sol.fondue':'cubain','arme.caquelon':'bouee','arme.jambon':'flamant','arme.bombe':'coco','tresor.meringue':'keylime'},
+  'dubai':{'sol.fondue':'shawarma','arme.jambon':'kebab','arme.bombe':'lampe','tresor.meringue':'lingot'},
+  'singapour':{'sol.fondue':'crabe','arme.jambon':'satay','arme.bombe':'durian','tresor.meringue':'kachang'},
+  'zoug':{'sol.fondue':'perche','arme.caquelon':'jeton','arme.jambon':'bratwurst','arme.bombe':'cerise','tresor.meringue':'kirschtorte'},
+  'lisbonne':{'sol.fondue':'sardines','arme.jambon':'chourico','arme.bombe':'chataigne','tresor.meringue':'nata'}
+};
+/*THEMES-FIN*/
+var THEME_ORIG=null,THEME_CACHE={},THEME_ACTIF={};
+function themeDe(P){
+  var id=P&&P.fiche&&P.fiche.id,L,i;if(!id)return{};
+  L=(typeof NET!=='undefined'&&NET&&NET.villes)||[];
+  for(i=0;i<L.length;i++)if(L[i]&&L[i].id===id&&L[i].theme&&typeof L[i].theme==='object')return L[i].theme;
+  return THEMES_DEFAUT[id]||{};
+}
+function feteActive(){var f=typeof NET!=='undefined'&&NET&&typeof NET.fete==='string'?NET.fete:'';return FETES[f]?f:'';}
+/* le sprite d'un ennemi avec ses déguisements : toile agrandie (un chapeau dépasse), même ancrage au sol */
+function costumer(s,L){
+  var W=s.c.width,H=s.c.height,px=Math.round(W*0.45),py=Math.round(H*0.45),c=toile(W+2*px,H+2*py),g=c.getContext('2d'),t=toile(W,H),tg=t.getContext('2d'),d,x,y,x0=W,y0=H,x1=-1,y1=-1,i,bw,bh,k=s.w/W;
+  d=s.c.getContext('2d').getImageData(0,0,W,H).data;
+  for(y=0;y<H;y+=2)for(x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x1<0)return s;bw=(x1-x0+1)/100;bh=(y1-y0+1)/100;
+  tg.drawImage(s.c,0,0);tg.globalCompositeOperation='source-atop';tg.translate(x0,y0);tg.scale(bw,bh);
+  for(i=0;i<L.length;i++)if(L[i].sur){tg.save();L[i].sur(tg);tg.restore();}
+  g.drawImage(t,px,py);g.translate(px+x0,py+y0);g.scale(bw,bh);
+  for(i=0;i<L.length;i++)if(L[i].d){g.save();L[i].d(g);g.restore();}
+  return{c:c,w:c.width*k,h:c.height*k,ax:s.ax+px*k,ay:s.ay+py*k};
+}
+function themeVar(th,el){var v=th[el],E=THEMES[el];return typeof v==='string'&&E&&Object.prototype.hasOwnProperty.call(E,v)?E[v]:null;}
+function themeSpr(el,th,forme,f){var V=themeVar(th,el),c;if(!V||!V.d)return null;c=el+':'+th[el]+':'+forme;return THEME_CACHE[c]||(THEME_CACHE[c]=f(V.d));}
+/* appelé par habillerArmes (changement de ville, nouvelle liste du serveur) et à la fin de construireSprites */
+function appliquerTheme(P){
+  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;
+  for(el in THEMES){V=themeVar(th,el);if(V&&V.t)for(k in V.t){if(!HABT)HABT={};HABT[k]=V.t[k];}}
+  if(!O)return;
+  SPR.fondue=themeSpr('sol.fondue',th,'sol',function(d){return sprite(36,34,17,30,function(g){g.translate(2,2);d(g);});})||O.fondue;
+  SPR.caquelon=themeSpr('arme.caquelon',th,'jeu',function(d){return sprite(34,32,16,18,d);})||O.caquelon;
+  SPR.bombe=themeSpr('arme.bombe',th,'jeu',function(d){return sprite(32,36,16,20,function(g){g.translate(0,2);d(g);});})||O.bombe;
+  SPR.jambon=themeSpr('arme.jambon',th,'jeu',function(d){return sprite(40,40,20,20,function(g){g.scale(40/64,40/64);g.translate(32,38);g.rotate(-0.65);g.translate(-32,-38);d(g);});})||O.jambon;
+  SPR.tresors[I_TRES.meringue]=themeSpr('tresor.meringue',th,'jeu',function(d){return sprite(56,56,28,50,d,r2);})||O.meringue;
+  s=themeSpr('arme.caquelon',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.scale(2,2);d(g);},r2);});if(s)SPR.icoArme[I_ARME.caquelon]=s;
+  s=themeSpr('arme.bombe',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.scale(2,2);d(g);},r2);});if(s)SPR.icoArme[I_ARME.bombe]=s;
+  s=themeSpr('arme.jambon',th,'ico',function(d){return sprite(64,64,32,32,function(g){g.translate(32,38);g.rotate(-0.65);g.translate(-32,-38);d(g);},r2);});if(s)SPR.icoArme[I_ARME.jambon]=s;
+  /* ennemis : déguisement de la ville, puis celui de la fête en cours par-dessus */
+  for(t=0;t<ENN.length;t++){cle=ENN[t].cle;if(ENN_COSTUMES.indexOf(cle)<0)continue;L=[];cc='';
+    V=themeVar(th,'ennemi.'+cle);if(V&&V.c){L.push(V.c);cc+=th['ennemi.'+cle];}
+    if(fe&&COSTUMES[FETES[fe].costume]&&COSTUMES[FETES[fe].costume]!==(V&&V.c)){L.push(COSTUMES[FETES[fe].costume]);cc+='+'+fe;}
+    for(v2=0;v2<O.ennV[t].length;v2++){
+      if(!L.length){SPR.ennV[t][v2]=O.ennV[t][v2];SPR.ennVB[t][v2]=O.ennVB[t][v2];SPR.ennSV[t][v2]=O.ennSV[t][v2];continue;}
+      k='enn:'+t+':'+v2+':'+cc;cv=THEME_CACHE[k]||(THEME_CACHE[k]=(function(o,L){var n=costumer(o,L);return[n,teinter(n,'#FFFFFF'),assombrir(n,0.35)];})(O.ennV[t][v2],L));
+      SPR.ennV[t][v2]=cv[0];SPR.ennVB[t][v2]=cv[1];SPR.ennSV[t][v2]=cv[2];}
+    SPR.enn[t]=SPR.ennV[t][0];SPR.ennB[t]=SPR.ennVB[t][0];SPR.ennS[t]=SPR.ennSV[t][0];}
+}
 /* textes et icônes des armes selon la ville (le paquet a déjà été contrôlé par la simulation : jeuDeVille) */
 function habillerArmes(P){
   var H=P&&P.jeu&&P.jeu.habillage,c,f,k,d,avant=HABT;HABT=null;
@@ -9942,6 +10859,7 @@ function habillerArmes(P){
     for(f in H[c]){if(!Object.prototype.hasOwnProperty.call(H[c],f))continue;
       if(f==='dessin'){d=SIM.ARMES.findIndex(function(a){return a.cle===H[c].dessin;});if(d>=0&&SPR.icoArme0)SPR.icoArme[k]=SPR.icoArme0[d];}
       else{if(!HABT)HABT={};HABT['arme.'+c+'.'+f]=H[c][f];}}}
+  appliquerTheme(P);
   if(HABT||avant){cacheLignes={};cacheGains={};}
 }
 function changerMonde(m){
@@ -10865,6 +11783,8 @@ function drapeauVille(g,x,y,e,t){
   /* l'étoffe qui ondule : coupée (haut et bas), partie (gauche et droite) ou unie */
   for(k=0;k<n;k++){ax=x+1.6*e+lw*k/n;v=Math.sin(t*5-k*0.9)*2.4*e*(k/n);ay0=y-hm+2*e+v;
     if(f==='coupe'){g.fillStyle=c1;g.fillRect(ax,ay0,pas+0.6,lh/2);g.fillStyle=c2;g.fillRect(ax,ay0+lh/2,pas+0.6,lh/2);}
+    else if(f==='tranche'){var tq=lh*(k+0.5)/n;g.fillStyle=c1;g.fillRect(ax,ay0,pas+0.6,tq);g.fillStyle=c2;g.fillRect(ax,ay0+tq,pas+0.6,lh-tq);}   /* 0.26.0 : diagonale de la hampe (haut) au battant (bas) : c1 au-dessus, c2 dessous (Zurich) */
+    else if(f==='tierce'){g.fillStyle=k<3?c1:(k<5?c2:(B.couleurs[2]||c1));g.fillRect(ax,ay0,pas+0.6,lh);}   /* 0.26.0 : trois bandes debout */
     else{g.fillStyle=f==='parti'&&k>=n/2?c2:c1;g.fillRect(ax,ay0,pas+0.6,lh);}
     /* l'emblème, découpé par bande pour suivre l'ondulation */
     if(B.embleme==='geneve'){
@@ -11174,6 +12094,7 @@ function rendreMonde(dt){
     else if(k===59999){monde();dessinerCabine();}
     else if(k>=60000){monde();dessinerObjet(k-60000,dt);}
   }
+  if(MW.reel){monde();vlMonuments(vw,vh);}
   /* fantômes des ennemis cachés derrière un bâtiment ou un arbre */
   if(!cache){cx.globalAlpha=0.5;for(i=0;i<S.nE;i++)if(ennCache[i])dessinerEnnemi(S.E[i]);cx.globalAlpha=1;}
   monde();
@@ -11490,6 +12411,7 @@ function installerEntrees(){
     var b=boutonSous(LX,LY);
     /* 0.13 : mascotte du titre (poing, dents, ventre) : réaction tout de suite, plusieurs doigts possibles */
     if(ecran==='titre'&&toucherSecret(b))return;
+    if(ecran==='villes'&&!CA)vlGlisse={id:e.pointerId,y:LY,d:Math.max(0,VD.defil)};   /* glisser défile, même parti d'une carte */
     if(b){if(presse===null){presse=b.id;pressePtr=e.pointerId;ptr.x=LX;ptr.y=LY;}return;}
     if(e.pointerType==='mouse'){ptr.x=LX;ptr.y=LY;}
     if(ecran==='classement'){clGlisse={id:e.pointerId,y:LY,d:NET.cl.defil};return;}
@@ -11509,12 +12431,15 @@ function installerEntrees(){
     if(clGlisse&&clGlisse.id===e.pointerId){NET.cl.defil=clGlisse.d-(LY-clGlisse.y);}
     if(nivGlisse&&nivGlisse.id===e.pointerId){NIV.defil=Math.max(0,nivGlisse.d-(LY-nivGlisse.y));}
     if(pjGlisse&&pjGlisse.id===e.pointerId){PJ.defil=Math.max(0,pjGlisse.d-(LY-pjGlisse.y));}
+    if(vlGlisse&&vlGlisse.id===e.pointerId){VD.defil=Math.max(0,vlGlisse.d-(LY-vlGlisse.y));
+      if(Math.abs(LY-vlGlisse.y)>8&&presse!==null&&pressePtr===e.pointerId&&/^(carte|acheter):/.test(String(presse))){presse=null;pressePtr=-1;}}   /* un glissé n'est pas un choix */
     if(joy.actif&&e.pointerId===joy.id){e.preventDefault();joy.x=LX;joy.y=LY;majJoy();}
   },opt);
   function fin(e){
     if(clGlisse&&clGlisse.id===e.pointerId)clGlisse=null;
     if(nivGlisse&&nivGlisse.id===e.pointerId)nivGlisse=null;
     if(pjGlisse&&pjGlisse.id===e.pointerId)pjGlisse=null;
+    if(vlGlisse&&vlGlisse.id===e.pointerId)vlGlisse=null;
     var k=doigtIdx(e.pointerId);if(k>=0)doigts.splice(k,1);
     if(joy.actif&&e.pointerId===joy.id){
       if(doigts.length>0)piloter(doigts[doigts.length-1]);
@@ -11529,7 +12454,7 @@ function installerEntrees(){
   window.addEventListener('pointerup',fin,opt);window.addEventListener('pointercancel',fin,opt);
   ['contextmenu','gesturestart','gesturechange','dblclick','selectstart','dragstart'].forEach(function(n){window.addEventListener(n,function(e){if(!horsCanevas(e))e.preventDefault();},opt);});
   window.addEventListener('touchmove',function(e){if(!horsCanevas(e))e.preventDefault();},opt);
-  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();if(ecran==='classement')NET.cl.defil+=(e.deltaY||0)/Math.max(0.1,ECH);if(ecran==='niveau'&&!NIV.feuille)NIV.defil=Math.max(0,NIV.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='parties')PJ.defil=Math.max(0,PJ.defil+(e.deltaY||0)/Math.max(0.1,ECH));},opt);
+  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();if(ecran==='classement')NET.cl.defil+=(e.deltaY||0)/Math.max(0.1,ECH);if(ecran==='niveau'&&!NIV.feuille)NIV.defil=Math.max(0,NIV.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='parties')PJ.defil=Math.max(0,PJ.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='villes'&&!CA)VD.defil=Math.max(0,Math.max(0,VD.defil)+(e.deltaY||0)/Math.max(0.1,ECH));},opt);
   window.addEventListener('keydown',function(e){
     var k=e.key,c=e.code,bas=true;
     if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -11539,6 +12464,7 @@ function installerEntrees(){
     /* 0.9 : panneau 987NES ouvert : Échap le ferme, rien d'autre ne passe (ni MORDRE, ni REJOUER) */
     if(NES_OUVERT===ecran&&(ecran==='titre'||ecran==='fin')){if(k==='Escape')fermerNes();return;}
     if(BETA_OUVERT===ecran&&ecran==='titre'){if(k==='Escape')fermerBeta();return;}
+    if(CA&&ecran==='villes'){if(k==='Escape')fermerAchatCarte();return;}
     if(ecran==='parties'){if(k==='Escape')allerEcran(PJ.de||'titre');return;}
     if(ecran==='boutique'){if(k==='Escape')allerEcran('profil');return;}
     if(ecran==='connexion'||ecran==='profil'||ecran==='niveau'||ecran==='classement'||ecran==='lots'||ecran==='villes'||ecran==='parrainage'){if(k==='Escape'){if(ecran==='niveau'&&NIV.feuille){fermerFeuilleWallet();return;}allerEcran('titre');}return;}
@@ -11582,7 +12508,10 @@ var departRang=false;
 /* Transition du titre : DZÔ ouvre grand, fondu au blanc, puis la partie démarre. */
 /* 0.7 : en ligne, un essai classé commence par /api/partie/debut (graine du serveur) ; ?bot=1, ?vite=N et ?tableau= ne l'appellent jamais */
 function demarrer(rang){
-  if(tDepart>=0||ecran!=='titre'||NET.debutEnCours)return;audioInit();
+  if(tDepart>=0||ecran!=='titre'||NET.debutEnCours)return;
+  /* la QA est réservée aux comptes autorisés dans la console (Dom, 30.11.2026) : sans compte autorisé, aucune partie, même d'entraînement */
+  if(qaFermee()){afficherMsg(T('err.qa_reservee'),C.danger);return;}
+  audioInit();
   if(rang&&!HORS_RANG&&!premiereFois()){
     if(NET.actif&&NET.etat==='attente'){NET.departAttente=true;return;}
     if(modeServeur()){
@@ -11705,8 +12634,9 @@ function relancerCartes(){
 }
 function voterClient(oui){
   if(sous!=='vote'||tSous<0.6||!S)return;
+  var refus493=THEME_ACTIF.vote==='493'&&!oui;if(refus493)oui=true;   /* 49.3 : seul le OUI est valable */
   SIM.voter(S,oui);son('vote');traiterEv();
-  if(oui){eclairBlanc=0.5;bandeau(T('vote.'+SIM.VOTES[S.voteSujet].cle+'.bandeau'),1);}
+  if(oui){eclairBlanc=0.5;bandeau(refus493?T('vote.493.refus'):T('vote.'+SIM.VOTES[S.voteSujet].cle+'.bandeau'),refus493?4:1);}
   if(sous==='vote'){sous='';}
 }
 function pasJeu(){
@@ -12842,7 +13772,7 @@ function rendreFin(){
       if(lsrv)LF.push({k:'srv',t:lsrv[0],c:lsrv[1],p:12,g:2});
       if(modePz())LF.push({k:'pz',t:'',c:C.cyan,p:12,g:0});   /* 46.177 : poletzes (relecture UI/UX du 27.11.2026) */
       if(lfid)LF.push({k:'fid',t:lfid[0],c:lfid[1],p:12,g:2});
-      if(CP.nouvelle&&deblocageActif()&&Date.now()-CP.nouvelleT<180000)LF.push({k:'carte',t:T('fin.carte',nomVilleJeu(CP.nouvelle)),c:C.or,p:12,g:0});
+      if(CP.nouvelle&&deblocageActif()&&Date.now()-CP.nouvelleT<180000)LF.push({k:'carte',t:T('fin.carte',nomVilleJeu(CP.nouvelle),fmtNb(CP.nouvellePrix||0)),c:C.or,p:12,g:0});
       if(tueurFin>=0)LF.push({k:'tueur',t:T('fin.liquidePar',nomEnn(tueurFin,tueurVFin)),c:C.creme,p:12,g:2});
       if(regretFin)LF.push({k:'regret',t:regretFin,c:C.cyan,p:12,g:2});
       if(S.repasFait)LF.push({k:'repas',t:T('fin.repas'),c:C.or,p:11.5,g:0});
@@ -13173,6 +14103,11 @@ var PARTAGE_URL=String(CFG.PARTAGE_URL===undefined?'https://987nes.com/survivors
 function lienHttps(v,d){var u=String(v===undefined?d:v);return/^https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9._~\/-]*)?$/.test(u)?u:'';}
 var URL_SITE=lienHttps(CFG.URL_SITE,'https://987nes.com/'),URL_X=lienHttps(CFG.URL_X,'https://x.com/987_nes'),URL_TG=lienHttps(CFG.URL_TG,'https://t.me/NES_987');
 var PUBLIC=CFG.PUBLIC===true;
+/* 46.189 : variante « store » (app Android / iPhone). Le même jeu, sans rien de crypto à l'écran : pas de wallet, pas de
+   niveaux de détenteur, pas de lots, pas de signature « memecoin ». Activée par DZO_CONFIG.STORE, par l'app elle-même (elle
+   ajoute « DZOStore/<version> » à son agent utilisateur, voir app/capacitor.config.json), ou par ?store=1 sur la machine du
+   développeur. Le serveur ne change pas : un joueur qui a relié son wallet sur le web garde son niveau dans l'app. */
+var STORE=CFG.STORE===true||(function(){try{return/\bDZOStore\//.test(String(navigator.userAgent||''))||(hoteLocal()&&params.get('store')==='1');}catch(e){return false;}})();
 /* PUBLIC:true masque la mention « proto » à l'écran (la VERSION envoyée au serveur ne change pas) */
 function versionAffichee(){return PUBLIC?VERSION.replace(/-proto$/,''):VERSION;}
 /* version montrée au joueur, toujours suivie de « BÊTA » (le jeu se construit encore chaque jour) */
@@ -13213,34 +14148,86 @@ function pagePerimee(){
    villes de QA. Le choix est gardé d'une visite à l'autre (SAUV.ville). VIL.id : ville chargée par ce mécanisme ('' = celle de la page). */
 var VIL={id:'',paquets:{},enVol:'',pastille:null,echecT:0},VERSION_QA=/-qa\d+$/.test(VERSION);
 (function(){var d=SIM.villeDefaut?SIM.villeDefaut():null;if(d&&SIM.VILLE_EMPREINTE)VIL.paquets[SIM.VILLE_EMPREINTE]=d;})();
-/* 0.21.0 (46.172) : DÉBLOCAGE DES CARTES PAR LES DRAPEAUX. Le serveur l'annonce (/api/sante : deblocage, et pour chaque carte
+/* 46.184 : les cartes s'ACHÈTENT en poletzes (voir serveur/src/cartes.js) ; la QA a toujours le déblocage.
+   Historique, 0.21.0 (46.172) : DÉBLOCAGE DES CARTES PAR LES DRAPEAUX. Le serveur l'annonce (/api/sante : deblocage, et pour chaque carte
    son numéro et son seuil) ; éteint, rien ne change à l'écran. Les drapeaux pris dans les parties classées d'une carte, cumulés,
    ouvrent la carte SUIVANTE quand ils atteignent le seuil de la carte. Pour un joueur connecté, le serveur donne ses drapeaux et
    ses cartes ouvertes (GET /api/cartes) ; sans connexion : 0 drapeau, seule la première carte (et celle d'un concours) est ouverte. */
-var CP={d:null,joueur:0,enVol:false,nouvelle:'',nouvelleT:0};
-function deblocageActif(){return modeServeur()&&NET.deblocage===true;}
+var CP={d:null,joueur:0,enVol:false,nouvelle:'',nouvellePrix:0,nouvelleT:0,flash:'',flashT:0};
+/* Dom, 1.12.2026 : en version d'essai toutes les cartes sont ouvertes aux testeurs ; le déblocage en poletzes n'existe qu'en production */
+function deblocageActif(){return modeServeur()&&NET.deblocage===true&&!VERSION_QA;}
 function chargerCartes(){
   if(!deblocageActif()||!connecte()||CP.enVol)return;CP.enVol=true;var jid=NET.joueur.id;
   apiAppel('GET','/api/cartes?version='+encodeURIComponent(VERSION)).then(function(r){CP.enVol=false;
     if(r.statut!==200||!r.json||!Array.isArray(r.json.cartes)||!connecte()||NET.joueur.id!==jid)return;
-    var av=CP.joueur===jid&&CP.d?CP.d.cartes:null,nv=r.json.cartes,i,j;
-    /* une carte fermée à la lecture précédente, ouverte maintenant : annoncée une fois à l'écran de fin */
-    if(av&&r.json.actif)for(i=0;i<nv.length;i++)for(j=0;j<av.length;j++)if(av[j].id===nv[i].id&&!av[j].ouverte&&nv[i].ouverte){CP.nouvelle=nv[i].id;CP.nouvelleT=Date.now();}
-    CP.d=r.json;CP.joueur=jid;majVilles();},function(){CP.enVol=false;});
+    recevoirCartes(r.json,jid);},function(){CP.enVol=false;});
 }
-/* → [{id, seuil, drapeaux, ouverte, cle:{id, drapeaux, seuil}|null, suite}] dans l'ordre des numéros, ou null (déblocage éteint) */
+/* 46.184 : la carte suivante devient achetable (elle ne l'était pas à la lecture précédente) : annoncée une fois à l'écran de fin */
+function recevoirCartes(d,jid){
+  var av=CP.joueur===jid&&CP.d?CP.d.cartes:null,nv=d.cartes,i,j,deja;
+  if(av&&d.actif)for(i=0;i<nv.length;i++)if(nv[i].achat&&nv[i].achat.achetable){deja=false;for(j=0;j<av.length;j++)if(av[j].id===nv[i].id&&av[j].achat&&av[j].achat.achetable)deja=true;
+    if(!deja){CP.nouvelle=nv[i].id;CP.nouvellePrix=nv[i].achat.prix;CP.nouvelleT=Date.now();}}
+  CP.d=d;CP.joueur=jid;majVilles();
+}
+/* 46.184 → [{id, prix, ouverte, achat, avant, encours, vers}] dans l'ordre des numéros, ou null (déblocage éteint).
+   achat (carte suivante) : {sur, gagne, prix, solde, achetable} ; avant (cartes plus loin) : la carte à ouvrir d'abord ;
+   encours : la dernière carte ouverte d'affilée ; vers (sur elle) : {id, prix, gagne} de la carte suivante.
+   Sans les données du joueur (pas connecté, pas encore lues) : la première carte, les cartes sans prix d'affilée et la carte d'un concours. */
 function chaineCartes(){
   if(!deblocageActif())return null;
-  var l=villesJouables().slice(),d=connecte()&&CP.d&&CP.joueur===NET.joueur.id?CP.d.cartes:null,o=[],i,j,v,p,sv,besoin;
+  var l=villesJouables().slice(),d=connecte()&&CP.d&&CP.joueur===NET.joueur.id&&Array.isArray(CP.d.cartes)?CP.d:null,o=[],i,j,v,sv,f=0;
   l.sort(function(a,b){var x=typeof a.ordre==='number'?a.ordre:1e9,y=typeof b.ordre==='number'?b.ordre:1e9;return x-y||(a.id<b.id?-1:1);});
-  for(i=0;i<l.length;i++){v=l[i];sv=null;if(d)for(j=0;j<d.length;j++)if(d[j].id===v.id)sv=d[j];
-    if(sv)o.push({id:v.id,seuil:sv.seuil||0,drapeaux:sv.drapeaux||0,ouverte:sv.ouverte!==false,cle:sv.cle||null,suite:i<l.length-1});
-    else{p=i>0?l[i-1]:null;besoin=p&&p.seuil>0?p.seuil:0;o.push({id:v.id,seuil:v.seuil||0,drapeaux:0,ouverte:!besoin||v.concours===true,cle:besoin?{id:p.id,drapeaux:0,seuil:besoin}:null,suite:i<l.length-1});}}
+  if(d){for(i=0;i<l.length;i++){v=l[i];sv=null;for(j=0;j<d.cartes.length;j++)if(d.cartes[j].id===v.id)sv=d.cartes[j];
+      o.push(sv?{id:v.id,prix:sv.prix||0,ouverte:sv.ouverte!==false,achat:sv.achat||null,avant:sv.avant||null,encours:d.encours===v.id}:{id:v.id,prix:v.prix||0,ouverte:true,achat:null,avant:null,encours:false});}}
+  else{while(f+1<l.length&&!(l[f+1].prix>0))f++;
+    for(i=0;i<l.length;i++){v=l[i];var ouv=i<=f||!(v.prix>0)||v.concours===true;
+      o.push({id:v.id,prix:v.prix||0,ouverte:ouv,achat:i===f+1?{sur:l[f].id,gagne:0,prix:v.prix,solde:0,achetable:false}:null,avant:!ouv&&i>f+1?l[i-1].id:null,encours:i===f});}}
+  for(i=0;i<o.length;i++){o[i].vers=null;if(o[i].encours)for(j=0;j<o.length;j++)if(o[j].achat&&o[j].achat.sur===o[i].id)o[i].vers={id:o[j].id,prix:o[j].achat.prix,gagne:o[j].achat.gagne};}
   return o;
 }
 function infoCarte(id){var c=chaineCartes(),i;if(!c)return null;for(i=0;i<c.length;i++)if(c[i].id===id)return c[i];return null;}
 function carteVerrouillee(id){var c=infoCarte(id);return!!c&&!c.ouverte;}
-function villesJouables(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&typeof l[i].empreinte==='string'&&(l[i].etat==='active'||(VERSION_QA&&l[i].etat==='qa')))o.push(l[i]);return o;}
+/* 46.184 : confirmation d'achat d'une carte (écran CARTES) : {id, t0, enVol} ; le bouton de confirmation dort 400 ms */
+var CA=null;
+function ouvrirAchatCarte(id){var c=infoCarte(id);if(!c||!c.achat||!c.achat.achetable||!connecte())return;CA={id:id,t0:Date.now(),enVol:false};presse=null;pressePtr=-1;}
+function fermerAchatCarte(){if(CA&&CA.enVol)return;CA=null;presse=null;pressePtr=-1;}
+function majSoldePz(n){var p=NET.poletzes;if(!p||typeof n!=='number')return;p.solde=n;if(p.boutique)p.boutique.solde=n;}
+function acheterCarte(id){if(!CA||CA.enVol||!connecte())return;CA.enVol=true;var jid=NET.joueur.id;
+  apiAppel('POST','/api/cartes/acheter',{ville:id,version:VERSION}).then(function(r){var e=r.json||{},c;
+    if(e.cartes&&Array.isArray(e.cartes.cartes)&&connecte()&&NET.joueur.id===jid){CP.d=e.cartes;CP.joueur=jid;majSoldePz(e.cartes.solde);}
+    majSoldePz(e.solde);CA=null;presse=null;pressePtr=-1;
+    if(r.statut===200&&e.achat){CP.flash=id;CP.flashT=Date.now();son('compte');setTimeout(function(){son('niveau');},380);afficherMsg(T('ca.fait',nomVilleJeu(id)),C.vert);majVilles();return;}
+    if(e.erreur==='solde_insuffisant'){son('non');afficherMsg(T('ca.solde'),C.cyan);}
+    else if(e.erreur==='gain_insuffisant'){c=infoCarte(id);son('non');afficherMsg(c&&c.achat?T('cartes.gagne',fmtNb(c.achat.prix),nomVilleJeu(c.achat.sur)):T('ca.solde'),C.cyan);}
+    else if(e.erreur==='deja_ouverte'||e.erreur==='pas_suivante'){chargerCartes();}
+    else if(e.erreur==='deblocage_eteint'){NET.deblocage=false;majVilles();}
+    else afficherMsg(r.statut===0||r.statut>=500?T('bq.reseau'):texteErreur(e),C.danger);});}
+function rendreAchatCarte(){
+  var c=infoCarte(CA.id),a=c&&c.achat;if(!a||!connecte()){CA=null;return;}
+  colonne();nBT=0;
+  cx.fillStyle='rgba(13,9,20,0.86)';cx.fillRect(0,0,360,640);
+  zone('caFond',0,0,360,640,fermerAchatCarte);
+  var y=SAFE_H+190,h=200,nom=nomVilleJeu(CA.id),pret=Date.now()-CA.t0>=400&&!CA.enVol;
+  zone('caPanneau',24,y,312,h,function(){});
+  panneau(24,y,312,h,16,'rgba(46,33,70,0.97)','rgba(20,13,32,0.97)','rgba(255,210,63,0.6)',2);
+  ttFit(T('ca.titre',nom),180,y+34,22,284,C.or,'center',0,true);
+  ttFit(T('ca.ligne',fmtNb(a.prix),fmtNb(a.solde)),180,y+62,13,284,C.creme,'center',2,true);
+  ttFit(T('ca.reste',fmtNb(Math.max(0,a.solde-a.prix))),180,y+92,17,284,C.cyan,'center',0,true);
+  ttFit(T('ca.def'),180,y+118,11,284,'rgba(246,241,231,0.8)','center',2,true);
+  bouton('caOk',48,y+h-62,264,46,CA.enVol?' ':T('ca.ok',nom.toUpperCase()),pret?3:1,function(){if(!CA||Date.now()-CA.t0<400||CA.enVol)return;acheterCarte(CA.id);},null,16);
+  if(CA.enVol){cx.save();cx.beginPath();cx.arc(180,y+h-41,8,(Date.now()/150)%(Math.PI*2),(Date.now()/150)%(Math.PI*2)+Math.PI*1.4);cx.strokeStyle=C.encre;cx.lineWidth=2.5;cx.stroke();cx.restore();}
+  bouton('caNon',110,y+h+14,140,38,T('ca.annuler'),1,fermerAchatCarte,null,15);
+}
+/* Dom, 1.12.2026 : une carte sans numéro ne se voit nulle part, ni en production ni en QA (dès qu'une carte au moins est numérotée :
+   un serveur qui ne numérote rien garde l'ancienne liste) ; les cartes réservées à la QA ne se voient qu'avec un compte autorisé. */
+function villesJouables(){var l=NET.villes,o=[],i,num=false,qa=VERSION_QA&&!qaFermee();if(!l)return o;
+  for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].ordre==='number')num=true;
+  for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&typeof l[i].empreinte==='string'&&(l[i].etat==='active'||(qa&&l[i].etat==='qa'))&&(!num||typeof l[i].ordre==='number'))o.push(l[i]);return o;}
+/* BIENTÔT (Dom, 30.11.2026) : villes annoncées par le serveur avec « bientot » : montrées dans l'écran des cartes, sans s'ouvrir ;
+   seulement les cartes numérotées (une carte sans numéro reste cachée)
+   (en version d'essai elles se jouent, avec la même étiquette)
+   1.12.2026 (Dom) : toute carte numérotée à l'état QA est annoncée « Bientôt » en production, sans réglage de plus (hors carte de concours) */
+function villesBientot(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&(l[i].bientot===true||(l[i].etat==='qa'&&l[i].concours!==true))&&typeof l[i].ordre==='number')o.push(l[i]);return o;}
 function nomVilleJeu(id){var l=NET.villes||[],i,n;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id){n=l[i].noms;return n&&typeof n==='object'&&(n[LANGUE]||n.fr)||id;}
   var d=SIM.villeDefaut?SIM.villeDefaut():null;n=d&&d.fiche&&d.fiche.id===id&&d.fiche.noms;return n&&(n[LANGUE]||n.fr)||id;}
 function hexSha256(texte){
@@ -13266,6 +14253,7 @@ function appliquerVille(v,P){
 }
 /* met la ville courante d'accord avec le choix du joueur et les villes en service ; jamais pendant une partie */
 function majVilles(force){
+  if(typeof MW!=='undefined'&&MW&&MW.ville&&SPR.icoArme0)habillerArmes(MW.ville);   /* le thème de la ville vient de la liste du serveur */
   if(ecran==='jeu'||ecran==='fin')return;
   var l=villesJouables(),cur=villeAnnonce(),veut=SAUV.ville||(cur?cur.id:''),v=null,i;
   for(i=0;i<l.length;i++)if(l[i].id===veut)v=l[i];
@@ -13329,8 +14317,10 @@ function initDataTg(){try{var w=window.Telegram&&Telegram.WebApp;return w&&typeo
 function sessionStockee(){try{var o=JSON.parse(window.localStorage.getItem('dzo.session')||'null');if(o&&typeof o.j==='string'&&o.e>Date.now()+60000)return o;}catch(e){}return null;}
 function garderSession(){try{if(NET.jeton)window.localStorage.setItem('dzo.session',JSON.stringify({j:NET.jeton,e:NET.expire,m:NET.mode,id:NET.joueur?NET.joueur.id:0}));else window.localStorage.removeItem('dzo.session');}catch(e){}}
 function oublierSession(){NET.jeton='';NET.expire=0;NET.mode='';NET.joueur=null;NET.jour=null;NET.code=null;NIV.d=null;NIV.joueurId=0;NIV.feuille=null;garderSession();}
+function qaFermee(){return VERSION_QA&&NET.actif&&!BOT&&NET.qaAutorise!==true;}
 function appliquerSession(j){
   if(!j||!j.joueur||!j.jour)return;
+  NET.qaAutorise=j.qaAutorise!==false;   /* un serveur d'avant ce champ ne l'envoie pas : il refuse lui-même les parties de QA */
   if(j.session){NET.jeton=j.session.jeton;NET.expire=j.session.expire;NET.mode=j.session.mode;}
   if(NET.jour&&NET.jour.jour!==j.jour.jour)NET.code=null;
   NET.joueur=j.joueur;NET.jour=j.jour;NET.regles=j.regles||null;NET.versions=j.versions||NET.versions;
@@ -13381,10 +14371,10 @@ function visiteOuverture(){var r='',tg=0;try{r=document.referrer?new URL(documen
   try{tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?1:0;}catch(e){}
   visite('o',{ref:String(r).slice(0,80),l:String(navigator.language||'').slice(0,12),w:screen.width|0,h:screen.height|0,tg:tg});}
 function chargerVilles(){if(NET.villesVol)return;NET.villesVol=true;
-  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
+  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
 function sante(){
   return apiAppel('GET','/api/sante').then(function(r){NET.majT=Date.now();NET.etat=r.statut===200?'ok':'hors';
-    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
+    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
       if(typeof r.json.maintenant==='number'&&!connecte())NET.decalage=r.json.maintenant-Date.now();appliquerConcours(r.json);}return r;});
 }
 /* ---- 0.8 : concours ----
@@ -13441,7 +14431,7 @@ function panneauCarteConcours(){
 function bandeauConcours(id,x,y,w,h){
   if(!modeServeur()||NET.horsConcours==='')return false;
   var c=enConcours()?NET.concours:null,p=NET.prochainConcours,l1,l2,coul;
-  if(c){l1=T('concours.bandeau',c.nom,dateHeureLocale(c.fin));l2=T('concours.reste',dureeTexte(c.fin-maintenantSrv()));coul=C.or;
+  if(c){l1=T('concours.bandeau',c.nom,dateHeureLocale(c.fin));l2=T(STORE?'lots.reste':'concours.reste',dureeTexte(c.fin-maintenantSrv()));coul=C.or;
     if(villeConcours())l2=(surCarteConcours()?'✓ ':'')+T('concours.resteCarte',nomVilleJeu(c.ville),dureeTexte(c.fin-maintenantSrv()));}
   else if(NET.horsConcours==='entrainement'){l1=p?T('concours.entrainement',T('concours.prochainLe',p.nom,dateHeureLocale(p.debut))):T('concours.entrainementAucun');l2=p?T('concours.voirLots'):'';coul=C.cyan;}
   else if(p){l1=T('lots.prochain')+' : '+T('concours.prochainLe',p.nom,dateHeureLocale(p.debut));l2=T('concours.voirLots');coul=C.cyan;}
@@ -13709,7 +14699,7 @@ function debutServeur(suite,repli){
       if(typeof NET.jour.essaisRestants==='number')NET.jour.essaisRestants=0;}
     if(e.erreur==='version_perimee'&&e.versions)NET.versions=e.versions;
     if(e.erreur==='ville_perimee'){if(Array.isArray(e.villes))NET.villes=e.villes;majPastilleVille();pagePerimee();return;}
-    if(e.erreur==='carte_verrouillee'){NET.deblocage=true;CP.d=null;chargerCartes();majVilles(true);afficherMsg(e.cle?T('err.carte_verrouillee',e.cle.seuil,nomVilleJeu(e.cle.id)):texteDebutRefuse(e),C.danger);return;}
+    if(e.erreur==='carte_verrouillee'){NET.deblocage=true;CP.d=null;chargerCartes();majVilles(true);afficherMsg(e.achat?T('err.carte_verrouillee',nomVilleJeu(e.carte),fmtNb(e.achat.prix)):e.avant?T('err.carteAvant',nomVilleJeu(e.avant)):texteDebutRefuse(e),C.danger);return;}
     if(r.statut===0||r.statut>=500&&e.erreur!=='serveur_occupe'){NET.etat='hors';afficherMsg(T('net.horsLigne'),C.danger);return;}
     afficherMsg(texteDebutRefuse(e),C.danger);
     /* 0.10 : essais épuisés : le message porte le compte à rebours, qui tourne tant qu'il est affiché */
@@ -13832,6 +14822,7 @@ function histReculer(){try{if(!HIST_POP&&window.history&&history.state&&history.
 function retourNavigateur(){
   if(NES_OUVERT){fermerNes();return;}
   if(BETA_OUVERT){fermerBeta();return;}
+  if(CA&&ecran==='villes'){fermerAchatCarte();return;}
   if(ecran==='jeu'){if(REVOIR){quitterRevoir();return;}mettreEnPause();return;}
   if(ecran==='niveau'&&NIV.feuille){fermerFeuilleWallet();return;}
   if(ecran==='parties'){allerEcran(PJ.de||'titre');return;}
@@ -13856,6 +14847,7 @@ function allerEcran(e){
   if(e==='profil'&&niveauxActifs())chargerNiveau();
   if((e==='parties'||e==='niveau')&&pjServeur()&&Date.now()-PJ.charge>3000)chargerParties();
   if(e==='parties'){PJ.erreur='';PJ.defil=0;}
+  if(e==='villes'){VD.defil=-1;vlGlisse=null;}
   if(e==='parrainage'){NET.parr=null;chargerParrainage();}
   if(e==='boutique'){BQ.attente='';BQ.anim=null;}
   if(e==='classement'){NET.cl.defil=0;if(NET.cl.periode==='concours'&&!enConcours())NET.cl.periode='jour';chargerClassement(NET.cl.periode);}
@@ -13991,7 +14983,7 @@ function sauverProfil(){
   if(p!==j.pseudo)c.pseudo=p;
   if(('email' in j)&&CHAMPS.email&&em!==(j.email||''))c.email=em;
   /* 0.12 : le wallet se relie par signature (« Mon niveau ») : plus de saisie ici */
-  if(!niveauxActifs()&&w!==(j.wallet||''))c.wallet=w;
+  if(!STORE&&!niveauxActifs()&&w!==(j.wallet||''))c.wallet=w;
   /* 0.13.1 : le compte X se règle dans « Mon niveau » (lecture seule ici) */
   if(!niveauxActifs()&&x!==(j.x||''))c.x=x;
   if(!Object.keys(c).length){NET.profilMsg=T('profil.rien');NET.profilCoul=C.creme;return;}
@@ -14008,7 +15000,7 @@ function rendreProfil(){
   if(!modeServeur()){profilLocal(bientot(y+40));return;}
   if(!connecte()){inviterConnexion(y+120);return;}
   if(profilInit){profilInit=false;['pseudo','wallet','x','email'].forEach(function(k){if(CHAMPS[k])poserChamp(k,profilVal[k]);});}
-  panneau(12,y,336,388+(j&&('email' in j)?30:0),14,'rgba(38,27,54,0.95)','rgba(20,13,32,0.95)','rgba(246,241,231,0.18)',1);
+  panneau(12,y,336,388+(j&&('email' in j)?30:0)-(STORE?100:0),14,'rgba(38,27,54,0.95)','rgba(20,13,32,0.95)','rgba(246,241,231,0.18)',1);
   pucePzProfil(y);   /* 46.177 : solde de poletzes */
   /* 46.143 (relecture UI/UX) : l'adresse e-mail facultative a sa ligne entière sous le pseudo (côte à côte, le pseudo et
      l'adresse étaient rognés), avec son aide à elle : à quoi elle sert, la promesse, comment se désinscrire. La règle du
@@ -14018,7 +15010,8 @@ function rendreProfil(){
   if(aMail){cadreChamp(T('profil.email'),28,y+92,304,36);champ('email',28,y+92,304,36,{max:120,aide:T('profil.emailAide'),valeur:profilVal.email,mode:'email',prop:1});
     para(T('profil.emailNote'),30,y+140,300,10.5,'rgba(246,241,231,0.85)','left',2,12.5,false);y+=62;}
   else ttFit(T('profil.pseudoRegle'),30,y+82,10,300,'rgba(246,241,231,0.65)','left',2,false);
-  if(niveauxActifs())walletProfil(y,j);
+  if(STORE)y-=100;   /* 46.189 : pas de rangée wallet dans l'app, la suite remonte d'autant */
+  else if(niveauxActifs())walletProfil(y,j);
   else{cadreChamp(T('profil.wallet'),28,y+118,304,40);champ('wallet',28,y+118,304,40,{max:64,aide:T('profil.walletAide'),valeur:profilVal.wallet});
   para(T('profil.walletAvert'),30,y+172,300,10.5,C.or,'left',2,13,false);}
   if(niveauxActifs())xProfil(y);
@@ -14628,13 +15621,13 @@ function signerAvecWallet(fw,message,jeton,fini){
 }
 function texteErrWallet(j){if(j&&j.erreur==='wallet_changement_trop_tot'&&typeof j.changementPossibleLe==='number')return T('err.wallet_changement_trop_tot_d',dateHeureLocale(j.changementPossibleLe));return texteErreur(j);}
 function ouvrirFeuilleWallet(changer){
-  if(!connecte())return;
+  if(!connecte()||STORE)return;
   var w=NIV.d&&NIV.d.wallet||{},f=NIV.feuille={etat:'charge',changer:!!changer,avant:(w.signe?String(w.court||''):''),t:Date.now()};
   apiAppel('POST','/api/wallet/defi',{}).then(function(r){if(NIV.feuille!==f)return;var j=r.json||{};
-    if(r.statut===200&&typeof j.message==='string'&&/^[A-Za-z0-9_-]{43}$/.test(String(j.jeton||''))){f.defi=j;f.etat='pret';return;}
+    if(r.statut===200&&typeof j.message==='string'&&/^[A-Za-z0-9_-]{43}$/.test(String(j.jeton||''))){f.defi=j;f.etat='pret';if(!fournisseurWallet()&&surOrdinateur())demarrerQR(f);return;}
     f.etat='erreur';f.msg=r.statut===0?T('net.horsLigne'):texteErrWallet(j);});
 }
-function fermerFeuilleWallet(){var f=NIV.feuille;NIV.feuille=null;if(f&&f.etat==='attente')NIV.attente={quoi:'wallet',t:Date.now()};retourProfil(f);}
+function fermerFeuilleWallet(){var f=NIV.feuille;NIV.feuille=null;if(f&&f.qr)NIV.sonde=0;if(f&&f.etat==='attente')NIV.attente={quoi:'wallet',t:Date.now()};retourProfil(f);}
 /* 0.13 : feuille ouverte depuis le profil : on y revient en la fermant ou une fois le wallet relié */
 function retourProfil(f){if(f&&f.de==='profil'&&ecran==='niveau')allerEcran('profil');}
 /* 0.14.3 : la page de signature avec le jeton dans la REQUÊTE (?wj=) au lieu du fragment (#wj=) : un lien intent:// ou un schéma
@@ -14674,6 +15667,9 @@ function ouvrirAppWallet(app){
   f.etat='attente';f.app=app;f.info='';f.via=o.via;NIV.attente={quoi:'wallet',t:Date.now()};NIV.dernierLienWallet=o.url;
   surveillerOuverture(f);
   if(NET.mode==='dev'&&o.via!=='telegram'){NIV.attente=null;sonderWallet();return;}   /* développement : rien n'est ouvert (le lien Telegram passe par openLink, simulé par l'essai) */
+  naviguerVersApp(o);
+}
+function naviguerVersApp(o){
   try{
     if(o.via==='telegram'){var w=dansTelegram();if(w&&w.openLink){w.openLink(o.url);return;}}
     if(o.via==='intent'){location.href=o.url;return;}
@@ -14729,10 +15725,10 @@ function walletDetecte(){
   NIV.feuille=null;NIV.sonde=0;afficherMsg(T('niv.walletOk',String(w.court||'')),C.vert);son('nouvelle');rafraichir();retourProfil(f);return true;
 }
 /* sonde du niveau après l'ouverture de l'app du wallet : toutes les 5 s pendant 3 minutes */
-function sonderWallet(){
+function sonderWallet(max){
   var id=NIV.sonde=Date.now(),n=0;
-  var pas=function(){if(NIV.sonde!==id)return;if(++n>36||!connecte()){NIV.sonde=0;return;}
-    chargerNiveau().then(function(){if(NIV.sonde!==id)return;if(!walletDetecte())setTimeout(pas,5000);});};
+  var pas=function(){if(NIV.sonde!==id)return;if(++n>(max||36)||!connecte()){NIV.sonde=0;return;}
+    chargerNiveau().then(function(r){if(NIV.sonde!==id)return;if(r)NIV.sondeKo=r.statut===200?0:(NIV.sondeKo||0)+1;if(!walletDetecte())setTimeout(pas,5000);});};
   setTimeout(pas,NET.mode==='dev'?300:2000);
 }
 function retirerWallet(){
@@ -15009,11 +16005,12 @@ function carteDetCalmeNiv(yy,mesure){
 }
 /* l'échelle : les essais par jour dans les ronds, le niveau du joueur en or, les niveaux franchis en vert */
 function echelleNiv(y,n,bonus){
-  var i,k=NIVEAUX.indexOf(n),xs=[56,138.67,221.33,304],yc=y+48;
+  /* 46.189 : dans l'app, l'échelle s'arrête à Dzodzet (les deux niveaux de détenteur n'y sont montrés qu'à qui les a déjà) */
+  var i,k=NIVEAUX.indexOf(n),nb=STORE&&k<2?2:4,xs=nb===2?[110,250]:[56,138.67,221.33,304],yc=y+48;
   tn(T('niv.legende'),180,y+10,10.5,COUL_NIV.gris,'center',2);
-  cx.fillStyle='#2B3550';cx.beginPath();rrect(cx,56,yc-2,248,4,2);cx.fill();
-  if(k>0){cx.fillStyle='#3DFF7F';cx.beginPath();rrect(cx,56,yc-2,xs[k]-56,4,2);cx.fill();}
-  for(i=0;i<4;i++){var moi=i===k,ok=i<k,r=moi?26:22,x=xs[i],e=''+essaisNiveau(NIVEAUX[i]);
+  cx.fillStyle='#2B3550';cx.beginPath();rrect(cx,xs[0],yc-2,xs[nb-1]-xs[0],4,2);cx.fill();
+  if(k>0){cx.fillStyle='#3DFF7F';cx.beginPath();rrect(cx,xs[0],yc-2,xs[k]-xs[0],4,2);cx.fill();}
+  for(i=0;i<nb;i++){var moi=i===k,ok=i<k,r=moi?26:22,x=xs[i],e=''+essaisNiveau(NIVEAUX[i]);
     if(moi){cx.fillStyle='rgba(255,210,63,0.18)';cx.beginPath();cx.arc(x,yc,r+5,0,PI2);cx.fill();
       cx.globalCompositeOperation='lighter';cx.globalAlpha=0.5;cx.drawImage(SPR.haloOr,x-46,yc-46,92,92);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
       var gr=cx.createLinearGradient(0,yc-r,0,yc+r);gr.addColorStop(0,'#FFE27A');gr.addColorStop(1,'#F2A900');cx.fillStyle=gr;}
@@ -15066,10 +16063,10 @@ function rendreNiveau(){
   if(memb){
     /* bonus « 987NES dans le nom X » : affiché seulement si le serveur l'annonce (retiré le 23.11.2026) */
     if(reglesNiv().bonusNom&&!(reglesNiv().x&&reglesNiv().x.api===false))y=carteNiv(y,'or',carteBonusNiv);
-    y=carteNiv(y,'cyan',carteDetenteurNiv);
-    if(d.wallet&&d.wallet.relie)y=carteNiv(y,'calme',carteGestionWalletNiv);
+    if(!STORE)y=carteNiv(y,'cyan',carteDetenteurNiv);
+    if(!STORE&&d.wallet&&d.wallet.relie)y=carteNiv(y,'calme',carteGestionWalletNiv);
     if(!perdu)y=carteNiv(y,'calme',function(yy,m){return 4+ligneNiv(yy+4,{puce:true,etat:'fait',texte:'Dzodzet',sous:T('niv.dzodzetRecap',compteX())})+4;});
-  }else y=carteNiv(y,'calme',carteDetCalmeNiv);
+  }else if(!STORE)y=carteNiv(y,'calme',carteDetCalmeNiv);
   y=carteNiv(y,'calme',carteMesPartiesNiv);
   NIV.hTot=y-(y0-NIV.defil)+8;
   if(NIV.hTot>BAS_DEFIL-2-y0&&NIV.defil<NIV.hTot-(BAS_DEFIL-2-y0)-2)indiceSuite(0,352,BAS_DEFIL);
@@ -15096,6 +16093,7 @@ function listeBoutonsWallet(f){
 function lignesMono(s,larg,px){cx.font='400 '+px+'px '+F_CHIFFRE;var out=[],P=String(s).split('\n'),i,mots,l,k,e;
   for(i=0;i<P.length;i++){mots=P[i].split(' ');l='';for(k=0;k<mots.length;k++){e=l?l+' '+mots[k]:mots[k];if(cx.measureText(e).width>larg&&l){out.push(l);l=mots[k];}else l=e;}out.push(l);}return out;}
 function rendreFeuilleWallet(){
+  if(NIV.feuille&&NIV.feuille.qr&&NIV.feuille.defi&&!fournisseurWallet()){rendreFeuilleQR(NIV.feuille);return;}
   var f=NIV.feuille,fw=fournisseurWallet(),i,P=[T('niv.f1'),T('niv.f2'),T('niv.f3'),T('niv.f4')],hP=0,LM=f.defi?lignesMono(f.defi.message,292,11):[],h,y;
   zone('nivVoile',0,0,360,640,function(){});
   cx.fillStyle='rgba(4,4,8,0.72)';cx.fillRect(0,0,360,640);
@@ -15133,6 +16131,135 @@ function rendreFeuilleWallet(){
   yy+=hS;
   var ep=zone('nivPasMaintenant',100,yy,160,30,fermerFeuilleWallet),tpm=T('niv.pasMaintenant');
   tn(tpm,180,yy+14,12.5,ep?C.creme:'#9FDCF0','center',2);cx.font=police(12.5,2);var wl=cx.measureText(tpm).width;cx.fillStyle=ep?C.creme:'#9FDCF0';cx.fillRect(180-wl/2,yy+22,wl,1);
+}
+/* ---- 46.185 : QR code (mode octet, correction L) pour signer avec le téléphone quand le jeu est ouvert sur un ordinateur ---- */
+/* QR code, mode octet, correction L, versions 1 à 10 (jusqu'à 271 octets) : qrMatrice(texte) -> {n, m} (m[y*n+x] = 1 noir) ou null */
+function qrMatrice(texte){
+  var EC=[0,7,10,15,20,26,18,20,24,30,18],NB=[0,1,1,1,1,1,2,2,2,2,4];
+  var oct=[],i,j,k,c;
+  texte=unescape(encodeURIComponent(String(texte)));for(i=0;i<texte.length;i++)oct.push(texte.charCodeAt(i));
+  var brut=function(v){var r=(16*v+128)*v+64;if(v>=2){var na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36;}return r;};
+  var v,cap=0;
+  for(v=1;v<=10;v++){cap=Math.floor(brut(v)/8)-EC[v]*NB[v];if(4+(v<10?8:16)+oct.length*8<=cap*8)break;}
+  if(v>10)return null;
+  /* données */
+  var bits=[],ajout=function(val,n){for(var b=n-1;b>=0;b--)bits.push((val>>>b)&1);};
+  ajout(4,4);ajout(oct.length,v<10?8:16);for(i=0;i<oct.length;i++)ajout(oct[i],8);
+  ajout(0,Math.min(4,cap*8-bits.length));ajout(0,(8-bits.length%8)%8);
+  for(c=0xEC;bits.length<cap*8;c^=0xEC^0x11)ajout(c,8);
+  var don=[];for(i=0;i<bits.length;i+=8){for(c=0,j=0;j<8;j++)c=(c<<1)|bits[i+j];don.push(c);}
+  /* Reed-Solomon */
+  var mul=function(x,y){for(var z=0,b=7;b>=0;b--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>b)&1)*x;}return z;};
+  var deg=EC[v],div=[],rac=1;for(i=0;i<deg;i++)div.push(0);div[deg-1]=1;
+  for(i=0;i<deg;i++){for(j=0;j<deg;j++){div[j]=mul(div[j],rac);if(j+1<deg)div[j]^=div[j+1];}rac=mul(rac,2);}
+  var reste=function(d){var r=[],a,f;for(a=0;a<deg;a++)r.push(0);for(a=0;a<d.length;a++){f=d[a]^r.shift();r.push(0);for(var b=0;b<deg;b++)r[b]^=mul(div[b],f);}return r;};
+  var nb=NB[v],tot=Math.floor(brut(v)/8),nc=nb-tot%nb,lc=Math.floor(tot/nb),blocs=[];
+  for(i=0,k=0;i<nb;i++){var d=don.slice(k,k+lc-deg+(i<nc?0:1));k+=d.length;var e=reste(d);if(i<nc)d.push(0);blocs.push(d.concat(e));}
+  var cw=[];for(i=0;i<blocs[0].length;i++)for(j=0;j<nb;j++)if(i!==lc-deg||j>=nc)cw.push(blocs[j][i]);
+  /* matrice */
+  var n=v*4+17,m=new Uint8Array(n*n),fn=new Uint8Array(n*n);
+  var pose=function(x,y,b){m[y*n+x]=b?1:0;fn[y*n+x]=1;};
+  for(i=0;i<n;i++){pose(6,i,i%2===0);pose(i,6,i%2===0);}
+  var chercheur=function(cx0,cy0){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var dd=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx0+dx,yy=cy0+dy;if(xx>=0&&xx<n&&yy>=0&&yy<n)pose(xx,yy,dd!==2&&dd!==4);}};
+  chercheur(3,3);chercheur(n-4,3);chercheur(3,n-4);
+  if(v>1){var na=Math.floor(v/7)+2,pas=Math.ceil((v*4+4)/(na*2-2))*2,pos=[6],p;
+    for(i=0,p=n-7;i<na-1;i++,p-=pas)pos.splice(1,0,p);
+    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)pose(pos[i]+ax,pos[j]+ay,Math.max(Math.abs(ax),Math.abs(ay))!==1);}}
+  var format=function(masque){var dd=(1<<3)|masque,r=dd;for(var a=0;a<10;a++)r=(r<<1)^((r>>>9)*0x537);var b=((dd<<10)|r)^0x5412,g=function(q){return(b>>>q)&1;};
+    for(a=0;a<=5;a++)pose(8,a,g(a));pose(8,7,g(6));pose(8,8,g(7));pose(7,8,g(8));for(a=9;a<15;a++)pose(14-a,8,g(a));
+    for(a=0;a<8;a++)pose(n-1-a,8,g(a));for(a=8;a<15;a++)pose(8,n-15+a,g(a));pose(8,n-8,1);};
+  format(0);
+  if(v>=7){var r7=v;for(i=0;i<12;i++)r7=(r7<<1)^((r7>>>11)*0x1F25);var b7=(v<<12)|r7;
+    for(i=0;i<18;i++){var bt=(b7>>>i)&1,a1=n-11+i%3,b1=Math.floor(i/3);pose(a1,b1,bt);pose(b1,a1,bt);}}
+  /* placement des mots */
+  var t=0,dr,vt,x,y,mont;
+  for(dr=n-1;dr>=1;dr-=2){if(dr===6)dr=5;for(vt=0;vt<n;vt++)for(j=0;j<2;j++){x=dr-j;mont=((dr+1)&2)===0;y=mont?n-1-vt:vt;
+    if(!fn[y*n+x]&&t<cw.length*8){m[y*n+x]=(cw[t>>>3]>>>(7-(t&7)))&1;t++;}}}
+  /* masque : le moins pénalisé */
+  var cond=function(q,x,y){switch(q){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;
+    case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0;}};
+  var masquer=function(q){for(var yy=0;yy<n;yy++)for(var xx=0;xx<n;xx++)if(!fn[yy*n+xx]&&cond(q,xx,yy))m[yy*n+xx]^=1;};
+  var penalite=function(){var p=0,a,b,run,prev,cur,noirs=0,L=function(a,b,h){return h?m[a*n+b]:m[b*n+a];};
+    for(var h=0;h<2;h++)for(a=0;a<n;a++){run=0;prev=-1;for(b=0;b<n;b++){cur=L(a,b,h);if(cur===prev){run++;if(run===5)p+=3;else if(run>5)p++;}else{run=1;prev=cur;}}
+      for(b=0;b+7<=n;b++){if(L(a,b,h)&&!L(a,b+1,h)&&L(a,b+2,h)&&L(a,b+3,h)&&L(a,b+4,h)&&!L(a,b+5,h)&&L(a,b+6,h)){
+        var av=true,ap=true;for(var z=1;z<=4;z++){if(b-z>=0&&L(a,b-z,h))av=false;if(b+6+z<n&&L(a,b+6+z,h))ap=false;}if(av||ap)p+=40;}}}
+    for(a=0;a<n-1;a++)for(b=0;b<n-1;b++){cur=m[a*n+b];if(cur===m[a*n+b+1]&&cur===m[(a+1)*n+b]&&cur===m[(a+1)*n+b+1])p+=3;}
+    for(a=0;a<n*n;a++)noirs+=m[a];p+=Math.floor(Math.abs(noirs*20-n*n*10)/(n*n))*10;return p;};
+  var meilleur=0,pm=1e9;
+  for(i=0;i<8;i++){masquer(i);format(i);var pp=penalite();if(pp<pm){pm=pp;meilleur=i;}masquer(i);}
+  masquer(meilleur);format(meilleur);
+  return{n:n,m:m,version:v};
+}
+/* ordinateur ? Telegram dit sa plateforme ; sinon l'agent (un iPad se présente parfois comme un Mac : écran tactile). window.__dzoOrdi : essais */
+function surOrdinateur(){
+  try{if(typeof window.__dzoOrdi==='boolean')return window.__dzoOrdi;
+    var w=dansTelegram(),p=w?String(w.platform||''):'';if(p==='ios'||p==='android')return false;if(p==='tdesktop'||p==='macos')return true;
+    var ua=navigator.userAgent||'';if(/Android|iPhone|iPad|iPod|Mobile/.test(ua))return false;if(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)return false;
+    return true;}catch(e){return false;}
+}
+/* le QR encode notre page de signature avec le jeton dans la requête : le téléphone l'ouvre, le joueur y choisit son wallet */
+function demarrerQR(f){
+  f.qr=true;f.qrFin=Date.now()+570000;f.qrUrl=lienSignatureRequete(String(f.defi.lienSignature||''),false);f.qrCv=null;f.qrN=0;NIV.sondeKo=0;
+  sonderWallet(114);
+}
+function imageQR(f){
+  if(f.qrCv||f.qrN<0)return f.qrCv;
+  var q=qrMatrice(f.qrUrl),i;if(!q){f.qrN=-1;return null;}
+  var c=document.createElement('canvas');c.width=c.height=q.n;var g=c.getContext('2d'),im=g.createImageData(q.n,q.n);
+  for(i=0;i<q.n*q.n;i++){var v=q.m[i]?0:255;im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255;}
+  g.putImageData(im,0,0);f.qrCv=c;f.qrN=q.n;return c;
+}
+function nouveauQR(f){var de=f.de;ouvrirFeuilleWallet(f.changer);if(NIV.feuille)NIV.feuille.de=de;}
+function rendreFeuilleQR(f){
+  var i,P=[T('niv.f1'),T('niv.f2'),T('niv.f3'),T('niv.f4')],hP=0,nA=lignes(T('qr.aide'),310,11.5,2).length,fini=Date.now()>=f.qrFin;
+  if(fini&&NIV.sonde)NIV.sonde=0;
+  zone('nivVoile',0,0,360,640,function(){});
+  cx.fillStyle='rgba(4,4,8,0.72)';cx.fillRect(0,0,360,640);
+  for(i=0;i<P.length;i++)hP+=lignes(P[i],290,12.5,2).length*16+4;
+  var h=14+36+hP+6+24+200+10+40+nA*14+8+26+30+12,y=Math.max(SAFE_H+8,640-h);
+  var gr=cx.createLinearGradient(0,y,0,640);gr.addColorStop(0,'#16223C');gr.addColorStop(1,'#0C1424');cx.fillStyle=gr;cx.beginPath();rrect(cx,0,y,360,660-y,18);cx.fill();
+  cx.fillStyle='#5FD8F5';cx.fillRect(14,y,332,2);
+  zone('nivFeuille',0,y,360,640-y,function(){});
+  var yy=y+14;
+  ttFit(T(f.changer?'niv.changerWallet':'niv.relierWallet'),180,yy+14,18,250,C.creme,'center',0,true);
+  var ef=zone('nivFermer',310,yy-4,44,44,fermerFeuilleWallet);cx.fillStyle=ef?'#33456B':'#22304D';cx.beginPath();cx.arc(332,yy+14,17,0,PI2);cx.fill();
+  cx.strokeStyle=C.creme;cx.lineWidth=2.4;cx.lineCap='round';cx.beginPath();cx.moveTo(326,yy+8);cx.lineTo(338,yy+20);cx.moveTo(338,yy+8);cx.lineTo(326,yy+20);cx.stroke();
+  yy+=36;
+  for(i=0;i<P.length;i++){tn('✓',26,yy+8,13,C.vert,'center',2);var n=para(P[i],42,yy+8,290,12.5,'#DFE6F5','left',2,16,false);yy+=n*16+4;}
+  yy+=6;
+  ttFit(T('qr.titre'),180,yy+10,14,300,C.creme,'center',2,false);yy+=24;
+  /* carte blanche 200 × 200 ; modules alignés sur les pixels de l'écran (au moins 3), sans lissage */
+  cx.fillStyle='#FFFFFF';cx.beginPath();rrect(cx,80,yy,200,200,8);cx.fill();
+  var im=imageQR(f);
+  if(im){var kk=K||1,mod=Math.max(3,Math.floor(164*kk/f.qrN))/kk,qs=mod*f.qrN,qx=180-qs/2,qy=yy+100-qs/2;
+    qx=Math.round(qx*kk)/kk;qy=Math.round(qy*kk)/kk;
+    cx.save();cx.imageSmoothingEnabled=false;cx.drawImage(im,qx,qy,qs,qs);cx.restore();}
+  if(fini){cx.fillStyle='rgba(12,20,36,0.92)';cx.beginPath();rrect(cx,80,yy,200,200,8);cx.fill();
+    ttFit(T('qr.expire'),180,yy+70,16,180,C.or,'center',2,true);
+    bouton('nivQrNouveau',100,yy+100,160,40,T('qr.nouveau'),3,function(){nouveauQR(f);},null,14);}
+  yy+=210;
+  if(!fini){
+    var ko=(NIV.sondeKo||0)>=3,reste=Math.max(0,Math.ceil((f.qrFin-Date.now())/1000)),mm=Math.floor(reste/60),ss=reste%60;
+    ttFit(T(ko?'qr.reseau':'qr.attente'),180,yy+8,12.5,320,ko?C.or:C.cyan,'center',2,false);
+    ttFit(T('qr.compte',mm+':'+(ss<10?'0':'')+ss),180,yy+28,11.5,300,reste<=60?C.or:C.creme,'center',2,false);
+    yy+=40;
+    para(T('qr.aide'),180,yy+6,310,11.5,COUL_NIV.petit,'center',2,14,false);yy+=nA*14+8;
+    var tc=f.info||T('niv.copierLien'),ec=zone('nivQrCopier',90,yy,180,26,function(){copierLienWallet();});
+    tn(tc,180,yy+12,12.5,f.info?C.vert:(ec?C.creme:C.cyan),'center',2);
+    if(!f.info){cx.font=police(12.5,2);var wc=cx.measureText(tc).width;cx.fillStyle=ec?C.creme:C.cyan;cx.fillRect(180-wc/2,yy+20,wc,1);}
+    yy+=26;}
+  else yy+=40+nA*14+8+26;
+  var ep=zone('nivPasMaintenant',100,yy,160,30,fermerFeuilleWallet),tpm=T('niv.pasMaintenant');
+  tn(tpm,180,yy+14,12.5,ep?C.creme:'#9FDCF0','center',2);cx.font=police(12.5,2);var wl=cx.measureText(tpm).width;cx.fillStyle=ep?C.creme:'#9FDCF0';cx.fillRect(180-wl/2,yy+22,wl,1);
+}
+/* page de signature ouverte dans le navigateur du téléphone (QR scanné, lien collé) : ouvrir l'app du wallet sur la même page */
+function ouvrirAppPage(app){
+  var s=WSIGNE;if(!s||!s.jeton)return;
+  var u;try{u=new URL(location.href);u.hash='';u.searchParams.delete('v');u.searchParams.delete('_needChain');u.searchParams.set('wj',s.jeton);}catch(e){return;}
+  var o=lienOuverture(app,u.toString());s.lienApp=o.url;
+  if(NET.mode==='dev')return;
+  naviguerVersApp(o);
 }
 /* ---- page de signature ouverte dans le navigateur de l'app du wallet (?w=signer#wj=<jeton>) : rien d'autre du jeu ---- */
 function chargerMessageSigne(){
@@ -15193,6 +16320,19 @@ function rendreSigner(){
   if(!fw){
     /* 0.14.2 : les wallets s'annoncent parfois après le chargement : 2,5 s de recherche, puis le message et le lien à copier */
     if(Date.now()-s.t0<(dansBitget()?10000:2500)){ttFit(T('niv.signerRecherche'),180,y+16,13,300,C.cyan,'center',2,false);pointsAttente(168,y+36,C.cyan);return;}
+    if(!surOrdinateur()){
+      /* 46.185 : téléphone (QR scanné, lien collé) : les wallets s'ouvrent sur cette page, avec le même jeton */
+      var nc=para(T('tel.choisir'),180,y+12,300,13,C.creme,'center',2,17,true),yw=y+nc*17+10,np=lignes(T('tel.pasWallet'),300,11.5,2).length;
+      var place=632-yw-26-np*14-8,pasB=42,kB=Math.max(1,Math.min(4,Math.floor(place/pasB)-1)),L=s.autre?WALLETS.slice(kB):WALLETS.slice(0,kB),ib;
+      var ouvre=function(w){return function(){ouvrirAppPage(w.id);};};
+      for(ib=0;ib<L.length;ib++){bouton('signerApp'+L[ib].id,20,yw,320,36,T('niv.ouvrir',L[ib].nom.toUpperCase()),ib===0&&!s.autre?3:1,ouvre(L[ib]),null,14);yw+=pasB;}
+      if(!s.autre&&WALLETS.length>kB){bouton('signerAutre',20,yw,320,36,T('niv.autreWallet'),1,function(){s.autre=true;},null,14);yw+=pasB;}
+      else if(s.autre){bouton('signerRetour',20,yw,320,36,'‹ '+T('niv.retour').toUpperCase(),1,function(){s.autre=false;},null,14);yw+=pasB;}
+      var tcl=s.copie?T('niv.lienCopie'):T('niv.copierLien'),ecl=zone('signerCopier',90,yw,180,24,copierLienPage);
+      tn(tcl,180,yw+11,12,s.copie?C.vert:(ecl?C.creme:C.cyan),'center',2);
+      if(!s.copie){cx.font=police(12,2);var wcl=cx.measureText(tcl).width;cx.fillStyle=ecl?C.creme:C.cyan;cx.fillRect(180-wcl/2,yw+18,wcl,1);}
+      para(T('tel.pasWallet'),180,yw+36,300,11.5,COUL_NIV.petit,'center',2,14,false);
+      return;}
     var nl=para(T('niv.signerSansWallet'),180,y+16,300,13,C.or,'center',2,17,true),yb=y+nl*17+30;
     bouton('signerCopier',20,yb,320,44,T('niv.copierLien'),3,copierLienPage,null,16);
     if(s.copie)para(T('niv.lienCopie'),180,yb+66,300,12,C.vert,'center',2,15,true);
@@ -15217,39 +16357,79 @@ function rendreEcranVilles(){
   fondMenu();entete(T('cartes.titre'));
   var l=villesJouables(),cur=villeAnnonce(),i,v,y=SAFE_H+50,h,im,ici,enf,ih,sy,nom,chn=chaineCartes(),ic,lo;
   if(chn&&l.length>1){lo=[];for(ic=0;ic<chn.length;ic++)for(i=0;i<l.length;i++)if(l[i].id===chn[ic].id)lo.push(l[i]);if(lo.length===l.length)l=lo;}   /* dans l'ordre des numéros */
-  if(l.length<2){l=cur?[{id:cur.id}]:[];}
-  h=Math.min(160,Math.floor((586-y)/Math.max(1,l.length))-10);
-  for(i=0;i<l.length;i++){(function(v,yc){
+  if(l.length<2&&(cur||!l.length)){l=cur?[{id:cur.id}]:[];}
+  var bt=villesBientot(),BTI={},ib,jb,deja;l=l.slice();for(ib=0;ib<bt.length;ib++){BTI[bt[ib].id]=1;deja=false;for(jb=0;jb<l.length;jb++)if(l[jb].id===bt[ib].id)deja=true;if(!deja)l.push({id:bt[ib].id,aVenir:true,ordre:bt[ib].ordre});}
+  l.sort(function(a,b){var x=typeof a.ordre==='number'?a.ordre:1e9,y=typeof b.ordre==='number'?b.ordre:1e9;return x-y;});   /* les cartes à venir à leur place, par numéro (tri stable) */
+  /* 0.26.1 : jusqu'à trois cartes, tout tient à l'écran ; au-delà, vignettes entières (150) et la liste défile */
+  var y0=y,num=l.length>1,defile=l.length>3,vis=BAS_DEFIL-y0,kc;
+  h=defile?150:Math.min(160,Math.floor((586-y)/Math.max(1,l.length))-10);
+  VD.hTot=l.length*(h+10)-10;
+  if(!defile)VD.defil=0;
+  else{if(VD.defil<0){VD.defil=0;for(kc=0;kc<l.length;kc++)if(cur&&l[kc].id===cur.id)VD.defil=kc*(h+10)-(vis-h)/2;}
+    VD.defil=Math.max(0,Math.min(VD.defil,Math.max(0,VD.hTot-vis)));y=y0-VD.defil;
+    cx.save();cx.beginPath();cx.rect(0,y0-3,360,vis+3);cx.clip();}
+  for(i=0;i<l.length;i++){(function(v,yc,no){
+    if(defile&&(yc+h<y0||yc>BAS_DEFIL))return;
+    var zy=defile?Math.max(yc,y0):yc,zh=defile?Math.min(yc+h,BAS_DEFIL)-zy:h;
     ici=!!(cur&&cur.id===v.id);im=imageVille(v.id);nom=nomVilleJeu(v.id);
-    var ci=l.length>1?infoCarte(v.id):null,ferme=!!ci&&!ci.ouverte;
-    /* carte verrouillée : elle ne se choisit pas ; sans connexion, la toucher mène à la connexion (seule issue) */
-    enf=zone('carte:'+v.id,16,yc,328,h,function(){if(ferme){if(!connecte())allerEcran('connexion');return;}if(VIL.enVol)return;if(cur&&cur.id===v.id){allerEcran('titre');return;}if(choisirVille(v.id))allerEcran('titre');});
-    if(ferme)enf=false;
+    var ci=l.length>1&&!v.aVenir?infoCarte(v.id):null,ferme=!!ci&&!ci.ouverte,ac=ferme&&ci.achat&&connecte()?ci.achat:null,pret=!!ac&&ac.achetable;
+    /* carte verrouillée : elle ne se choisit pas ; sans connexion, la toucher mène à la connexion (seule issue) ; achetable : seul le bouton agit */
+    enf=zone('carte:'+v.id,16,zy,328,zh,function(){if(v.aVenir){afficherMsg(T('cartes.bientotMsg',nomVilleJeu(v.id)),C.or);return;}if(ferme){if(!connecte())allerEcran('connexion');return;}if(VIL.enVol)return;if(cur&&cur.id===v.id){allerEcran('titre');return;}if(choisirVille(v.id))allerEcran('titre');});
+    if(ferme||v.aVenir)enf=false;
     cx.save();cx.beginPath();rrect(cx,16,yc,328,h,14);cx.clip();
     cx.fillStyle='#1A1228';cx.fillRect(16,yc,328,h);
     if(im){ih=328*im.naturalHeight/im.naturalWidth;sy=ih>h?(ih-h)/2:0;cx.drawImage(im,16,yc-sy,328,Math.max(ih,h));}
     var gr=cx.createLinearGradient(0,yc+h-58,0,yc+h);gr.addColorStop(0,'rgba(13,9,20,0)');gr.addColorStop(1,'rgba(13,9,20,0.92)');cx.fillStyle=gr;cx.fillRect(16,yc+h-58,328,58);
     if(enf){cx.fillStyle='rgba(255,255,255,0.10)';cx.fillRect(16,yc,328,h);}
-    if(ferme){cx.fillStyle='rgba(13,9,20,0.68)';cx.fillRect(16,yc,328,h);}
+    if(ferme){cx.fillStyle=pret?'rgba(13,9,20,0.30)':'rgba(13,9,20,0.68)';cx.fillRect(16,yc,328,h);}
+    if(v.aVenir){cx.fillStyle='rgba(13,9,20,0.6)';cx.fillRect(16,yc,328,h);}
+    if(CP.flash===v.id&&Date.now()-CP.flashT<700){cx.fillStyle='rgba(111,230,255,'+(0.35*(1-(Date.now()-CP.flashT)/700))+')';cx.fillRect(16,yc,328,h);}
     cx.restore();
-    cx.strokeStyle=ferme?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
+    cx.strokeStyle=ferme&&!pret?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
+    if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
-      /* cadenas, consigne, reste à faire ; pas de mention « Jouer » */
-      cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
-      cx.fillStyle=C.creme;cx.beginPath();rrect(cx,313,yc+20,14,11,2.5);cx.fill();cx.fillStyle=C.encre;cx.beginPath();cx.arc(320,yc+25.5,1.7,0,PI2);cx.fill();
-      var consigne=ci.cle?T('cartes.seuil',ci.cle.seuil,nomVilleJeu(ci.cle.id)):'';
-      if(!connecte()){ttFit(T('cartes.cnx'),180,yc+h*0.38,14,300,C.creme,'center',0,true);ttFit(consigne,180,yc+h*0.38+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
-      else{ttFit(consigne,180,yc+h*0.38,14,300,C.creme,'center',0,true);if(ci.cle&&ci.cle.drapeaux>0)ttFit(T('cartes.reste',Math.max(0,ci.cle.seuil-ci.cle.drapeaux)),180,yc+h*0.38+19,11.5,300,C.or,'center',2,true);}
-      cx.globalAlpha=0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
-    /* carte ouverte qui en ouvre une autre : drapeau et compteur, tant que le seuil n'est pas atteint */
-    if(ci&&ci.suite&&ci.seuil>0&&ci.drapeaux<ci.seuil){var tc=fmtNb(ci.drapeaux)+'/'+fmtNb(ci.seuil),wc;cx.font=police(12,1);wc=cx.measureText(tc).width+30;
+      if(!pret){cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
+        cx.fillStyle=C.creme;cx.beginPath();rrect(cx,313,yc+20,14,11,2.5);cx.fill();cx.fillStyle=C.encre;cx.beginPath();cx.arc(320,yc+25.5,1.7,0,PI2);cx.fill();}
+      if(h<110){   /* carte basse (beaucoup de cartes) : une ligne de consigne, le compteur à droite du nom, le bouton à droite */
+        var yl=yc+h*0.36,yr=yc+h-19,prd=function(){if(!(ci.prix>0))return;var tp=fmtNb(ci.prix),wp;cx.font=police(12,1);wp=cx.measureText(tp).width;icoPz(322-wp,yr-0.6,5);tn(tp,330,yr,12,C.creme,'right',1);};   /* Dom, 1.12.2026 : le prix sur toutes les cartes verrouillées */
+        if(!connecte()){ttFit(T('cartes.cnx'),180,yl,12.5,300,C.creme,'center',0,true);prd();}
+        else if(ci.avant){ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,yl,12.5,300,C.creme,'center',0,true);prd();}
+        else if(ac&&ac.gagne<ac.prix){ttFit(T('cartes.gagne',fmtNb(ac.prix),nomVilleJeu(ac.sur)),180,yl,12.5,300,C.creme,'center',0,true);ttFit(T('cartes.gagnes',fmtNb(ac.gagne),fmtNb(ac.prix)),330,yr,12,130,C.cyan,'right',2,true);}
+        else if(ac&&!pret){ttFit(T('cartes.manque',fmtNb(ac.solde),fmtNb(ac.prix-ac.solde)),180,yl,12,300,C.or,'center',2,true);ttFit(T('cartes.gagnesOk',fmtNb(ac.prix)),330,yr,12,130,C.vert,'right',2,true);}
+        else if(pret){var yb2=yc+(h-36)/2,pu2=0.5+0.5*Math.sin(Date.now()/320);
+          (function(id){bouton('acheter:'+id,186,yb2,146,36,T('cartes.debloquer',fmtNb(ac.prix)),3,function(){ouvrirAchatCarte(id);},null,13);})(v.id);
+          cx.strokeStyle='rgba(255,210,63,'+(0.35+0.55*pu2)+')';cx.lineWidth=2;cx.beginPath();rrect(cx,182,yb2-4,154,50,15);cx.stroke();}
+        cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,pret?148:200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+      var ym=yc+h*0.38;
+      if(!connecte()){ttFit(T('cartes.cnx'),180,ym,14,300,C.creme,'center',0,true);if(ci.prix>0)ttFit(T('cartes.prixDe',nom,fmtNb(ci.prix)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
+      else if(ci.avant){ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,ym,14,300,C.creme,'center',0,true);if(ci.prix>0)ttFit(T('cartes.prixDe',nom,fmtNb(ci.prix)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}   /* Dom, 1.12.2026 : le prix s'affiche sur toutes les cartes verrouillées (plus de suspense) */
+      else if(ac&&ac.gagne<ac.prix){ttFit(T('cartes.gagne',fmtNb(ac.prix),nomVilleJeu(ac.sur)),180,ym,14,300,C.creme,'center',0,true);
+        cx.fillStyle='rgba(246,241,231,0.15)';cx.beginPath();rrect(cx,80,ym+12,200,6,3);cx.fill();
+        if(ac.gagne>0){cx.fillStyle=C.cyan;cx.beginPath();rrect(cx,80,ym+12,Math.max(6,200*Math.min(1,ac.gagne/ac.prix)),6,3);cx.fill();}
+        ttFit(T('cartes.gagnes',fmtNb(ac.gagne),fmtNb(ac.prix)),180,ym+33,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
+      else if(ac&&!pret){ttFit(T('cartes.gagnesOk',fmtNb(ac.prix)),180,ym,14,300,C.vert,'center',0,true);
+        ttFit(T('cartes.manque',fmtNb(ac.solde),fmtNb(ac.prix-ac.solde)),180,ym+20,13,300,C.or,'center',2,true);
+        if(h>=130)ttFit(T('cartes.retard'),180,ym+38,11,300,'rgba(246,241,231,0.85)','center',2,true);}
+      else if(pret){var yb=yc+h*0.42-19,pul=0.5+0.5*Math.sin(Date.now()/320);
+        if(!defile||(yb>=y0&&yb+38<=BAS_DEFIL))(function(id){bouton('acheter:'+id,75,yb,210,38,T('cartes.debloquer',fmtNb(ac.prix)),3,function(){ouvrirAchatCarte(id);},null,14);})(v.id);
+        cx.strokeStyle='rgba(255,210,63,'+(0.35+0.55*pul)+')';cx.lineWidth=2;cx.beginPath();rrect(cx,71,yb-4,218,52,16);cx.stroke();
+        ttFit(T('cartes.solde',fmtNb(ac.solde)),180,yb+60,11.5,300,C.creme,'center',2,true);}
+      cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+    if(v.aVenir||BTI[v.id]){var tb=T('cartes.bientot'),wb;cx.font=police(12,1);wb=cx.measureText(tb).width+22;
+      if(v.aVenir){ttFit(tb,180,yc+h*0.44,24,300,C.or,'center',0,true);cx.globalAlpha=0.8;ttFit(nom.toUpperCase(),30,yc+h-20,20,300,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+      cx.fillStyle=C.or;cx.beginPath();rrect(cx,num?54:24,yc+9,wb,22,11);cx.fill();tn(tb,(num?54:24)+wb/2,yc+20.6,12,C.encre,'center',1);}
+    /* carte en cours : poletzes gagnées ici vers le prix de la suivante (bord doré une fois le prix atteint) */
+    if(ci&&ci.vers&&connecte()){var tc=fmtNb(Math.min(ci.vers.gagne,ci.vers.prix))+'/'+fmtNb(ci.vers.prix),wc,okv=ci.vers.gagne>=ci.vers.prix;cx.font=police(12,1);wc=cx.measureText(tc).width+30;
       cx.fillStyle='rgba(13,9,20,0.72)';cx.beginPath();rrect(cx,336-wc,yc+8,wc,20,10);cx.fill();
-      cx.strokeStyle=C.or;cx.lineWidth=1.6;cx.lineCap='round';cx.beginPath();cx.moveTo(345-wc,yc+12.5);cx.lineTo(345-wc,yc+24);cx.stroke();cx.fillStyle=C.or;cx.beginPath();cx.moveTo(345.8-wc,yc+12.5);cx.lineTo(353.5-wc,yc+15.2);cx.lineTo(345.8-wc,yc+18.4);cx.closePath();cx.fill();
+      if(okv){cx.strokeStyle=C.or;cx.lineWidth=1.4;cx.stroke();}
+      icoPz(348-wc,yc+18,5);
       tn(tc,330,yc+18.6,12,C.creme,'right',1);}
     ttFit(nom.toUpperCase(),30,yc+h-20,20,200,C.creme,'left',0,true);
     var cc=v.id===villeConcours();
     ttFit(ici?'✓ '+T(cc?'cartes.concours':'cartes.ici'):(VIL.enVol?T('cartes.charge'):T(cc?'cartes.concours':'cartes.jouer')+' ▸'),330,yc+h-19,12.5,130,ici||cc?C.or:C.cyan,'right',2,true);
-  })(l[i],y+i*(h+10));}
+  })(l[i],y+i*(h+10),i+1);}
+  if(defile){if(VD.hTot>vis&&VD.defil<VD.hTot-vis-2)indiceSuite(0,360,BAS_DEFIL);cx.restore();
+    if(VD.hTot>vis){var hb=Math.max(24,vis*vis/VD.hTot);cx.fillStyle='rgba(111,230,255,0.35)';cx.fillRect(353,y0+(vis-hb)*VD.defil/Math.max(1,VD.hTot-vis),3,hb);}}
   if(l.length<2)ttFit(T('cartes.une'),180,y+h+26,12,320,'rgba(246,241,231,0.8)','center',2,true);
 }
 var LOTS_AGE_T=0;
@@ -15278,6 +16458,7 @@ function rendreLots(){
   cx.fillStyle='rgba(246,241,231,0.14)';cx.fillRect(32,y+78,296,1);
   ys=y+96;
   cx.save();cx.beginPath();cx.rect(14,y+80,332,bas-y-82);cx.clip();
+  if(!STORE){   /* 46.189 : dans l'app, ni lots ni conditions (âge, wallet) : le règlement et les lots vivent sur le site */
   tt(T('lots.lots'),180,ys,14,C.or,'center',0);ys+=20;
   var txt=String(k.lots||'').split('\n'),liste=k.lotsListe||[];
   var px=k.dote&&k.prix&&typeof k.prix==='object'?k.prix:{},aPx=!!(px.joueur||px.recruteur||px.fidele);
@@ -15301,6 +16482,7 @@ function rendreLots(){
       if(!okW)ttFit(T('lots.condWalletLien'),326,ys+62.5,12,120,enfW?C.or:C.cyan,'right',2,false);}
     ys+=hb+4;}
   ys+=6;cx.fillStyle='rgba(246,241,231,0.14)';cx.fillRect(32,ys,296,1);ys+=16;
+  }
   var nv=k.essaisMembre!=null?k.essaisMembre:(reglesNiv()&&reglesNiv().essais&&reglesNiv().essais.dzodzet?reglesNiv().essais.dzodzet:k.essaisBase),bm=k.boostsMax?k.boostsMax.total:0;
   /* 0.20.3 (46.166) : avec les niveaux, le nombre d'essais est celui du niveau du joueur (le titre dit « Essai 1/5 ») : l'écran
      du concours annonçait le nombre de base (« 3 vies ») */
@@ -15308,7 +16490,8 @@ function rendreLots(){
   n=para(tv,180,ys,300,11.5,C.cyan,'center',2,15,false);ys+=n*15+4;
   n=para(T(k.modeClassement==='meilleur'?'lots.modeMeilleur':'lots.modeCumul'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);ys+=n*14+4;
   if(typeof k.ville==='string'&&k.ville){n=para(T('lots.carte',nomVilleJeu(k.ville)),180,ys,300,12.5,C.or,'center',2,16,false);ys+=n*16+4;}
-  if(k.dote)para(T('lots.verses'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);
+  if(STORE){}
+  else if(k.dote)para(T('lots.verses'),180,ys,300,11,'rgba(246,241,231,0.8)','center',2,14,false);
   else if(connecte()&&!NET.joueur.wallet)para(T('lots.wallet'),180,ys,300,11,C.or,'center',2,14,false);
   cx.restore();
   if(c)bouton('lotsCl',96,594,256,36,T('lots.voirCl'),3,function(){NET.cl.periode='concours';allerEcran('classement');},null,15);
@@ -15381,14 +16564,14 @@ function rendrePanneauNes(){
   colonne();nBT=0;
   cx.fillStyle='rgba(13,9,20,0.86)';cx.fillRect(0,0,360,640);
   /* hauteur du panneau ajustée au texte de présentation (3 à 5 lignes selon la langue) */
-  var y=SAFE_H+84,n=lignes(T('nes.texte'),290,13,2).length,s=DZO.grand,yb=Math.max(y+112+n*18,y+168),h=yb+246-y;
+  var y=SAFE_H+84,n=lignes(T('nes.texte'),290,13,2).length,s=DZO.grand,yb=STORE?y-6:Math.max(y+112+n*18,y+168),h=yb+246-y;   /* 46.189 : dans l'app, ni signature, ni présentation du jeton, ni lien vers son site */
   panneau(16,y,328,h,16,'rgba(46,33,70,0.97)','rgba(20,13,32,0.97)','rgba(255,210,63,0.6)',2);
   if(s){var hh=70,ww=hh*s.w/s.h;cx.drawImage(SPR.ombre,180-30,y-9,60,11);cx.drawImage(s.c,180-ww*s.ax/s.w,y-4-hh*s.ay/s.h,ww,hh);}
   tt(T('nes.titre'),180,y+28,30,C.or,'center',0);
-  ttFit(T('nes.signature'),180,y+56,12.5,300,C.creme,'center',0,true);
+  if(!STORE){ttFit(T('nes.signature'),180,y+56,12.5,300,C.creme,'center',0,true);
   cx.fillStyle='rgba(246,241,231,0.16)';cx.fillRect(40,y+72,280,1);
-  para(T('nes.texte'),180,y+94,290,13,C.creme,'center',2,18,false);
-  if(URL_SITE)bouton('nesSite',34,yb,292,54,T('nes.site'),2,function(){ouvrirLien(URL_SITE);},URL_SITE.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),17);
+  para(T('nes.texte'),180,y+94,290,13,C.creme,'center',2,18,false);}
+  if(URL_SITE&&!STORE)bouton('nesSite',34,yb,292,54,T('nes.site'),2,function(){ouvrirLien(URL_SITE);},URL_SITE.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''),17);
   if(URL_X)bouton('nesX',34,yb+68,292,54,T('nes.x'),3,function(){ouvrirLien(URL_X);},URL_X.replace(/^https:\/\/(www\.)?/,''),17);
   if(URL_TG)bouton('nesTg',34,yb+136,292,54,T('nes.tg'),3,function(){ouvrirLien(URL_TG);},URL_TG.replace(/^https:\/\/(www\.)?/,''),17);
   ttFit(T('nes.ouvre'),180,yb+202,10.5,290,'rgba(246,241,231,0.6)','center',2,false);
@@ -15409,7 +16592,9 @@ function chargerClassement(per){
   if(!connecte()){chargerPublic(per,fini);return;}
   apiAppel('GET','/api/classement?periode='+(per==='hier'?'jour&date='+dateHier():per)+(villeClassement()&&per!=='concours'?'&ville='+villeClassement():'')).then(fini);
 }
-var CL_Y0=118,CL_H=26,clGlisse=null,nivGlisse=null,pjGlisse=null;
+var CL_Y0=118,CL_H=26,clGlisse=null,nivGlisse=null,pjGlisse=null,vlGlisse=null;
+/* 0.26.1 : écran CARTES qui défile (Dom, 28.11.2026 : « je veux voir la carte comme avant ») ; defil<0 : à l'ouverture, amener la carte choisie à l'écran */
+var VD={defil:-1,hTot:0};
 /* bas des listes qui défilent : au-dessus du trait du pied (slogan de la bande basse) ; rien ne se dessine ni ne se touche dessous */
 var BAS_DEFIL=588;
 /* la liste continue plus bas : fondu sur les dernières lignes et petite flèche */
@@ -15803,7 +16988,7 @@ function rendreEntree(){
   cx.globalAlpha=a*k;ttFit(T(tactile?'entree.touche':'entree.clic'),180,574,22,330,C.or,'center',0,true);
   cx.globalAlpha=a*0.7;ttFit(T('entree.son'),180,600,11,330,C.creme,'center',2,true);
   /* 0.9 : signature 987NES */
-  cx.globalAlpha=a*0.95;ttFit(T('nes.signature'),180,620,12,330,C.or,'center',0,true);
+  if(!STORE){cx.globalAlpha=a*0.95;ttFit(T('nes.signature'),180,620,12,330,C.or,'center',0,true);}
   cx.globalAlpha=a*0.45;tn(versionEcran(),352,634,8.5,C.creme,'right',2);
   cx.globalAlpha=1;
 }
@@ -15877,7 +17062,8 @@ function rendreEcran(dt){
   if(ecran==='parties'){rendreParties();rendreMarges();return;}
   if(ecran==='classement'){rendreClassement();rendreMarges();return;}
   if(ecran==='lots'){rendreLots();rendreMarges();return;}
-  if(ecran==='villes'){rendreEcranVilles();rendreMarges();return;}
+  if(CA&&ecran!=='villes')CA=null;
+  if(ecran==='villes'){rendreEcranVilles();if(CA)rendreAchatCarte();rendreMarges();return;}
   if(ecran==='parrainage'){rendreParrainage();rendreMarges();return;}
   nBT=0;
   rendreMonde(sous==='pause'?0:(sous==='niveau'?dt*0.35:dt));
@@ -15918,7 +17104,9 @@ function init(){
   window.requestAnimationFrame(function(ts){tPrec=ts/1000;window.requestAnimationFrame(boucle);});
 }
 window.__dzo={
-  version:VERSION,sim:SIM,atlas:function(){return{SPR:SPR,DZO:DZO,TUILES:TUILES};},
+  version:VERSION,
+  /* 46.185 : essais du QR de la feuille wallet (expirer le code, sonde, version du QR) */
+  walletQr:function(x){var f=NIV.feuille;if(x==='expirer'&&f)f.qrFin=Date.now()-1;return{sonde:NIV.sonde>0,version:f&&f.qrN>0?(f.qrN-17)/4:0};},sim:SIM,atlas:function(){return{SPR:SPR,DZO:DZO,TUILES:TUILES};},
   etat:function(){
     var o={version:VERSION,ecran:ecran,sous:sous,jour:JOUR,numeroJour:NUM_JOUR,essais:SAUV.essais,essaisMax:essaisMax(),record:SAUV.record,serie:SAUV.serie,boost:boostActif(),fps:Math.round(fpsMoy),msImage:Math.round(msImage*100)/100,audio:AU.c?AU.c.state:'absent',erreurs:nbErreurs,derniereErreur:derniereErreur,dzoPng:DZO.pret,robot:BOT,classee:classee,langue:LANGUE};
     if(S){o.graine=S.graine;o.px=Math.round(S.px);o.py=Math.round(S.py);o.pas=S.n;o.temps=S.n/60;o.pv=Math.round(S.pv);o.pvMax=S.pvMax;o.niveau=S.niveau;o.score=SIM.score(S);o.ennemis=S.nE;o.gemmes=S.nG;o.projectiles=S.nP;o.particules=pN;o.tues=S.tues;o.fini=!!S.fini;o.victoire=!!S.victoire;o.modal=S.modal;o.bossVivant=!!S.bossVivant;o.bossTue=!!S.bossTue;
@@ -15950,8 +17138,8 @@ window.__dzo={
     essaisRestants:essaisRestants(),essaisMax:essaisMax(),compteEssais:texteProchainsEssais(),fidelite:fidelite(),vieBonusPartie:!!(partieSrv&&partieSrv.vieBonus),
     /* 0.11 : boosts sans code (état X, attentes, dernier texte de post), langue de l'adresse */
     /* 0.12 : niveau du jour, revérification en cours, feuille du wallet, Touriste (compteur local) */
-    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille)}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
-    signer:WSIGNE?{etat:WSIGNE.etat,msg:WSIGNE.msg,message:WSIGNE.message,court:WSIGNE.court,compte:WSIGNE.compte||null,copie:WSIGNE.copie,bitget:dansBitget(),wallet:(function(){var f=fournisseurWallet();return f?f.nom:"";})()}:null,
+    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille),qr:NIV.feuille.qr?NIV.feuille.qrUrl:'',qrFin:NIV.feuille.qrFin||0}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
+    signer:WSIGNE?{etat:WSIGNE.etat,msg:WSIGNE.msg,message:WSIGNE.message,court:WSIGNE.court,compte:WSIGNE.compte||null,copie:WSIGNE.copie,bitget:dansBitget(),lienApp:WSIGNE.lienApp||'',ordi:surOrdinateur(),wallet:(function(){var f=fournisseurWallet();return f?f.nom:"";})()}:null,
     bx:{v2:boostsV2(),api:xApi(),x:BX.x,parrain:BX.parrain,charge:BX.charge,xVerif:BX.xVerif?BX.xVerif.etat:'',xMsg:msgBX(BX.xMsg),xFerme:BX.xFerme,tg:BX.tg?BX.tg.etat:'',tgMsg:msgBX(BX.tgMsg),coller:BX.coller,post:BX.dernierPost,tgLien:BX.dernierTg||'',lienSimule:BX.dernierLien,manif:MANIF.ids?MANIF.ids.length:0,xc:!!XRETOUR.jeton},langUrl:LANG_URL};},
   /* 0.11 : texte d'un post tel que le jeu le compose (cible : boost, fin, parr) */
   /* 0.12 : défilement de « Mon niveau » (essais automatiques) */
@@ -16295,6 +17483,8 @@ function vlD(){
     demi:D.demi||[45,45,28,28],tour:D.tour||null,font:W.font||[],bx0:B.x0,by0:B.y0,bx1:B.x1,by1:B.y1,
     mention:(P.fiche&&P.fiche.mention)||'',carteC:null};
   [F.bat,F.vert,F.rues].forEach(function(L){L.forEach(function(o){o.bb=vlBoite(o.p);});});
+  /* l'édifice d'un monument dessiné à part (Opéra) : pas de maison ordinaire dessus, son socle est dessiné au sol */
+  (D.details||[]).forEach(function(m){if(m[0]!=='opera')return;F.bat.forEach(function(o){if(!o.s&&Math.abs(o.bb[3]-m[2])<3&&Math.abs((o.bb[0]+o.bb[2])/2-m[1])<3)o.monu=1;});});
   F.eauB=F.eauP.map(vlBoite);F.ileB=F.ileP.map(vlBoite);F.rempB=F.rempart.map(vlBoite);
   /* étiquette d'une rue : milieu de son plus long segment */
   F.rues.forEach(function(o){var p=o.p,k,l,m=0;o.lon=0;for(k=0;k+3<p.length;k+=2){l=Math.sqrt((p[k+2]-p[k])*(p[k+2]-p[k])+(p[k+3]-p[k+1])*(p[k+3]-p[k+1]));o.lon+=l;if(l>m){m=l;o.ex=(p[k]+p[k+2])/2;o.ey=(p[k+1]+p[k+3])/2;o.ea=Math.atan2(p[k+3]-p[k+1],p[k+2]-p[k]);}}
@@ -16309,7 +17499,7 @@ function vlMotif(g,tex){var m=g.createPattern(tex,'repeat');try{if(TRES!==1&&m.s
 function vlDans(p,x,y){var c=false,i,j,n=p.length;for(i=0,j=n-2;i<n;j=i,i+=2){if(((p[i+1]>y)!==(p[j+1]>y))&&(x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i]))c=!c;}return c;}
 /* HABIT DE LA VILLE (paquet, decor.habit ; absent : celui de Fribourg). Affichage seul.
      sol      : 'paves' (défaut), 'asphalte' (ville moderne : Genève), 'pre' (bourg dans les prés : les rues sont pavées, le reste est de l'herbe)
-     banniere : { forme : 'coupe' (deux bandes, haut et bas) | 'parti' (gauche et droite) | 'uni', couleurs : [c1, c2], embleme : 'geneve' | 'grue' } */
+     banniere : { forme : 'coupe' (deux bandes, haut et bas) | 'parti' (gauche et droite) | 'tranche' (diagonale) | 'tierce' (trois bandes debout, c3) | 'uni', couleurs : [c1, c2], embleme : 'geneve' | 'grue' } */
 function vlHabit(){var P=MW&&MW.ville;return(P&&P.decor&&P.decor.habit)||{};}
 function vlSolTex(){var q=vlHabit().sol;return q==='asphalte'?TEX.asphalte:(q==='pre'?TEX.herbe:TEX.paves);}
 function vlChunk(ci,cj){
@@ -16585,7 +17775,7 @@ function vlSprite(i,sz){
   return o.sp;
 }
 function vlDessinerBat(o,d,x,y,dt){
-  var F=vlD(),i=MW.dv[d],G=vlBat(i),s=vlSprite(i,SZ.a|0),cib=1,al;
+  var F=vlD(),i=MW.dv[d];if(F.bat[i].monu)return;var G=vlBat(i),s=vlSprite(i,SZ.a|0),cib=1,al;
   /* DZÔ derrière le toit (au nord du bâtiment) : le bâtiment s'efface */
   if(RPX>x-G.a-4&&RPX<x+G.a+4&&RPY<y+2&&RPY>y-2*G.b-G.h-20-G.sup&&(vlDans(F.bat[i].p,G.cx+(RPX-x),G.by+(RPY-y)-9+G.h)||vlDans(F.bat[i].p,G.cx+(RPX-x),G.by+(RPY-y))))cib=0.32;
   /* DZÔ derrière un clocher, un beffroi ou la tour de la cathédrale : l'édifice s'efface aussi */
@@ -16632,7 +17822,7 @@ function vlEscarbille(px,py,g2){
 function vlDetails(vw,vh){
   var D=MW.ville&&MW.ville.decor&&MW.ville.decor.details,i,o,x,y,t=tReel,k,a,b,g,h;
   if(!D)return;
-  for(i=0;i<D.length;i++){o=D[i];x=wxU(o[1]);y=wyV(o[2]);
+  for(i=0;i<D.length;i++){o=D[i];if(o[0]==='eiffel'||o[0]==='opera'){vlMonuSol(o,vw,vh);continue;}x=wxU(o[1]);y=wyV(o[2]);
     if(x<camX-vw-260||x>camX+vw+260||y<camY-vh-120||y>camY+vh+520)continue;
     if(o[0]==='jet'){
       h=430;k=1+0.03*Math.sin(t*3.1);
@@ -16664,6 +17854,84 @@ function vlDetails(vw,vh){
       cx.fillStyle='#2A2226';cx.fillRect(13.5,k?1.5:-10.5,1.6,2.6);cx.fillRect(16.6,k?1.5:-10.5,1.6,2.6);cx.fillRect(15,k?4:-7,1.3,1.3);
       cx.fillStyle='#E8C24A';cx.beginPath();cx.arc(12,k?4:1,2,0,PI2);cx.fill();
       cx.strokeStyle='#2A2226';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(-14,-4);cx.quadraticCurveTo(-20,-2+Math.sin(t*3+i)*2,-18,5);cx.stroke();
+      cx.restore();
+    }
+  }
+}
+/* MONUMENTS PHARES (paquet, decor.details : [sorte, u du centre, v du pied de l'emprise, largeur, hauteur]) : la tour Eiffel et
+   l'Opéra de Sydney ont leur propre dessin (Dom, 29.11.2026 : « je veux voir au minimum un monument phare de la ville »).
+   Affichage seul. vlMonuSol : ce qui est au sol, sous les personnages ; vlMonuments : l'édifice, par-dessus la mêlée. */
+function vlMonuGeo(o){var x=wxU(o[1]),y=wyV(o[2]),W=o[3]||600,H=o[4]||600,hb=72;return{x:x,y:y,W:W,H:H,hb:hb,y0:y-H/2+hb*2,th:hb*5.2};   /* la tour tient dans l'écran : on la voit entière du Champ-de-Mars */}
+function vlMonuSol(o,vw,vh){
+  var g=vlMonuGeo(o),k,a;
+  if(o[0]==='opera'){
+    /* le socle de granit rose : exactement l'emprise de l'obstacle, dessiné au sol, pour ne jamais cacher DZÔ ni les ennemis (Dom, 29.11.2026) */
+    var B=vlD().bat,q,p,n,bx,by;if(g.x+g.W<camX-vw||g.x-g.W>camX+vw||g.y<camY-vh||g.y-g.H>camY+vh)return;
+    for(k=0;k<B.length;k++){q=B[k];if(!q.monu||Math.abs(q.bb[3]-o[2])>3)continue;p=q.p;
+      for(a=0;a<2;a++){cx.fillStyle=a?'#C9B596':'#A8937A';cx.beginPath();for(n=0;n<p.length;n+=2){bx=g.x+(p[n]-o[1])*(a?0.97:1);by=g.y+(p[n+1]-o[2])*(a?0.97:1)-(a?8:0);if(n)cx.lineTo(bx,by);else cx.moveTo(bx,by);}cx.closePath();cx.fill();}
+      break;}
+    return;
+  }
+  if(o[0]==='eiffel'){
+    if(g.x+g.hb*1.4<camX-vw||g.x-g.hb*1.4>camX+vw||g.y0+g.hb<camY-vh||g.y0-g.hb>camY+vh)return;
+    cx.fillStyle='rgba(13,9,20,0.28)';cx.beginPath();cx.ellipse(g.x,g.y0-g.hb*0.18,g.hb*1.25,g.hb*0.52,0,0,PI2);cx.fill();
+    cx.fillStyle='#8C8A84';for(k=0;k<4;k++){a=(k&1?1:-1)*g.hb*(k<2?0.86:0.7);cx.beginPath();cx.ellipse(g.x+a,g.y0-(k<2?0:g.hb*0.42),g.hb*0.2,g.hb*0.085,0,0,PI2);cx.fill();}
+  }
+}
+function vlEiffelH(hb,t){return hb*(0.028+0.972*Math.pow(1-t,3.7));}
+function vlMonuments(vw,vh){
+  var D=MW.ville&&MW.ville.decor&&MW.ville.decor.details,i,o,g,t,k,a,b,gr,x0,y0,W,H,L;
+  if(!D)return;
+  for(i=0;i<D.length;i++){o=D[i];
+    if(o[0]==='eiffel'){
+      g=vlMonuGeo(o);if(g.x+g.hb+30<camX-vw||g.x-g.hb-30>camX+vw||g.y0+40<camY-vh||g.y0-g.th-60>camY+vh)continue;
+      var hb=g.hb,th=g.th,lw=hb*0.3,ta=0.15,xi;
+      cx.save();cx.translate(g.x,g.y0);
+      /* derrière la tour, DZÔ reste visible */
+      if(Math.abs(RPX-g.x)<hb*0.9&&RPY<g.y0+10&&RPY>g.y0-th)cx.globalAlpha=0.42;
+      /* les deux pieds du fond, plus sombres */
+      cx.fillStyle='#3B2E24';for(k=-1;k<=1;k+=2){cx.beginPath();cx.moveTo(k*hb*0.78,-hb*0.42);cx.lineTo(k*hb*0.56,-hb*0.42);cx.lineTo(k*vlEiffelH(hb,0.17)*0.6,-th*0.17);cx.lineTo(k*vlEiffelH(hb,0.17)*0.95,-th*0.17);cx.closePath();cx.fill();}
+      /* silhouette : deux pieds, l'arche, puis la flèche */
+      cx.beginPath();cx.moveTo(-hb,0);for(t=0.05;t<=1.0001;t+=0.05)cx.lineTo(-vlEiffelH(hb,t),-th*t);
+      for(t=1;t>=-0.0001;t-=0.05)cx.lineTo(vlEiffelH(hb,t),-th*t);
+      cx.lineTo(hb-lw,0);xi=vlEiffelH(hb,ta)-lw*1.5;cx.quadraticCurveTo(hb-lw*1.25,-th*ta*0.55,xi,-th*ta*0.86);
+      cx.quadraticCurveTo(0,-th*ta*1.22,-xi,-th*ta*0.86);cx.quadraticCurveTo(-(hb-lw*1.25),-th*ta*0.55,-(hb-lw),0);cx.closePath();
+      gr=cx.createLinearGradient(-hb,0,hb,0);gr.addColorStop(0,'#7A6046');gr.addColorStop(0.5,'#8E7152');gr.addColorStop(1,'#5A4634');cx.fillStyle=gr;cx.fill();
+      cx.save();cx.clip();
+      /* le treillis de fer */
+      cx.strokeStyle='rgba(235,200,140,0.34)';cx.lineWidth=1.2;cx.beginPath();
+      for(a=-hb-th;a<hb+th;a+=13){cx.moveTo(a,0);cx.lineTo(a+th,-th);cx.moveTo(a,0);cx.lineTo(a-th,-th);}cx.stroke();
+      cx.strokeStyle='rgba(40,28,20,0.4)';cx.lineWidth=1.6;cx.beginPath();for(t=0.04;t<1;t+=0.045){cx.moveTo(-hb,-th*t);cx.lineTo(hb,-th*t);}cx.stroke();
+      cx.restore();
+      /* les trois étages et l'antenne */
+      cx.fillStyle='#3F3024';L=[0.17,9,0.36,7,0.9,5];
+      for(k=0;k<6;k+=2){a=vlEiffelH(hb,L[k])+L[k+1]*0.7;cx.fillRect(-a,-th*L[k]-L[k+1],a*2,L[k+1]);}
+      cx.fillStyle='#E9C46A';for(k=0;k<6;k+=2){a=vlEiffelH(hb,L[k])+L[k+1]*0.7;cx.fillRect(-a,-th*L[k]-L[k+1]-2,a*2,2.5);}
+      cx.strokeStyle='#3F3024';cx.lineWidth=4;cx.beginPath();cx.moveTo(0,-th);cx.lineTo(0,-th-30);cx.stroke();
+      /* les lumières du soir */
+      cx.globalCompositeOperation='lighter';b=0.5+0.5*Math.sin(tReel*2.3);
+      for(k=0;k<6;k+=2){a=vlEiffelH(hb,L[k]);cx.globalAlpha=0.3+0.15*b;cx.drawImage(SPR.haloOr,-a-40,-th*L[k]-60,a*2+80,110);}
+      cx.globalAlpha=0.5+0.4*b;cx.drawImage(SPR.haloOr,-34,-th-80,68,68);
+      cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+      cx.restore();
+    }else if(o[0]==='opera'){
+      g=vlMonuGeo(o);W=g.W;H=g.H;x0=g.x-W/2;y0=g.y-H;
+      if(x0+W<camX-vw||x0>camX+vw||g.y<camY-vh||y0-80>camY+vh)continue;
+      cx.save();cx.translate(x0,y0);
+      /* les coquilles : deux salles côte à côte (nord en haut), puis la petite coquille du restaurant */
+      /* resserrées vers le parvis (sud) pour tenir dans l'écran : sx, distance au pied, largeur, hauteur */
+      L=[0.42,285,0.16,0.165, 0.605,282,0.155,0.16, 0.42,245,0.18,0.19, 0.605,242,0.175,0.185, 0.42,205,0.19,0.2, 0.605,202,0.185,0.19, 0.42,172,0.13,0.13, 0.605,170,0.125,0.125, 0.3,225,0.1,0.085];   /* tout le groupe tient dans 300 px au-dessus du parvis (Dom, 29.11.2026) */
+      for(k=0;k<L.length;k+=4){var sx=W*L[k],sy=H-L[k+1],sw=W*L[k+2],sh=W*L[k+3],le=(L[k]<0.5?-1:1)*sw*0.05;
+        cx.fillStyle='rgba(13,9,20,0.25)';cx.beginPath();cx.ellipse(sx,sy+5,sw*0.56,sw*0.1,0,0,PI2);cx.fill();
+        /* une coquille vue du parvis : une ogive blanche, penchée, et sa verrière sombre éclairée de l'intérieur */
+        cx.beginPath();cx.moveTo(sx-sw/2,sy);cx.quadraticCurveTo(sx-sw*0.5+le,sy-sh*0.72,sx+le*2,sy-sh);cx.quadraticCurveTo(sx+sw*0.5+le,sy-sh*0.72,sx+sw/2,sy);cx.closePath();
+        gr=cx.createLinearGradient(sx-sw/2,0,sx+sw/2,0);gr.addColorStop(0,'#FFFFFF');gr.addColorStop(0.5,'#F6F2E8');gr.addColorStop(1,'#CFC9B8');cx.fillStyle=gr;cx.fill();
+        cx.strokeStyle='#9C947F';cx.lineWidth=2.2;cx.stroke();
+        cx.strokeStyle='rgba(150,142,124,0.5)';cx.lineWidth=1.2;cx.beginPath();for(a=-3;a<=3;a++){if(!a)continue;cx.moveTo(sx+a*sw*0.155,sy);cx.quadraticCurveTo(sx+a*sw*0.15+le,sy-sh*0.66,sx+le*2,sy-sh);}cx.stroke();
+        cx.beginPath();cx.moveTo(sx-sw*0.33,sy);cx.quadraticCurveTo(sx-sw*0.33+le,sy-sh*0.5,sx+le*1.4,sy-sh*0.7);cx.quadraticCurveTo(sx+sw*0.33+le,sy-sh*0.5,sx+sw*0.33,sy);cx.closePath();
+        gr=cx.createLinearGradient(0,sy-sh*0.7,0,sy);gr.addColorStop(0,'#1B2A3A');gr.addColorStop(1,'#6A5632');cx.fillStyle=gr;cx.fill();
+        cx.strokeStyle='rgba(255,214,130,0.55)';cx.lineWidth=1.2;cx.beginPath();for(a=-2;a<=2;a++){cx.moveTo(sx+a*sw*0.1,sy);cx.lineTo(sx+a*sw*0.07+le,sy-sh*(0.62-Math.abs(a)*0.11));}cx.stroke();
+      }
       cx.restore();
     }
   }
