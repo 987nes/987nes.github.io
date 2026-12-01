@@ -8358,7 +8358,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-qa11';
+var VERSION='0.26.2-qa12';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -10605,6 +10605,36 @@ function dThNata(g){
   g.beginPath();ell(g,28,30,21,9);thF(g,'#E6B866','#4A2A08',1.8);g.beginPath();ell(g,28,30,16.5,6.5);thF(g,'#FFD86B','#B8862E',1.3);
   thPts(g,'#7A3E12',[22,29,31,27.5,35,32,26,33],2.2);thPts(g,'#5A2A0A',[30,31,19,31.5],1.2);thTraits(g,'#FFF3C8',1.4,[17,27.5,23,25.5]);
 }
+/* Ottawa (1.12.2026) : tulipe du festival, pagaie de canot, boule de neige du Bal de Neige, queue de castor (la pâtisserie) */
+function dThTulipe(g){
+  g.strokeStyle='#2E6B2A';g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(16,29);g.quadraticCurveTo(15,22,16,16);g.stroke();
+  g.beginPath();g.moveTo(16,27);g.quadraticCurveTo(7,25,6,16);g.quadraticCurveTo(13,19,16,27);g.closePath();thF(g,'#4FA043','#1E4A1C',1.2);
+  g.beginPath();g.moveTo(16,27);g.quadraticCurveTo(25,25,26,17);g.quadraticCurveTo(19,20,16,27);g.closePath();thF(g,'#4FA043','#1E4A1C',1.2);
+  g.beginPath();g.moveTo(9,5);g.quadraticCurveTo(7,16,16,18);g.quadraticCurveTo(25,16,23,5);g.lineTo(19.5,9);g.lineTo(16,3.5);g.lineTo(12.5,9);g.closePath();thF(g,'#E3001B','#6A0A12',1.6);
+  g.beginPath();g.moveTo(16,4.5);g.quadraticCurveTo(12,11,16,17);g.quadraticCurveTo(20,11,16,4.5);g.closePath();thF(g,'#FF5A4A','#6A0A12',1);
+  thTraits(g,'#FFC0B0',1.2,[11,9,10.5,13]);
+}
+function dThNeige(g){
+  g.beginPath();g.arc(16,17,11.5,0,6.2832);thF(g,'#F4F8FF','#5A6E8A',1.8);
+  g.fillStyle='#C9D8EE';g.beginPath();g.arc(16,17,11.5,0.35,2.6);g.quadraticCurveTo(16,24,26.8,21);g.closePath();g.fill();
+  thPts(g,'#FFFFFF',[11,12,14.5,9.5],2.1);thPts(g,'#DDE8F8',[20,14,13,19,22,21,17,24.5],1.2);
+  thTraits(g,'#8FB4E8',1.3,[27,5,29,3,28,4,28,4,5,6,3,4,4,5,4,5]);thPts(g,'#FFFFFF',[28,4,4,5,26.5,9.5],1);
+}
+function dThPagaie(g){
+  g.beginPath();g.moveTo(34.2,3);g.lineTo(39.8,3);g.lineTo(40.6,6.5);g.lineTo(33.4,6.5);g.closePath();thF(g,'#8A5218','#3A1E08',1.8);
+  g.beginPath();g.moveTo(35.3,6.5);g.lineTo(38.7,6.5);g.lineTo(31.5,36);g.lineTo(27.5,35);g.closePath();thF(g,'#D9A04E','#3A1E08',2);
+  g.beginPath();g.moveTo(27,34);g.lineTo(32,35.2);g.quadraticCurveTo(34.5,47,28.5,58);g.quadraticCurveTo(24,62.5,19,59.5);g.quadraticCurveTo(14.5,56,17,48);g.quadraticCurveTo(20,39,27,34);g.closePath();thF(g,'#C0392B','#3A1E08',2.4);
+  g.beginPath();g.moveTo(21.5,48);g.lineTo(31.6,50.4);g.quadraticCurveTo(30.8,53,29.6,55.4);g.lineTo(19.2,52.8);g.quadraticCurveTo(20,50.3,21.5,48);g.closePath();g.fillStyle='#FFFFFF';g.fill();
+  thTraits(g,'#F3C98A',1.3,[36.4,9,31.6,29]);thTraits(g,'#E8705F',1.4,[26,38,21.5,45]);
+}
+function dThCastor(g){
+  g.beginPath();g.moveTo(28,8);g.quadraticCurveTo(43,10,45,28);g.quadraticCurveTo(46,47,31,54);g.quadraticCurveTo(22,57,15,50);g.quadraticCurveTo(8,41,11,26);g.quadraticCurveTo(14,10,28,8);g.closePath();thF(g,'#C98A3C','#4A2208',2.2);
+  g.beginPath();g.moveTo(28,12);g.quadraticCurveTo(39.5,14,41,28);g.quadraticCurveTo(41.5,43.5,30,50);g.quadraticCurveTo(22.5,52.5,17.5,47);g.quadraticCurveTo(12.5,39.5,15,27);g.quadraticCurveTo(17.5,14,28,12);g.closePath();thF(g,'#E6B866','#B8862E',1.2);
+  thTraits(g,'#B07A2E',1.4,[20,22,26,18,31,20,36,24,19,33,25,29,30,33,37,31,20,42,26,39,31,44,36,40]);
+  thPts(g,'#FFF6DC',[22,25,33,27,27,35,21,37,35,36,29,45,24,46,30,16],1.1);thPts(g,'#7A3E12',[25,23,34,31,23,31,31,39,26,42],0.9);
+  g.beginPath();g.arc(36.5,44,6.4,0,6.2832);thF(g,'#FFE14A','#B8862E',1.4);g.beginPath();g.arc(36.5,44,4.2,0,6.2832);thF(g,'#FFF3A0','#E0B030',0.8);
+  thTraits(g,'#E0B030',0.8,[36.5,40,36.5,48,32.5,44,40.5,44,33.7,41.2,39.3,46.8,39.3,41.2,33.7,46.8]);
+}
 /* textes fabriqués à partir du nom : « des X tournent », « frappe d'un X », « TURBO X ! » dans les 5 langues */
 function thTourneDe(nom,evo,plur,sing){return thTourne(nom,evo,thL(plur.fr+' tournent autour de toi.',plur.de+' kreisen um dich.',plur.it+' ti girano attorno.',plur.es+' giran a tu alrededor.',plur.en+' orbit around you.'),
   thL(sing.fr+' tourne. Eux aussi.',sing.de+' dreht sich. Sie auch.',sing.it+' gira. Anche loro.',sing.es+' gira. Ellos también.',sing.en+' spins. So do they.'));}
@@ -10625,6 +10655,7 @@ var THEMES={
     eventail:{d:dThEventail,t:thTourneDe(thL("Éventail Orbital","Orbital-Fächer","Ventaglio Orbitale","Abanico Orbital","Orbital Fan"),thL("Éventail de Geisha","Geisha-Fächer","Ventaglio della Geisha","Abanico de Geisha","Geisha Fan"),thL("Des éventails","Fächer","Dei ventagli","Unos abanicos","Fans"),thL("L'éventail","Der Fächer","Il ventaglio","El abanico","The fan"))},
     manette:{d:dThManette,t:thTourneDe(thL("Manette Orbitale","Orbital-Controller","Controller Orbitale","Mando Orbital","Orbital Gamepad"),thL("Manette de Champion","Champion-Controller","Controller da Campione","Mando de Campeón","Champion Gamepad"),thL("Des manettes","Controller","Dei controller","Unos mandos","Gamepads"),thL("La manette","Der Controller","Il controller","El mando","The gamepad"))},
     bagel:{d:dThBagel,t:thTourneDe(thL("Bagel Orbital","Orbital-Bagel","Bagel Orbitale","Bagel Orbital","Orbital Bagel"),thL("Bagel de Montréal","Montreal-Bagel","Bagel di Montréal","Bagel de Montreal","Montreal Bagel"),thL("Des bagels","Bagels","Dei bagel","Unos bagels","Bagels"),thL("Le bagel","Der Bagel","Il bagel","El bagel","The bagel"))},
+    tulipe:{d:dThTulipe,t:thTourneDe(thL("Tulipe Orbitale","Orbital-Tulpe","Tulipano Orbitale","Tulipán Orbital","Orbital Tulip"),thL("Tulipe du Festival","Festival-Tulpe","Tulipano del Festival","Tulipán del Festival","Festival Tulip"),thL("Des tulipes","Tulpen","Dei tulipani","Unos tulipanes","Tulips"),thL("La tulipe","Die Tulpe","Il tulipano","El tulipán","The tulip"))},
     etoile:{d:dThEtoile,t:thTourneDe(thL("Étoile Orbitale","Orbital-Stern","Stella Orbitale","Estrella Orbital","Orbital Star"),thL("Étoile du Boulevard","Boulevard-Stern","Stella del Boulevard","Estrella del Bulevar","Boulevard Star"),thL("Des étoiles","Sterne","Delle stelle","Unas estrellas","Stars"),thL("L'étoile","Der Stern","La stella","La estrella","The star"))},
     bouee:{d:dThBouee,t:thTourneDe(thL("Bouée Orbitale","Orbital-Schwimmring","Ciambella Orbitale","Flotador Orbital","Orbital Pool Float"),thL("Bouée de Miami Beach","Miami-Beach-Schwimmring","Ciambella di Miami Beach","Flotador de Miami Beach","Miami Beach Float"),thL("Des bouées","Schwimmringe","Delle ciambelle","Unos flotadores","Pool floats"),thL("La bouée","Der Schwimmring","La ciambella","El flotador","The float"))},
     jeton:{d:dThJeton,t:thTourneDe(thL("Jeton Orbital","Orbital-Token","Token Orbitale","Token Orbital","Orbital Token"),thL("Jeton de la Crypto Valley","Crypto-Valley-Token","Token della Crypto Valley","Token del Crypto Valley","Crypto Valley Token"),thL("Des jetons","Tokens","Dei token","Unos tokens","Tokens"),thL("Le jeton","Der Token","Il token","El token","The token"))},
@@ -10650,6 +10681,7 @@ var THEMES={
     katana:{d:dThKatana,t:thFrappeDe(thM("Katana"),thL("Katana du Shogun","Shogun-Katana","Katana dello Shogun","Katana del Shogun","Shogun's Katana"),thL("d'un katana","einem Katana","una katana","una katana","a katana"))},
     clavier:{d:dThClavier,t:thFrappeDe(thL("Clavier mécanique","Mechanische Tastatur","Tastiera meccanica","Teclado mecánico","Mechanical Keyboard"),thL("Clavier de Pro-gamer","Progamer-Tastatur","Tastiera da Pro-gamer","Teclado de Pro-gamer","Pro Gamer Keyboard"),thL("d'un clavier","einer Tastatur","una tastiera","un teclado","a keyboard"))},
     hockey:{d:dThHockey,t:thFrappeDe(thL("Crosse de hockey","Hockeyschläger","Bastone da hockey","Palo de hockey","Hockey Stick"),thL("Crosse de la Coupe","Pokal-Hockeyschläger","Bastone della Coppa","Palo de la Copa","Cup-Winning Stick"),thL("d'une crosse de hockey","einem Hockeyschläger","un bastone da hockey","un palo de hockey","a hockey stick"))},
+    pagaie:{d:dThPagaie,t:thFrappeDe(thL("Pagaie de canot","Kanupaddel","Pagaia da canoa","Remo de canoa","Canoe Paddle"),thL("Pagaie du Voyageur","Voyageur-Paddel","Pagaia del Voyageur","Remo del Voyageur","Voyageur's Paddle"),thL("d'une pagaie","einem Paddel","una pagaia","un remo","a paddle"))},
     skate:{d:dThSkate,t:thFrappeDe(thM("Skateboard"),thL("Skate de Venice Beach","Venice-Beach-Skateboard","Skate di Venice Beach","Skate de Venice Beach","Venice Beach Skateboard"),thL("d'un skateboard","einem Skateboard","uno skateboard","un skateboard","a skateboard"))},
     flamant:{d:dThFlamant,t:thFrappeDe(thL("Flamant rose","Flamingo","Fenicottero","Flamenco","Flamingo"),thL("Flamant Fluo","Neon-Flamingo","Fenicottero Fluo","Flamenco Fluorescente","Neon Flamingo"),thL("d'un flamant rose","einem Flamingo","un fenicottero","un flamenco","a flamingo"))},
     kebab:{d:dThKebab,t:thFrappeDe(thL("Brochette","Grillspiess","Spiedino","Brocheta","Kebab Skewer"),thL("Brochette du Souk","Souk-Spiess","Spiedino del Souk","Brocheta del Zoco","Souk Skewer"),thL("d'une brochette","einem Grillspiess","uno spiedino","una brocheta","a kebab skewer"))},
@@ -10677,6 +10709,7 @@ var THEMES={
     lanterne:{d:dThLanterne,t:thBombe(thL("Lanterne Explosive","Explosive Laterne","Lanterna Esplosiva","Farolillo Explosivo","Exploding Lantern"),thL("Lanterne de Gion","Gion-Laterne","Lanterna di Gion","Farolillo de Gion","Gion Lantern"))},
     kimchi:{d:dThKimchi,t:thBombe(thL("Bombe au Kimchi","Kimchi-Bombe","Bomba al Kimchi","Bomba de Kimchi","Kimchi Bomb"),thL("Kimchi à Fragmentation","Splitter-Kimchi","Kimchi a Frammentazione","Kimchi de Fragmentación","Fragmentation Kimchi"))},
     rondelle:{d:dThRondelle,t:thBombe(thL("Rondelle Explosive","Explosiver Puck","Disco Esplosivo","Disco Explosivo","Exploding Puck"),thL("Lancer Frappé","Schlagschuss","Tiro di Potenza","Tiro de Golpe","Slapshot"))},
+    neige:{d:dThNeige,t:thBombe(thL("Boule de Neige Explosive","Explosiver Schneeball","Palla di Neve Esplosiva","Bola de Nieve Explosiva","Exploding Snowball"),thL("Avalanche du Bal de Neige","Winterlude-Lawine","Valanga del Winterlude","Avalancha del Winterlude","Winterlude Avalanche"))},
     avocat:{d:dThAvocat,t:thBombe(thL("Bombe Avocat","Avocado-Bombe","Bomba all'Avocado","Bomba de Aguacate","Avocado Bomb"),thL("Guacamole à Fragmentation","Splitter-Guacamole","Guacamole a Frammentazione","Guacamole de Fragmentación","Fragmentation Guacamole"))},
     lampe:{d:dThLampe,t:thBombe(thL("Lampe Magique","Wunderlampe","Lampada Magica","Lámpara Mágica","Magic Lamp"),thL("Lampe du Génie","Lampe des Dschinns","Lampada del Genio","Lámpara del Genio","Genie's Lamp"))},
     durian:{d:dThDurian,t:thBombe(thL("Bombe Durian","Durian-Bombe","Bomba al Durian","Bomba de Durián","Durian Bomb"),thL("Durian à Fragmentation","Splitter-Durian","Durian a Frammentazione","Durián de Fragmentación","Fragmentation Durian"))},
@@ -10693,6 +10726,7 @@ var THEMES={
     matcha:{d:dThMatcha,t:thTresorDe(thM("Matcha"),thM("MATCHA"))},
     bingsu:{d:dThBingsu,t:thTresorDe(thM("Bingsu"),thM("BINGSU"))},
     erable:{d:dThErable,t:thTresorDe(thL("Sirop d'érable","Ahornsirup","Sciroppo d'acero","Jarabe de arce","Maple Syrup"),thL("ÉRABLE","AHORN","ACERO","ARCE","MAPLE"))},
+    castor:{d:dThCastor,t:thTresorDe(thL("Queue de castor","Biberschwanz","Coda di castoro","Cola de castor","BeaverTail"),thL("CASTOR","BIBER","CASTORO","CASTOR","BEAVER"))},
     keylime:{d:dThKeylime,t:thTresorDe(thM("Key lime pie"),thM("KEY LIME"))},
     lingot:{d:dThLingot,t:thTresorDe(thL("Lingot d'or","Goldbarren","Lingotto d'oro","Lingote de oro","Gold Bar"),thL("LINGOT","GOLDBARREN","LINGOTTO","LINGOTE","GOLD BAR"))},
     kachang:{d:dThKachang,t:thTresorDe(thM("Ice kachang"),thM("KACHANG"))},
@@ -10756,7 +10790,7 @@ var THEMES_DEFAUT={
   'new-york':{'sol.fondue':'hamburger','arme.caquelon':'bretzel','arme.jambon':'hotdog','tresor.meringue':'donut'},
   'playa-del-carmen':{'sol.fondue':'tacos','arme.caquelon':'sombrero','arme.jambon':'burrito','arme.bombe':'piment','tresor.meringue':'churros'},
   'paris':{'sol.fondue':'croissant','arme.jambon':'baguette','tresor.meringue':'macaron','vote':'493','ennemi.grenouille':'gilet','ennemi.toutou':'pancarte','ennemi.clown':'echarpe','ennemi.pingouin':'crs','ennemi.vendeur':'megaphone','ennemi.baleine':'drapeau'},
-  'ottawa':{'sol.fondue':'poutine'},
+  'ottawa':{'sol.fondue':'poutine','arme.caquelon':'tulipe','arme.jambon':'pagaie','arme.bombe':'neige','tresor.meringue':'castor'},
   'geneve':{'sol.fondue':'perche','arme.caquelon':'montre','arme.jambon':'longeole','arme.bombe':'marmite','tresor.meringue':'pave'},
   'zurich':{'sol.fondue':'rosti','arme.caquelon':'bircher','arme.jambon':'bratwurst','arme.bombe':'boogg','tresor.meringue':'truffe'},
   'lausanne':{'sol.fondue':'papet','arme.jambon':'saucisse','arme.bombe':'malakoff','tresor.meringue':'raisinee'},
@@ -14184,7 +14218,11 @@ function rendreAchatCarte(){
   if(CA.enVol){cx.save();cx.beginPath();cx.arc(180,y+h-41,8,(Date.now()/150)%(Math.PI*2),(Date.now()/150)%(Math.PI*2)+Math.PI*1.4);cx.strokeStyle=C.encre;cx.lineWidth=2.5;cx.stroke();cx.restore();}
   bouton('caNon',110,y+h+14,140,38,T('ca.annuler'),1,fermerAchatCarte,null,15);
 }
-function villesJouables(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&typeof l[i].empreinte==='string'&&(l[i].etat==='active'||(VERSION_QA&&l[i].etat==='qa')))o.push(l[i]);return o;}
+/* Dom, 1.12.2026 : une carte sans numéro ne se voit nulle part, ni en production ni en QA (dès qu'une carte au moins est numérotée :
+   un serveur qui ne numérote rien garde l'ancienne liste) ; les cartes réservées à la QA ne se voient qu'avec un compte autorisé. */
+function villesJouables(){var l=NET.villes,o=[],i,num=false,qa=VERSION_QA&&!qaFermee();if(!l)return o;
+  for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].ordre==='number')num=true;
+  for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&typeof l[i].empreinte==='string'&&(l[i].etat==='active'||(qa&&l[i].etat==='qa'))&&(!num||typeof l[i].ordre==='number'))o.push(l[i]);return o;}
 /* BIENTÔT (Dom, 30.11.2026) : villes annoncées par le serveur avec « bientot » : montrées dans l'écran des cartes, sans s'ouvrir ;
    seulement les cartes numérotées (une carte sans numéro reste cachée)
    (en version d'essai elles se jouent, avec la même étiquette) */
@@ -16319,7 +16357,8 @@ function rendreEcranVilles(){
   var l=villesJouables(),cur=villeAnnonce(),i,v,y=SAFE_H+50,h,im,ici,enf,ih,sy,nom,chn=chaineCartes(),ic,lo;
   if(chn&&l.length>1){lo=[];for(ic=0;ic<chn.length;ic++)for(i=0;i<l.length;i++)if(l[i].id===chn[ic].id)lo.push(l[i]);if(lo.length===l.length)l=lo;}   /* dans l'ordre des numéros */
   if(l.length<2&&(cur||!l.length)){l=cur?[{id:cur.id}]:[];}
-  var bt=villesBientot(),BTI={},ib,jb,deja;l=l.slice();for(ib=0;ib<bt.length;ib++){BTI[bt[ib].id]=1;deja=false;for(jb=0;jb<l.length;jb++)if(l[jb].id===bt[ib].id)deja=true;if(!deja)l.push({id:bt[ib].id,aVenir:true});}
+  var bt=villesBientot(),BTI={},ib,jb,deja;l=l.slice();for(ib=0;ib<bt.length;ib++){BTI[bt[ib].id]=1;deja=false;for(jb=0;jb<l.length;jb++)if(l[jb].id===bt[ib].id)deja=true;if(!deja)l.push({id:bt[ib].id,aVenir:true,ordre:bt[ib].ordre});}
+  l.sort(function(a,b){var x=typeof a.ordre==='number'?a.ordre:1e9,y=typeof b.ordre==='number'?b.ordre:1e9;return x-y;});   /* les cartes à venir à leur place, par numéro (tri stable) */
   /* 0.26.1 : jusqu'à trois cartes, tout tient à l'écran ; au-delà, vignettes entières (150) et la liste défile */
   var y0=y,num=l.length>1,defile=l.length>3,vis=BAS_DEFIL-y0,kc;
   h=defile?150:Math.min(160,Math.floor((586-y)/Math.max(1,l.length))-10);
@@ -16346,7 +16385,7 @@ function rendreEcranVilles(){
     if(CP.flash===v.id&&Date.now()-CP.flashT<700){cx.fillStyle='rgba(111,230,255,'+(0.35*(1-(Date.now()-CP.flashT)/700))+')';cx.fillRect(16,yc,328,h);}
     cx.restore();
     cx.strokeStyle=ferme&&!pret?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
-    if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(no),36,yc+20.6,13,ferme&&!pret?C.creme:C.or,'center',1);}
+    if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
       if(!pret){cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
         cx.fillStyle=C.creme;cx.beginPath();rrect(cx,313,yc+20,14,11,2.5);cx.fill();cx.fillStyle=C.encre;cx.beginPath();cx.arc(320,yc+25.5,1.7,0,PI2);cx.fill();}
@@ -18064,6 +18103,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa11 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa12 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
