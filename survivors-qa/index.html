@@ -2957,6 +2957,8 @@ LANGUES.fr={
 "cartes.debloquer":"DÉBLOQUER · {0}",
 "cartes.solde":"Solde : {0}",
 "cartes.avant":"Ouvre d'abord {0}",
+"cartes.bientot":"BIENTÔT",
+"cartes.bientotMsg":"{0} ouvre bientôt.",
 "cartes.prixDe":"{0} · {1} poletzes",
 "ca.titre":"Ouvrir {0} ?",
 "ca.ligne":"Prix : {0} · Solde : {1}",
@@ -4228,6 +4230,8 @@ LANGUES.de={
 "cartes.debloquer":"FREISCHALTEN · {0}",
 "cartes.solde":"Guthaben: {0}",
 "cartes.avant":"Öffne zuerst {0}",
+"cartes.bientot":"BALD",
+"cartes.bientotMsg":"{0} öffnet bald.",
 "cartes.prixDe":"{0} · {1} Poletzes",
 "ca.titre":"{0} öffnen?",
 "ca.ligne":"Preis: {0} · Guthaben: {1}",
@@ -5500,6 +5504,8 @@ LANGUES.it={
 "cartes.debloquer":"SBLOCCA · {0}",
 "cartes.solde":"Saldo: {0}",
 "cartes.avant":"Apri prima {0}",
+"cartes.bientot":"PRESTO",
+"cartes.bientotMsg":"{0} apre presto.",
 "cartes.prixDe":"{0} · {1} poletzes",
 "ca.titre":"Aprire {0}?",
 "ca.ligne":"Prezzo: {0} · Saldo: {1}",
@@ -6771,6 +6777,8 @@ LANGUES.es={
 "cartes.debloquer":"DESBLOQUEAR · {0}",
 "cartes.solde":"Saldo: {0}",
 "cartes.avant":"Abre primero {0}",
+"cartes.bientot":"PRONTO",
+"cartes.bientotMsg":"{0} abre pronto.",
 "cartes.prixDe":"{0} · {1} poletzes",
 "ca.titre":"¿Abrir {0}?",
 "ca.ligne":"Precio: {0} · Saldo: {1}",
@@ -8041,6 +8049,8 @@ LANGUES.en={
 "cartes.debloquer":"UNLOCK · {0}",
 "cartes.solde":"Balance: {0}",
 "cartes.avant":"Open {0} first",
+"cartes.bientot":"SOON",
+"cartes.bientotMsg":"{0} opens soon.",
 "cartes.prixDe":"{0} · {1} poletzes",
 "ca.titre":"Open {0}?",
 "ca.ligne":"Price: {0} · Balance: {1}",
@@ -8348,7 +8358,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-qa9';
+var VERSION='0.26.2-qa11';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -10345,6 +10355,262 @@ function dThPavlova(g){
   thPts(g,'#1C1A22',[25.5,19.5,29.5,19.5,27.5,22.8,25.3,22,29.7,22],0.5);thPts(g,'#FFC83A',[22.5,29.5,32.5,29.5,27.5,30.5],1.6);
 }
 function thL(fr,de,it,es,en){return{fr:fr,de:de,it:it,es:es,en:en};}
+/* Tokyo, Kyoto, Séoul, Montréal, Los Angeles, Miami, Dubaï, Singapour, Zoug, Lisbonne (Dom, 30.11.2026) */
+function thBol(g,c,o,bande){g.beginPath();g.moveTo(3,14);g.lineTo(29,14);g.quadraticCurveTo(28,28,20,28.5);g.lineTo(12,28.5);g.quadraticCurveTo(4,28,3,14);g.closePath();thF(g,c,o);if(bande){g.fillStyle=bande;g.fillRect(6.5,20.5,19,2);}}
+function dThRamen(g){
+  thTraits(g,'#8A5218',1.6,[19,2,24,13,22.5,1.5,27,12.5]);thBol(g,'#C8281E','#4A0A08','#1C1A22');
+  g.beginPath();ell(g,16,14,13,4.8);thF(g,'#F2D27A','#7A5A1E',1.2);
+  g.strokeStyle='#C9962E';g.lineWidth=1;g.beginPath();g.moveTo(6,14);g.quadraticCurveTo(9,11.5,12,14);g.quadraticCurveTo(15,16.5,18,14);g.moveTo(8,16);g.quadraticCurveTo(11,13.5,14,16);g.stroke();
+  g.beginPath();ell(g,21.5,13.5,3.2,2.3);thF(g,'#FFFFFF','#8A8FA0',0.9);thPts(g,'#FFB02E',[21.5,13.5],1.2);thPts(g,'#3FA63A',[10,12.3,14.5,12],0.9);
+}
+function dThSushi(g){
+  thTraits(g,'#4A2A08',2,[7,26,7,28.5,25,26,25,28.5]);g.beginPath();rrect(g,2.5,21,27,5,1.5);thF(g,'#C98A3E','#4A2A08');
+  g.beginPath();rrect(g,4.5,14.5,10.5,7,3);thF(g,'#FFFFFF','#8A8FA0',1.1);g.beginPath();rrect(g,3.5,11,12.5,5.5,2.6);thF(g,'#FF8A4A','#8A3A0A',1.1);thTraits(g,'#FFD0B0',0.9,[6,12.2,8,15.3,9.5,12.2,11.5,15.3,13,12.2,14.5,15]);
+  g.beginPath();rrect(g,17,14.5,10.5,7,3);thF(g,'#FFFFFF','#8A8FA0',1.1);g.beginPath();rrect(g,16,11,12.5,5.5,2.6);thF(g,'#D11A3A','#5A0010',1.1);thTraits(g,'#FF8AA0',0.9,[19,12.5,25,12.5]);
+  thPts(g,'#3FA63A',[15.8,7.5],2);
+}
+function dThBibimbap(g){
+  thBol(g,'#2A2A33','#0A0A12');g.beginPath();ell(g,16,14,13,5.2);thF(g,'#F6EBCF','#3A2A10',1.2);
+  thPts(g,'#FF8A1E',[8.5,13.5],2.4);thPts(g,'#3FA63A',[12.5,10.8],2.3);thPts(g,'#7A4A1E',[19.5,10.8],2.3);thPts(g,'#D11A1A',[23.5,13.5],2.4);thPts(g,'#F2E2A0',[11.5,16.8,20.5,16.8],2);
+  g.beginPath();ell(g,16,14,3.8,2.6);thF(g,'#FFFFFF','#8A8FA0',0.9);thPts(g,'#FFB02E',[16,14],1.5);
+}
+function dThCubain(g){
+  g.beginPath();rrect(g,3,20.5,26,6,2.5);thF(g,'#D9A04E','#4A2A08');
+  g.fillStyle='#F2A0A0';g.fillRect(4,17.6,24,3.2);g.fillStyle='#FFD23A';g.fillRect(4,15.6,24,2.2);g.fillStyle='#5E9A2E';g.fillRect(4,14.2,24,1.6);
+  g.strokeStyle='#2A1608';g.lineWidth=1;g.strokeRect(4,14.2,24,6.6);
+  g.beginPath();g.moveTo(3,14.5);g.quadraticCurveTo(3,8,9,8);g.lineTo(23,8);g.quadraticCurveTo(29,8,29,14.5);g.closePath();thF(g,'#E2A24A','#4A2A08');
+  thTraits(g,'#8A5218',1.2,[8,9.5,6.5,13.5,13,9,11.5,13.5,18,9,16.5,13.5,23,9.5,21.5,13.5]);
+}
+function dThShawarma(g){
+  g.beginPath();g.moveTo(8,8);g.lineTo(24,8);g.lineTo(20,29);g.lineTo(12,29);g.closePath();thF(g,'#EAD9B0','#3A2A10');
+  g.beginPath();ell(g,16,8,8.2,3.6);thF(g,'#7A4A1E','#3A2A10',1.2);thPts(g,'#6BBF3A',[12,7.5,19,9],1.8);thPts(g,'#E3001B',[15.5,6.8,21,7.2],1.5);thPts(g,'#FFF6DC',[13.5,9.6,17.8,8],1.1);
+  g.beginPath();g.moveTo(9.4,16);g.lineTo(22.6,16);g.lineTo(20,29);g.lineTo(12,29);g.closePath();thF(g,'#F4F1EA','#8A8FA0',1.2);thTraits(g,'#D11A1A',1.4,[10.5,19.5,21.5,19.5,11.2,23.5,20.8,23.5]);
+}
+function dThCrabe(g){
+  g.beginPath();ell(g,16,22,13.5,6.5);thF(g,'#F4F1EA','#3A2A4F');g.beginPath();ell(g,16,22,10.5,4.4);thF(g,'#E0531E','#8A2A0A',1);
+  thTraits(g,'#8A1208',1.6,[9,17,4.5,13,23,17,27.5,13,9,20,5,21,23,20,27,21]);
+  g.beginPath();ell(g,16,17.5,7.5,5);thF(g,'#E3301E','#6A0A08');
+  g.beginPath();g.arc(5,10.5,3,0,6.2832);thF(g,'#E3301E','#6A0A08',1.2);g.beginPath();g.arc(27,10.5,3,0,6.2832);thF(g,'#E3301E','#6A0A08',1.2);
+  thPts(g,'#FFFFFF',[13.5,14.5,18.5,14.5],1.5);thPts(g,'#1C1A22',[13.5,14.5,18.5,14.5],0.7);
+}
+function dThSardines(g){
+  var k,y;g.beginPath();ell(g,16,19,13.5,8.5);thF(g,'#F4F1EA','#3A2A4F');
+  for(k=0;k<2;k++){y=16.5+k*6;g.beginPath();g.moveTo(5,y);g.quadraticCurveTo(13,y-4.2,22,y);g.lineTo(26.5,y-2.6);g.lineTo(26.5,y+2.6);g.lineTo(22,y);g.quadraticCurveTo(13,y+4.2,5,y);g.closePath();thF(g,'#9FB4C8','#2A3A50',1.1);
+    thTraits(g,'#3A2A10',1,[10,y-2,11.5,y+2,13.5,y-2.4,15,y+2.4,17,y-2,18.5,y+2]);thPts(g,'#1C1A22',[7.5,y-0.5],0.7);}
+  g.beginPath();g.moveTo(18,11);g.arc(22,11,4,3.1416,0,false);g.closePath();thF(g,'#FFE14A','#8A6A00',1);
+}
+function dThMaki(g){
+  g.beginPath();g.arc(16,16,12,0,6.2832);thF(g,'#1C2A22','#0A120E');g.beginPath();g.arc(16,16,9.2,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1);
+  thPts(g,'#E6E9EE',[11,12,20.5,11.5,21.5,20,11,20.5,16,22.5,16,9.5],0.9);
+  g.beginPath();rrect(g,12,12,5,5,1.2);thF(g,'#FF8A4A','#8A3A0A',1);g.beginPath();rrect(g,16.5,15.5,4,4.5,1.2);thF(g,'#6BBF3A','#1F5A14',1);thPts(g,'#FFD23A',[13.5,19],1.6);
+}
+function dThEventail(g){
+  g.beginPath();g.moveTo(16,27);g.lineTo(2.5,13);g.quadraticCurveTo(16,-1,29.5,13);g.closePath();thF(g,'#D11A3A','#5A0010');
+  thTraits(g,'#FFD86B',1,[16,27,6,10.5,16,27,11,7.5,16,27,16,6,16,27,21,7.5,16,27,26,10.5]);
+  g.strokeStyle='#FFD86B';g.lineWidth=1.4;g.beginPath();g.moveTo(5.5,15.5);g.quadraticCurveTo(16,4.5,26.5,15.5);g.stroke();
+  thPts(g,'#FFFFFF',[10,12,16,9.5,22,12],1.1);thPts(g,'#2A1608',[16,27],1.8);thPts(g,'#FFD86B',[16,27],0.8);
+}
+function dThManette(g){
+  g.beginPath();g.moveTo(6,9);g.lineTo(26,9);g.quadraticCurveTo(31,11,30,22);g.quadraticCurveTo(29,27,25,25.5);g.lineTo(21,20);g.lineTo(11,20);g.lineTo(7,25.5);g.quadraticCurveTo(3,27,2,22);g.quadraticCurveTo(1,11,6,9);g.closePath();thF(g,'#3A3A46','#0A0A12');
+  g.fillStyle='#F4F1EA';g.fillRect(7.5,12.2,1.8,6);g.fillRect(5.4,14.3,6,1.8);
+  thPts(g,'#E3001B',[25,13],1.4);thPts(g,'#3BB7E8',[22,15.5],1.4);thPts(g,'#FFD23A',[25,18],1.4);thPts(g,'#6BBF3A',[28,15.5],1.4);
+  thPts(g,'#1C1A22',[13,16.5,19,16.5],2);thPts(g,'#6A6A78',[13,16.5,19,16.5],0.9);
+}
+function thAnneau(g,c,o){g.strokeStyle=o;g.lineWidth=10.2;g.beginPath();g.arc(16,16,8.2,0,6.2832);g.stroke();g.strokeStyle=c;g.lineWidth=7.4;g.beginPath();g.arc(16,16,8.2,0,6.2832);g.stroke();}
+function dThBagel(g){
+  thAnneau(g,'#D9963F','#4A2A08');
+  g.strokeStyle='#F3C98A';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.arc(16,16,10,3.6,4.9);g.stroke();
+  thPts(g,'#FFF6DC',[8.5,13,10,20.5,15,24,22,22,24,15,20.5,9,14,8,23.5,19],0.8);thPts(g,'#2A1608',[11.5,9.5,8,17,18,24.3,24.3,11.5,12.5,23],0.6);
+}
+function dThEtoile(g){
+  var i,a,r;g.beginPath();g.arc(16,16,13,0,6.2832);thF(g,'#3A3A46','#0A0A12');
+  g.beginPath();for(i=0;i<10;i++){a=-1.5708+i*0.62832;r=i%2?4.8:11.5;g[i?'lineTo':'moveTo'](16+Math.cos(a)*r,16.5+Math.sin(a)*r);}g.closePath();thF(g,'#F58FB5','#C9962E',1.6);
+  g.beginPath();g.arc(16,17,2.4,0,6.2832);thF(g,'#C9962E','#6A4A0A',0.9);thPts(g,'#8A8FA0',[6,10,26,10,8,24,24,24.5],0.6);
+}
+function dThBouee(g){
+  var i;thAnneau(g,'#FFFFFF','#2A1608');
+  g.strokeStyle='#FF5FA2';g.lineWidth=7.4;g.lineCap='butt';for(i=0;i<4;i++){g.beginPath();g.arc(16,16,8.2,i*1.5708+0.35,i*1.5708+1.2);g.stroke();}
+  g.strokeStyle='rgba(255,255,255,0.7)';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.arc(16,16,10.2,3.7,4.6);g.stroke();
+}
+function dThJeton(g){
+  g.beginPath();g.arc(16,16,12.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A');g.beginPath();g.arc(16,16,9.6,0,6.2832);thF(g,'#F6D98A','#B8862E',1);
+  thTraits(g,'#6A4A0A',1.8,[13.5,10.5,12.5,21.5,19.5,10.5,18.5,21.5,10.5,13.8,22,13.8,10,18.2,21.5,18.2]);
+  g.strokeStyle='#FFF3C8';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.arc(16,16,11,3.5,4.6);g.stroke();
+}
+function dThTakoyaki(g){
+  g.beginPath();g.arc(16,19,10.5,0,6.2832);thF(g,'#D9963F','#4A2A08');
+  g.beginPath();g.moveTo(6.5,15.5);g.quadraticCurveTo(16,6,25.5,15.5);g.quadraticCurveTo(22,19,19,16.5);g.quadraticCurveTo(16,20,12.5,17);g.quadraticCurveTo(9,19.5,6.5,15.5);g.closePath();thF(g,'#5A2E18','#2A1206',1);
+  g.strokeStyle='#FFF6DC';g.lineWidth=1.2;g.lineJoin='round';g.beginPath();g.moveTo(9,14);g.lineTo(12,11.5);g.lineTo(14.5,14.5);g.lineTo(17.5,11);g.lineTo(20,14);g.lineTo(23,12.5);g.stroke();
+  thPts(g,'#3FA63A',[11,16,16,13,21,16],0.8);thMeche(g,17,9,19,3.5,23,4);
+}
+function dThLanterne(g){
+  thTraits(g,'#FFD86B',1.2,[14,28,14,31,16,28,16,31.5,18,28,18,31]);
+  g.beginPath();rrect(g,11,4.5,10,3,1);thF(g,'#1C1A22','#000000',1);g.beginPath();rrect(g,11,25,10,3,1);thF(g,'#1C1A22','#000000',1);
+  g.beginPath();ell(g,16,16,10.5,9.5);thF(g,'#E3301E','#6A0A08');
+  g.strokeStyle='#8A1208';g.lineWidth=1;g.beginPath();ell(g,16,16,6.5,9.5);g.stroke();g.beginPath();ell(g,16,16,2.5,9.5);g.stroke();
+  g.strokeStyle='#FFB0A0';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(8,13);g.quadraticCurveTo(9,9.5,12,8.5);g.stroke();
+  thMeche(g,16,4.5,18,0.8,21.5,1.6);
+}
+function dThKimchi(g){
+  g.beginPath();g.moveTo(8,10);g.quadraticCurveTo(1,19,8,28);g.lineTo(24,28);g.quadraticCurveTo(31,19,24,10);g.closePath();thF(g,'#7A4A22','#2A1206');
+  g.beginPath();ell(g,16,10,8.5,3.4);thF(g,'#E3301E','#6A0A08',1.2);thPts(g,'#FF8A4A',[12,9.5,19.5,10.5],1.4);thPts(g,'#6BBF3A',[16,8.6,21,9],1.1);
+  g.strokeStyle='#A86A3A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(7.5,15);g.quadraticCurveTo(6,19,8,23.5);g.stroke();
+  g.fillStyle='#F4F1EA';g.beginPath();rrect(g,11.5,16,9,7,1.2);g.fill();thPts(g,'#E3001B',[16,19.5],2);thMeche(g,16,7,18.5,2.5,22.5,3);
+}
+function dThRondelle(g){
+  g.beginPath();g.moveTo(3,13);g.lineTo(3,21);g.quadraticCurveTo(16,29.5,29,21);g.lineTo(29,13);g.closePath();thF(g,'#1C1A22','#000000');
+  thTraits(g,'#6A6A78',1,[6,19,6,22,10,21,10,24.3,22,21,22,24.3,26,19,26,22]);
+  g.beginPath();ell(g,16,13,13,6);thF(g,'#3A3A46','#000000');g.strokeStyle='#6A6A78';g.lineWidth=1.1;g.beginPath();ell(g,16,13,9.5,4);g.stroke();
+  g.beginPath();g.moveTo(16,9.6);g.lineTo(17.4,12);g.lineTo(20,12.4);g.lineTo(18,14.2);g.lineTo(18.6,16.6);g.lineTo(16,15.4);g.lineTo(13.4,16.6);g.lineTo(14,14.2);g.lineTo(12,12.4);g.lineTo(14.6,12);g.closePath();g.fillStyle='#E3001B';g.fill();
+  thMeche(g,24,9,27,4,30,6);
+}
+function dThAvocat(g){
+  g.beginPath();g.moveTo(16,4);g.bezierCurveTo(9,6,3,16,5,22);g.bezierCurveTo(7,30,25,30,27,22);g.bezierCurveTo(29,16,23,6,16,4);g.closePath();thF(g,'#3E7A2A','#143A0E');
+  g.beginPath();g.moveTo(16,7);g.bezierCurveTo(11,9,6.5,16.5,8,21.5);g.bezierCurveTo(10,27.5,22,27.5,24,21.5);g.bezierCurveTo(25.5,16.5,21,9,16,7);g.closePath();thF(g,'#D9E88A','#7A9A2E',1);
+  g.beginPath();g.arc(16,20,4.6,0,6.2832);thF(g,'#7A4A22','#2A1206',1.2);thPts(g,'#B8865A',[14.5,18.5],1.2);thMeche(g,16,4,18.5,0.5,22,1.5);
+}
+function dThLampe(g){
+  g.beginPath();ell(g,16,27,6,2);thF(g,'#C9962E','#6A4A0A',1.1);thTraits(g,'#6A4A0A',2.2,[16,23,16,26.5]);
+  g.strokeStyle='#6A4A0A';g.lineWidth=1.8;g.beginPath();g.arc(6.5,18.5,3.4,0.6,5.2);g.stroke();
+  g.beginPath();g.moveTo(8,17);g.quadraticCurveTo(8,24,16,24);g.quadraticCurveTo(22,24,24,19);g.quadraticCurveTo(27,15,31,13.5);g.quadraticCurveTo(27,13,23,15);g.lineTo(9,15);g.closePath();thF(g,'#E9C46A','#6A4A0A');
+  g.beginPath();g.moveTo(11,15);g.quadraticCurveTo(15,9,19,15);g.closePath();thF(g,'#E9C46A','#6A4A0A',1.2);thPts(g,'#E3001B',[15,11],1.3);thTraits(g,'#FFF3C8',1.2,[11,18,12.5,21]);
+  g.strokeStyle='#B79CFF';g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(30,12);g.quadraticCurveTo(26,8,29,5);g.quadraticCurveTo(31,3,28.5,1.5);g.stroke();
+}
+function dThDurian(g){
+  var i,a;thTraits(g,'#5A3A10',2.4,[16,8,16.5,4.5]);
+  g.beginPath();for(i=0;i<24;i++){a=i*0.2618;g[i?'lineTo':'moveTo'](16+Math.cos(a)*(i%2?9.2:12.6),18.5+Math.sin(a)*(i%2?8.4:11.6));}g.closePath();thF(g,'#A8B43A','#3A4A0E');
+  thTraits(g,'#6A7A1E',1,[11,14,13,16,18,13,20,15,13,21,15,23,20,20,22,22,16,17,17.5,19]);
+  g.strokeStyle='#D9E08A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(9.5,15);g.quadraticCurveTo(11,11.5,14.5,10.5);g.stroke();
+  thMeche(g,16.5,4.5,19,0.8,22.5,2);
+}
+function dThCerise(g){
+  g.beginPath();g.arc(16,20,9.8,0,6.2832);thF(g,'#C8102E','#4A0010');
+  g.strokeStyle='#FF8AA0';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(9.5,17);g.quadraticCurveTo(11,13,14.5,12);g.stroke();
+  g.beginPath();g.moveTo(17.5,7);g.quadraticCurveTo(24,2,28,7);g.quadraticCurveTo(23,10.5,17.5,7);g.closePath();thF(g,'#3FA63A','#14501A',1.1);
+  g.strokeStyle='#5A3A10';g.lineWidth=1.8;g.beginPath();g.moveTo(16,10.5);g.quadraticCurveTo(15.5,6,13,3.5);g.stroke();thPts(g,'#FFD86B',[12.6,3.2],2.2);thPts(g,'#FFFFFF',[12.6,3.2],1);
+}
+function dThChataigne(g){
+  g.beginPath();g.moveTo(16,5);g.bezierCurveTo(24,9,29,17,27,23);g.quadraticCurveTo(16,31,5,23);g.bezierCurveTo(3,17,8,9,16,5);g.closePath();thF(g,'#7A3E1A','#2A1206');
+  g.beginPath();g.moveTo(6.5,23.5);g.quadraticCurveTo(16,30,25.5,23.5);g.quadraticCurveTo(16,21,6.5,23.5);g.closePath();thF(g,'#D9B88A','#5A3A10',1);
+  g.beginPath();g.moveTo(13,10);g.quadraticCurveTo(16,16,19,10.5);g.quadraticCurveTo(16,12,13,10);g.closePath();thF(g,'#F2E2A0','#5A3A10',0.9);
+  g.strokeStyle='#B8703A';g.lineWidth=1.2;g.lineCap='round';g.beginPath();g.moveTo(8.5,18);g.quadraticCurveTo(9,13,12,10.5);g.stroke();thMeche(g,16,5,18.5,1,22,2.2);
+}
+function dThYakitori(g){
+  var y,i=0;thTraits(g,'#C9A66B',3,[32,4,32,62]);
+  for(y=10;y<=40;y+=10){g.beginPath();rrect(g,23,y,18,9,3.5);if(i++%2)thF(g,'#8FBF5A','#2A5A14',2);else thF(g,'#B8632E','#3A1208',2);}
+  thTraits(g,'#5A2E10',1.6,[26,13,38,16,26,33,38,36]);thTraits(g,'#F3C98A',1.4,[26,12.5,30,12.5,26,32.5,30,32.5]);
+}
+function dThKatana(g){
+  g.beginPath();g.moveTo(29.5,44);g.lineTo(29.5,10);g.quadraticCurveTo(30,4,34.5,3);g.lineTo(34.5,44);g.closePath();thF(g,'#E6E9EE','#3A4250',2);thTraits(g,'#FFFFFF',1.2,[31,40,31,10]);
+  g.beginPath();rrect(g,28.5,47,7,15,2);thF(g,'#1C1A22','#000000',2);thTraits(g,'#F4F1EA',1.3,[29,50,35,53,29,54,35,57,29,58,35,61,35,50,29,53,35,54,29,57]);
+  g.beginPath();ell(g,32,45.5,7.5,2.6);thF(g,'#E9C46A','#6A4A0A',1.8);
+}
+function dThClavier(g){
+  var x,y,n=0;g.beginPath();rrect(g,20,5,24,55,3.5);thF(g,'#2A2A33','#0A0A12',2.4);
+  for(y=9;y<52;y+=6.2)for(x=23;x<40;x+=6.2){n++;g.fillStyle=n%7===0?'#E3001B':n%5===0?'#3BB7E8':'#F4F1EA';g.fillRect(x,y,4.6,4.6);}
+  g.fillStyle='#6BBF3A';g.fillRect(23,53,17,3);
+}
+function dThHockey(g){
+  g.beginPath();g.moveTo(34,3);g.lineTo(39,3);g.lineTo(35,50);g.quadraticCurveTo(34.5,57,28,58.5);g.lineTo(16,61);g.quadraticCurveTo(12,61,12.5,57.5);g.quadraticCurveTo(13,55,17,54.5);g.lineTo(27,53);g.quadraticCurveTo(30,52,30.3,48);g.closePath();thF(g,'#D9A04E','#3A1E08',2.4);
+  g.fillStyle='#1C1A22';g.fillRect(33.8,4.2,5.2,7);g.beginPath();g.moveTo(14,56.3);g.lineTo(26,54.4);g.lineTo(26.4,57.8);g.lineTo(15,59.9);g.closePath();g.fill();
+  g.fillStyle='#E3001B';g.fillRect(32.6,22,5.2,3);g.fillStyle='#FFFFFF';g.fillRect(32.3,26,5.2,2);
+}
+function dThSkate(g){
+  g.fillStyle='#8A8FA0';g.fillRect(37,13,5,3);g.fillRect(37,48,5,3);
+  g.beginPath();rrect(g,41,10.5,6,8,2.5);thF(g,'#F4F1EA','#2A2A33',1.6);g.beginPath();rrect(g,41,45.5,6,8,2.5);thF(g,'#F4F1EA','#2A2A33',1.6);
+  g.beginPath();rrect(g,23,4,15,56,7.5);thF(g,'#E86A1E','#3A1E08',2.4);
+  thTraits(g,'#FFD23A',2.2,[26,16,35,22,26,26,35,32,26,36,35,42]);thPts(g,'#3BB7E8',[30.5,9.5,30.5,54.5],1.6);
+}
+function dThFlamant(g){
+  thTraits(g,'#F27BA0',2.6,[33,36,33,60]);thTraits(g,'#F27BA0',2,[33,60,27,62]);
+  g.strokeStyle='#8A1E4A';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(40,24);g.quadraticCurveTo(48,16,40,10);g.quadraticCurveTo(36,7,38,5);g.stroke();
+  g.strokeStyle='#FF8FB8';g.lineWidth=4;g.beginPath();g.moveTo(40,24);g.quadraticCurveTo(48,16,40,10);g.quadraticCurveTo(36,7,38,5);g.stroke();
+  g.beginPath();ell(g,32,28,11,8.5,-0.2);thF(g,'#FF8FB8','#8A1E4A',2.2);
+  g.beginPath();g.moveTo(22,24);g.quadraticCurveTo(15,26,18,33);g.quadraticCurveTo(24,31,26,26);g.closePath();thF(g,'#FF6FA2','#8A1E4A',1.6);
+  g.beginPath();g.arc(39,5.5,4,0,6.2832);thF(g,'#FF8FB8','#8A1E4A',1.8);
+  g.beginPath();g.moveTo(35.5,5);g.lineTo(28.5,7);g.lineTo(31,10.5);g.lineTo(36,8.5);g.closePath();thF(g,'#1C1A22','#000000',1.2);thPts(g,'#1C1A22',[39.5,4.5],0.9);
+}
+function dThKebab(g){
+  thTraits(g,'#C9CED6',2.6,[32,3,32,56]);g.strokeStyle='#8A8FA0';g.lineWidth=2.4;g.beginPath();g.arc(32,59,3.4,0,6.2832);g.stroke();
+  g.beginPath();rrect(g,24,9,16,9,3);thF(g,'#8A4A22','#2A1206',2);g.beginPath();g.arc(32,23.5,5.6,0,6.2832);thF(g,'#E3301E','#6A0A08',2);
+  g.beginPath();rrect(g,24,29,16,9,3);thF(g,'#8A4A22','#2A1206',2);g.beginPath();rrect(g,25,39.5,14,6.5,2.5);thF(g,'#6BBF3A','#1F5A14',2);
+  g.beginPath();rrect(g,24,47,16,7,3);thF(g,'#8A4A22','#2A1206',2);thTraits(g,'#3A1E08',1.4,[27,11.5,37,14.5,27,31.5,37,34.5]);
+}
+function dThSatay(g){
+  var y;thTraits(g,'#C9A66B',3,[32,4,32,62]);
+  for(y=8;y<=34;y+=13){g.beginPath();rrect(g,24,y,16,12,5);thF(g,'#C9782E','#3A1E08',2);thTraits(g,'#5A2E10',1.6,[27,y+3,37,y+6,27,y+7,37,y+10]);}
+  g.beginPath();ell(g,44,52,7,4.2);thF(g,'#B8763A','#3A1E08',1.6);thPts(g,'#E8C08A',[42,51,46,53],1.2);
+}
+function dThChourico(g){
+  thTraits(g,'#F4F1EA',2.2,[32,10,32,4,32,56,32,62]);
+  g.beginPath();rrect(g,23,10,18,46,9);thF(g,'#B8301E','#3A0A06',2.4);
+  thTraits(g,'#E86A52',2.4,[27.5,18,27.5,47]);thPts(g,'#F3D9C0',[34,20,37,30,33,38,36,47,31.5,28,34.5,53],1.4);thTraits(g,'#3A0A06',1.4,[24,22,40,22,24,34,40,34,24,46,40,46]);
+}
+function dThDango(g){
+  thTraits(g,'#C9A66B',3,[28,12,28,56]);
+  g.beginPath();g.arc(28,17,8.5,0,6.2832);thF(g,'#FF9EC2','#8A1E4A',1.7);g.beginPath();g.arc(28,31,8.5,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.7);g.beginPath();g.arc(28,45,8.5,0,6.2832);thF(g,'#9FCF6A','#2A5A14',1.7);
+  thPts(g,'#FFFFFF',[25,14,25,42],1.6);thPts(g,'#E6E9EE',[25,28],1.6);
+}
+function dThMatcha(g){
+  g.strokeStyle='#DFF0B0';g.lineWidth=1.6;g.lineCap='round';g.beginPath();g.moveTo(24,20);g.quadraticCurveTo(20,15,25,11);g.moveTo(32,20);g.quadraticCurveTo(28,14,33,9);g.stroke();
+  g.beginPath();g.moveTo(7,28);g.lineTo(49,28);g.quadraticCurveTo(48,50,36,51);g.lineTo(20,51);g.quadraticCurveTo(8,50,7,28);g.closePath();thF(g,'#3A3A46','#0A0A12',1.8);
+  g.beginPath();ell(g,28,28,21,7.5);thF(g,'#8FBF3A','#2A4A0E',1.6);g.beginPath();ell(g,28,28,13,4);g.fillStyle='#B4DA6A';g.fill();thPts(g,'#DFF0B0',[22,27,30,29.5,34,26.5],1.5);
+  g.strokeStyle='#6A6A78';g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(12,36);g.quadraticCurveTo(14,45,21,47.5);g.stroke();
+}
+function dThBingsu(g){
+  g.beginPath();rrect(g,20,50,16,3.5,1.5);thF(g,'#BFE6F5','#3A6A8A',1.4);
+  g.beginPath();g.moveTo(8,34);g.lineTo(48,34);g.quadraticCurveTo(46,49,34,50);g.lineTo(22,50);g.quadraticCurveTo(10,49,8,34);g.closePath();thF(g,'#BFE6F5','#3A6A8A',1.7);
+  g.beginPath();g.moveTo(10,34);g.quadraticCurveTo(12,14,28,12);g.quadraticCurveTo(44,14,46,34);g.closePath();thF(g,'#FFFFFF','#8A8FA0',1.7);
+  thPts(g,'#7A2A2A',[20,24,24,19,29,23,34,19.5,36,26,25,28],2.2);thPts(g,'#E3001B',[28,13],3.6);thPts(g,'#FFC83A',[17,30,39,30],2.4);thPts(g,'#7BC043',[32,29],2.4);
+}
+function dThKachang(g){
+  g.beginPath();g.moveTo(8,36);g.lineTo(48,36);g.quadraticCurveTo(46,50,34,51);g.lineTo(22,51);g.quadraticCurveTo(10,50,8,36);g.closePath();thF(g,'#F4F1EA','#8A8FA0',1.7);
+  g.beginPath();g.moveTo(10,36);g.quadraticCurveTo(16,10,28,8);g.quadraticCurveTo(40,10,46,36);g.closePath();thF(g,'#FFFFFF','#8A8FA0',1.7);
+  g.save();g.beginPath();g.moveTo(10,36);g.quadraticCurveTo(16,10,28,8);g.quadraticCurveTo(40,10,46,36);g.closePath();g.clip();
+  g.fillStyle='rgba(227,0,27,0.75)';g.fillRect(8,6,13,32);g.fillStyle='rgba(63,166,58,0.75)';g.fillRect(21,6,14,32);g.fillStyle='rgba(59,127,196,0.75)';g.fillRect(35,6,13,32);g.restore();
+  thPts(g,'#FFD23A',[20,33,28,31,36,33],2.2);thPts(g,'#7A2A2A',[24,34.5,32,34.5],1.8);
+}
+function dThErable(g){
+  g.strokeStyle='#4A2208';g.lineWidth=2.2;g.beginPath();g.arc(38,19,5,3.6,7.6);g.stroke();
+  g.beginPath();rrect(g,23,9,10,8,2);thF(g,'#C9962E','#4A2A08',1.6);
+  g.beginPath();g.moveTo(22,17);g.lineTo(34,17);g.quadraticCurveTo(44,24,44,36);g.lineTo(44,48);g.quadraticCurveTo(44,53,39,53);g.lineTo(17,53);g.quadraticCurveTo(12,53,12,48);g.lineTo(12,36);g.quadraticCurveTo(12,24,22,17);g.closePath();thF(g,'#B8601A','#4A2208',1.8);
+  g.beginPath();rrect(g,17,30,22,17,2.5);thF(g,'#FFF6DC','#4A2208',1.3);
+  g.beginPath();g.moveTo(28,32.5);g.lineTo(30,36);g.lineTo(33.5,35);g.lineTo(32.5,38.5);g.lineTo(35.5,40.5);g.lineTo(30.5,42);g.lineTo(28,45);g.lineTo(25.5,42);g.lineTo(20.5,40.5);g.lineTo(23.5,38.5);g.lineTo(22.5,35);g.lineTo(26,36);g.closePath();g.fillStyle='#E3001B';g.fill();
+  thTraits(g,'#E8A04A',1.6,[15.5,26,18,22.5]);
+}
+function dThKeylime(g){
+  g.beginPath();g.moveTo(6,40);g.lineTo(50,30);g.lineTo(50,42);g.lineTo(6,50);g.closePath();thF(g,'#D9A04E','#4A2A08',1.7);
+  g.beginPath();g.moveTo(6,40);g.lineTo(50,30);g.lineTo(44,20);g.closePath();thF(g,'#DDEB9A','#5E7A1E',1.7);
+  g.beginPath();g.moveTo(44,20);g.lineTo(50,30);g.lineTo(50,24);g.closePath();thF(g,'#E6B866','#4A2A08',1.4);
+  g.beginPath();g.arc(38,25,5.5,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.4);g.beginPath();g.arc(38,22,3,0,6.2832);thF(g,'#FFFFFF','#8A8FA0',1.1);
+  g.beginPath();g.arc(24,31,5,0,6.2832);thF(g,'#8FCF3A','#2A5A14',1.3);thTraits(g,'#DFF0B0',1,[24,27,24,35,20.3,31,27.7,31]);
+}
+function dThLingot(g){
+  g.beginPath();g.moveTo(6,44);g.lineTo(50,44);g.lineTo(48,50);g.lineTo(8,50);g.closePath();thF(g,'#B8862E','#6A4A0A',1.8);
+  g.beginPath();g.moveTo(6,44);g.lineTo(14,28);g.lineTo(42,28);g.lineTo(50,44);g.closePath();thF(g,'#E9C46A','#6A4A0A',1.8);
+  g.beginPath();g.moveTo(14,28);g.lineTo(18,20);g.lineTo(38,20);g.lineTo(42,28);g.closePath();thF(g,'#F6D98A','#6A4A0A',1.8);
+  g.beginPath();rrect(g,20,32.5,16,7.5,1.5);g.strokeStyle='#8A6A1E';g.lineWidth=1.3;g.stroke();thTraits(g,'#8A6A1E',1.3,[23,36.2,33,36.2]);
+  thTraits(g,'#FFF8D8',1.6,[20,23,27,23]);thPts(g,'#FFFFFF',[44,18],1.6);thTraits(g,'#FFFFFF',1.1,[44,13.5,44,22.5,39.5,18,48.5,18]);
+}
+function dThKirschtorte(g){
+  g.beginPath();g.moveTo(6,30);g.lineTo(6,42);g.quadraticCurveTo(28,54,50,42);g.lineTo(50,30);g.closePath();thF(g,'#E6C89A','#6A4A1E',1.7);
+  thPts(g,'#C9A26A',[11,40,17,43.5,24,45.5,32,45.5,39,43.5,45,40,14,36.5,28,41,42,36.5],1.1);
+  g.beginPath();ell(g,28,30,22,10.5);thF(g,'#FFE3EC','#8A4A5A',1.7);
+  g.save();g.beginPath();ell(g,28,30,20.5,9.2);g.clip();thTraits(g,'#F2A8BC',1.1,[6,26,34,42,14,20,44,40,26,18,52,34,50,26,22,42,42,20,12,40,30,18,4,34]);g.restore();
+  thPts(g,'#C8102E',[28,29.5],3);thPts(g,'#FF8AA0',[27,28.5],1);
+}
+function dThNata(g){
+  g.beginPath();g.moveTo(7,30);g.lineTo(49,30);g.lineTo(43,49);g.quadraticCurveTo(28,54,13,49);g.closePath();thF(g,'#D9A04E','#4A2A08',1.8);
+  thTraits(g,'#B07A2E',1.2,[14,36,17,48.5,21,38,22.5,50.5,28,39,28,51,35,38,33.5,50.5,42,36,39,48.5]);
+  g.beginPath();ell(g,28,30,21,9);thF(g,'#E6B866','#4A2A08',1.8);g.beginPath();ell(g,28,30,16.5,6.5);thF(g,'#FFD86B','#B8862E',1.3);
+  thPts(g,'#7A3E12',[22,29,31,27.5,35,32,26,33],2.2);thPts(g,'#5A2A0A',[30,31,19,31.5],1.2);thTraits(g,'#FFF3C8',1.4,[17,27.5,23,25.5]);
+}
+/* textes fabriqués à partir du nom : « des X tournent », « frappe d'un X », « TURBO X ! » dans les 5 langues */
+function thTourneDe(nom,evo,plur,sing){return thTourne(nom,evo,thL(plur.fr+' tournent autour de toi.',plur.de+' kreisen um dich.',plur.it+' ti girano attorno.',plur.es+' giran a tu alrededor.',plur.en+' orbit around you.'),
+  thL(sing.fr+' tourne. Eux aussi.',sing.de+' dreht sich. Sie auch.',sing.it+' gira. Anche loro.',sing.es+' gira. Ellos también.',sing.en+' spins. So do they.'));}
+function thFrappeDe(nom,evo,avec){return thFrappe(nom,evo,thL('Frappe '+avec.fr+' les ennemis juste devant toi.','Schlägt Gegner direkt vor dir mit '+avec.de+'.','Colpisce con '+avec.it+' i nemici davanti a te.','Golpea con '+avec.es+' a los enemigos que tienes delante.','Whacks the enemies right in front of you with '+avec.en+'.'));}
+function thTresorDe(nom,x){return thTresor(nom,thL('TURBO '+x.fr+' !','TURBO-'+x.de+'!','TURBO '+x.it+'!','¡TURBO '+x.es+'!','TURBO '+x.en+'!'));}
+function thM(x){return thL(x,x,x,x,x);}
 /* textes d'une arme tournante (caquelon), d'une arme de frappe (jambon), d'une bombe, d'un trésor : mêmes clés que Fribourg */
 function thTourne(nom,evo,nouv,ligne){return{'arme.caquelon.nom':nom,'arme.caquelon.evo':evo,'arme.caquelon.nouv':nouv,'arme.caquelon.ligne':ligne};}
 function thFrappe(nom,evo,nouv){return{'arme.jambon.nom':nom,'arme.jambon.evo':evo,'arme.jambon.nouv':nouv};}
@@ -10352,8 +10618,16 @@ function thBombe(nom,evo){return{'arme.bombe.nom':nom,'arme.bombe.evo':evo};}
 function thTresor(nom,mot){return{'tresor.meringue.nom':nom,'tresor.meringue.mot':mot};}
 var THEMES={
   'sol.fondue':{hamburger:{d:dThHamburger},tacos:{d:dThTacos},croissant:{d:dThCroissant},poutine:{d:dThPoutine},
-    perche:{d:dThPerche},rosti:{d:dThRosti},papet:{d:dThPapet},meatpie:{d:dThMeatpie}},
+    perche:{d:dThPerche},rosti:{d:dThRosti},papet:{d:dThPapet},meatpie:{d:dThMeatpie},
+    ramen:{d:dThRamen},sushi:{d:dThSushi},bibimbap:{d:dThBibimbap},cubain:{d:dThCubain},shawarma:{d:dThShawarma},crabe:{d:dThCrabe},sardines:{d:dThSardines}},
   'arme.caquelon':{
+    maki:{d:dThMaki,t:thTourneDe(thL("Maki Orbital","Orbital-Maki","Maki Orbitale","Maki Orbital","Orbital Maki"),thL("Maki du Chef","Maki des Chefs","Maki dello Chef","Maki del Chef","Chef's Maki"),thL("Des makis","Makis","Dei maki","Unos makis","Maki rolls"),thL("Le maki","Das Maki","Il maki","El maki","The maki"))},
+    eventail:{d:dThEventail,t:thTourneDe(thL("Éventail Orbital","Orbital-Fächer","Ventaglio Orbitale","Abanico Orbital","Orbital Fan"),thL("Éventail de Geisha","Geisha-Fächer","Ventaglio della Geisha","Abanico de Geisha","Geisha Fan"),thL("Des éventails","Fächer","Dei ventagli","Unos abanicos","Fans"),thL("L'éventail","Der Fächer","Il ventaglio","El abanico","The fan"))},
+    manette:{d:dThManette,t:thTourneDe(thL("Manette Orbitale","Orbital-Controller","Controller Orbitale","Mando Orbital","Orbital Gamepad"),thL("Manette de Champion","Champion-Controller","Controller da Campione","Mando de Campeón","Champion Gamepad"),thL("Des manettes","Controller","Dei controller","Unos mandos","Gamepads"),thL("La manette","Der Controller","Il controller","El mando","The gamepad"))},
+    bagel:{d:dThBagel,t:thTourneDe(thL("Bagel Orbital","Orbital-Bagel","Bagel Orbitale","Bagel Orbital","Orbital Bagel"),thL("Bagel de Montréal","Montreal-Bagel","Bagel di Montréal","Bagel de Montreal","Montreal Bagel"),thL("Des bagels","Bagels","Dei bagel","Unos bagels","Bagels"),thL("Le bagel","Der Bagel","Il bagel","El bagel","The bagel"))},
+    etoile:{d:dThEtoile,t:thTourneDe(thL("Étoile Orbitale","Orbital-Stern","Stella Orbitale","Estrella Orbital","Orbital Star"),thL("Étoile du Boulevard","Boulevard-Stern","Stella del Boulevard","Estrella del Bulevar","Boulevard Star"),thL("Des étoiles","Sterne","Delle stelle","Unas estrellas","Stars"),thL("L'étoile","Der Stern","La stella","La estrella","The star"))},
+    bouee:{d:dThBouee,t:thTourneDe(thL("Bouée Orbitale","Orbital-Schwimmring","Ciambella Orbitale","Flotador Orbital","Orbital Pool Float"),thL("Bouée de Miami Beach","Miami-Beach-Schwimmring","Ciambella di Miami Beach","Flotador de Miami Beach","Miami Beach Float"),thL("Des bouées","Schwimmringe","Delle ciambelle","Unos flotadores","Pool floats"),thL("La bouée","Der Schwimmring","La ciambella","El flotador","The float"))},
+    jeton:{d:dThJeton,t:thTourneDe(thL("Jeton Orbital","Orbital-Token","Token Orbitale","Token Orbital","Orbital Token"),thL("Jeton de la Crypto Valley","Crypto-Valley-Token","Token della Crypto Valley","Token del Crypto Valley","Crypto Valley Token"),thL("Des jetons","Tokens","Dei token","Unos tokens","Tokens"),thL("Le jeton","Der Token","Il token","El token","The token"))},
     montre:{d:dThMontre,t:thTourne(thL('Montre Orbitale','Orbital-Uhr','Orologio Orbitale','Reloj Orbital','Orbital Watch'),thL('Grande Complication','Grande Complication','Grande Complication','Grande Complication','Grande Complication'),
       thL('Des montres tournent autour de toi.','Uhren kreisen um dich.','Degli orologi ti girano attorno.','Unos relojes giran a tu alrededor.','Watches orbit around you.'),
       thL('La montre tourne. Eux aussi.','Die Uhr dreht sich. Sie auch.','L\'orologio gira. Anche loro.','El reloj gira. Ellos también.','The watch spins. So do they.'))},
@@ -10372,6 +10646,15 @@ var THEMES={
       'arme.caquelon.nouv':thL('Des sombreros tournent autour de toi.','Sombreros kreisen um dich.','Dei sombreri ti girano attorno.','Unos sombreros giran a tu alrededor.','Sombreros orbit around you.'),
       'arme.caquelon.ligne':thL('Le sombrero tourne. Eux aussi.','Der Sombrero dreht sich. Sie auch.','Il sombrero gira. Anche loro.','El sombrero gira. Ellos también.','The sombrero spins. So do they.')}}},
   'arme.jambon':{
+    yakitori:{d:dThYakitori,t:thFrappeDe(thM("Yakitori"),thL("Yakitori Géant","Riesen-Yakitori","Yakitori Gigante","Yakitori Gigante","Giant Yakitori"),thL("d'un yakitori","einem Yakitori-Spiess","uno yakitori","un yakitori","a yakitori skewer"))},
+    katana:{d:dThKatana,t:thFrappeDe(thM("Katana"),thL("Katana du Shogun","Shogun-Katana","Katana dello Shogun","Katana del Shogun","Shogun's Katana"),thL("d'un katana","einem Katana","una katana","una katana","a katana"))},
+    clavier:{d:dThClavier,t:thFrappeDe(thL("Clavier mécanique","Mechanische Tastatur","Tastiera meccanica","Teclado mecánico","Mechanical Keyboard"),thL("Clavier de Pro-gamer","Progamer-Tastatur","Tastiera da Pro-gamer","Teclado de Pro-gamer","Pro Gamer Keyboard"),thL("d'un clavier","einer Tastatur","una tastiera","un teclado","a keyboard"))},
+    hockey:{d:dThHockey,t:thFrappeDe(thL("Crosse de hockey","Hockeyschläger","Bastone da hockey","Palo de hockey","Hockey Stick"),thL("Crosse de la Coupe","Pokal-Hockeyschläger","Bastone della Coppa","Palo de la Copa","Cup-Winning Stick"),thL("d'une crosse de hockey","einem Hockeyschläger","un bastone da hockey","un palo de hockey","a hockey stick"))},
+    skate:{d:dThSkate,t:thFrappeDe(thM("Skateboard"),thL("Skate de Venice Beach","Venice-Beach-Skateboard","Skate di Venice Beach","Skate de Venice Beach","Venice Beach Skateboard"),thL("d'un skateboard","einem Skateboard","uno skateboard","un skateboard","a skateboard"))},
+    flamant:{d:dThFlamant,t:thFrappeDe(thL("Flamant rose","Flamingo","Fenicottero","Flamenco","Flamingo"),thL("Flamant Fluo","Neon-Flamingo","Fenicottero Fluo","Flamenco Fluorescente","Neon Flamingo"),thL("d'un flamant rose","einem Flamingo","un fenicottero","un flamenco","a flamingo"))},
+    kebab:{d:dThKebab,t:thFrappeDe(thL("Brochette","Grillspiess","Spiedino","Brocheta","Kebab Skewer"),thL("Brochette du Souk","Souk-Spiess","Spiedino del Souk","Brocheta del Zoco","Souk Skewer"),thL("d'une brochette","einem Grillspiess","uno spiedino","una brocheta","a kebab skewer"))},
+    satay:{d:dThSatay,t:thFrappeDe(thM("Satay"),thL("Satay du Hawker","Hawker-Satay","Satay dell'Hawker","Satay del Hawker","Hawker Satay"),thL("d'un satay","einem Satay-Spiess","un satay","un satay","a satay skewer"))},
+    chourico:{d:dThChourico,t:thFrappeDe(thM("Chouriço"),thL("Chouriço Flambé","Flambierte Chouriço","Chouriço Flambé","Chouriço Flambeado","Flame-Grilled Chouriço"),thL("d'un chouriço","einer Chouriço","un chouriço","un chouriço","a chouriço"))},
     longeole:{d:dThLongeole,t:thFrappe(thL('Longeole','Longeole','Longeole','Longeole','Longeole'),thL('Longeole IGP','Longeole IGP','Longeole IGP','Longeole IGP','Longeole PGI'),
       thL("Frappe d'une longeole les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Longeole.','Colpisce con una longeole i nemici davanti a te.','Golpea con una longeole a los enemigos que tienes delante.','Whacks the enemies right in front of you with a longeole sausage.'))},
     bratwurst:{d:dThBratwurst,t:thFrappe(thL('Bratwurst','Bratwurst','Bratwurst','Bratwurst','Bratwurst'),thL('Bratwurst du Sechseläuten','Sechseläuten-Bratwurst','Bratwurst del Sechseläuten','Bratwurst del Sechseläuten','Sechseläuten Bratwurst'),
@@ -10390,6 +10673,15 @@ var THEMES={
       'arme.jambon.evo':thL('Baguette Tradition','Baguette Tradition','Baguette Tradition','Baguette Tradition','Baguette Tradition'),
       'arme.jambon.nouv':thL("Frappe d'une baguette les ennemis juste devant toi.",'Schlägt Gegner direkt vor dir mit einer Baguette.','Colpisce con una baguette i nemici davanti a te.','Golpea con una baguette a los enemigos que tienes delante.','Whacks the enemies right in front of you with a baguette.')}}},
   'arme.bombe':{
+    takoyaki:{d:dThTakoyaki,t:thBombe(thM("Takoyaki"),thL("Takoyaki à Fragmentation","Splitter-Takoyaki","Takoyaki a Frammentazione","Takoyaki de Fragmentación","Fragmentation Takoyaki"))},
+    lanterne:{d:dThLanterne,t:thBombe(thL("Lanterne Explosive","Explosive Laterne","Lanterna Esplosiva","Farolillo Explosivo","Exploding Lantern"),thL("Lanterne de Gion","Gion-Laterne","Lanterna di Gion","Farolillo de Gion","Gion Lantern"))},
+    kimchi:{d:dThKimchi,t:thBombe(thL("Bombe au Kimchi","Kimchi-Bombe","Bomba al Kimchi","Bomba de Kimchi","Kimchi Bomb"),thL("Kimchi à Fragmentation","Splitter-Kimchi","Kimchi a Frammentazione","Kimchi de Fragmentación","Fragmentation Kimchi"))},
+    rondelle:{d:dThRondelle,t:thBombe(thL("Rondelle Explosive","Explosiver Puck","Disco Esplosivo","Disco Explosivo","Exploding Puck"),thL("Lancer Frappé","Schlagschuss","Tiro di Potenza","Tiro de Golpe","Slapshot"))},
+    avocat:{d:dThAvocat,t:thBombe(thL("Bombe Avocat","Avocado-Bombe","Bomba all'Avocado","Bomba de Aguacate","Avocado Bomb"),thL("Guacamole à Fragmentation","Splitter-Guacamole","Guacamole a Frammentazione","Guacamole de Fragmentación","Fragmentation Guacamole"))},
+    lampe:{d:dThLampe,t:thBombe(thL("Lampe Magique","Wunderlampe","Lampada Magica","Lámpara Mágica","Magic Lamp"),thL("Lampe du Génie","Lampe des Dschinns","Lampada del Genio","Lámpara del Genio","Genie's Lamp"))},
+    durian:{d:dThDurian,t:thBombe(thL("Bombe Durian","Durian-Bombe","Bomba al Durian","Bomba de Durián","Durian Bomb"),thL("Durian à Fragmentation","Splitter-Durian","Durian a Frammentazione","Durián de Fragmentación","Fragmentation Durian"))},
+    cerise:{d:dThCerise,t:thBombe(thL("Cerise de Zoug","Zuger Kirsche","Ciliegia di Zugo","Cereza de Zug","Zug Cherry"),thL("Kirsch à Fragmentation","Splitter-Kirsch","Kirsch a Frammentazione","Kirsch de Fragmentación","Fragmentation Kirsch"))},
+    chataigne:{d:dThChataigne,t:thBombe(thL("Châtaigne Brûlante","Heisse Marroni","Castagna Rovente","Castaña Ardiente","Red-Hot Chestnut"),thL("Châtaigne à Fragmentation","Splitter-Marroni","Castagna a Frammentazione","Castaña de Fragmentación","Fragmentation Chestnut"))},
     marmite:{d:dThMarmite,t:thBombe(thL('Marmite de l\'Escalade','Escalade-Topf','Marmitta dell\'Escalade','Marmita de la Escalade','Escalade Cauldron'),thL('Marmite de la Mère Royaume','Topf der Mère Royaume','Marmitta della Mère Royaume','Marmita de la Mère Royaume','Mère Royaume\'s Cauldron'))},
     boogg:{d:dThBoogg,t:thBombe(thL('Böögg','Böögg','Böögg','Böögg','Böögg'),thL('Böögg du Sechseläuten','Sechseläuten-Böögg','Böögg del Sechseläuten','Böögg del Sechseläuten','Sechseläuten Böögg'))},
     malakoff:{d:dThMalakoff,t:thBombe(thL('Malakoff','Malakoff','Malakoff','Malakoff','Malakoff'),thL('Malakoff à Fragmentation','Splitter-Malakoff','Malakoff a Frammentazione','Malakoff de Fragmentación','Fragmentation Malakoff'))},
@@ -10397,6 +10689,15 @@ var THEMES={
     piment:{d:dThPiment,t:{'arme.bombe.nom':thL('Bombe au Piment','Chili-Bombe','Bomba al Peperoncino','Bomba de Chile','Chili Bomb'),
       'arme.bombe.evo':thL('Habanero à Fragmentation','Splitter-Habanero','Habanero a Frammentazione','Habanero de Fragmentación','Fragmentation Habanero')}}},
   'tresor.meringue':{
+    dango:{d:dThDango,t:thTresorDe(thM("Dango"),thM("DANGO"))},
+    matcha:{d:dThMatcha,t:thTresorDe(thM("Matcha"),thM("MATCHA"))},
+    bingsu:{d:dThBingsu,t:thTresorDe(thM("Bingsu"),thM("BINGSU"))},
+    erable:{d:dThErable,t:thTresorDe(thL("Sirop d'érable","Ahornsirup","Sciroppo d'acero","Jarabe de arce","Maple Syrup"),thL("ÉRABLE","AHORN","ACERO","ARCE","MAPLE"))},
+    keylime:{d:dThKeylime,t:thTresorDe(thM("Key lime pie"),thM("KEY LIME"))},
+    lingot:{d:dThLingot,t:thTresorDe(thL("Lingot d'or","Goldbarren","Lingotto d'oro","Lingote de oro","Gold Bar"),thL("LINGOT","GOLDBARREN","LINGOTTO","LINGOTE","GOLD BAR"))},
+    kachang:{d:dThKachang,t:thTresorDe(thM("Ice kachang"),thM("KACHANG"))},
+    kirschtorte:{d:dThKirschtorte,t:thTresorDe(thL("Tourte au kirsch de Zoug","Zuger Kirschtorte","Torta al kirsch di Zugo","Tarta de kirsch de Zug","Zug Kirsch Cake"),thM("KIRSCH"))},
+    nata:{d:dThNata,t:thTresorDe(thM("Pastel de nata"),thM("NATA"))},
     pave:{d:dThPave,t:thTresor(thL('Pavé de Genève','Genfer Pflasterstein','Pavé di Ginevra','Pavé de Ginebra','Geneva Pavé'),thL('TURBO PAVÉ !','TURBO-PAVÉ!','TURBO PAVÉ!','¡TURBO PAVÉ!','TURBO PAVÉ!'))},
     truffe:{d:dThTruffe,t:thTresor(thL('Truffes au chocolat','Schokoladentruffes','Tartufi al cioccolato','Trufas de chocolate','Chocolate Truffles'),thL('TURBO TRUFFES !','TURBO-TRUFFES!','TURBO TARTUFI!','¡TURBO TRUFAS!','TURBO TRUFFLES!'))},
     raisinee:{d:dThRaisinee,t:thTresor(thL('Tarte à la raisinée','Raisinée-Kuchen','Torta alla raisinée','Tarta de raisinée','Raisinée Tart'),thL('TURBO RAISINÉE !','TURBO-RAISINÉE!','TURBO RAISINÉE!','¡TURBO RAISINÉE!','TURBO RAISINÉE!'))},
@@ -10459,7 +10760,17 @@ var THEMES_DEFAUT={
   'geneve':{'sol.fondue':'perche','arme.caquelon':'montre','arme.jambon':'longeole','arme.bombe':'marmite','tresor.meringue':'pave'},
   'zurich':{'sol.fondue':'rosti','arme.caquelon':'bircher','arme.jambon':'bratwurst','arme.bombe':'boogg','tresor.meringue':'truffe'},
   'lausanne':{'sol.fondue':'papet','arme.jambon':'saucisse','arme.bombe':'malakoff','tresor.meringue':'raisinee'},
-  'sydney':{'sol.fondue':'meatpie','arme.caquelon':'barbie','arme.jambon':'boomerang','arme.bombe':'coco','tresor.meringue':'pavlova'}
+  'sydney':{'sol.fondue':'meatpie','arme.caquelon':'barbie','arme.jambon':'boomerang','arme.bombe':'coco','tresor.meringue':'pavlova'},
+  'tokyo':{'sol.fondue':'ramen','arme.caquelon':'maki','arme.jambon':'yakitori','arme.bombe':'takoyaki','tresor.meringue':'dango'},
+  'kyoto':{'sol.fondue':'sushi','arme.caquelon':'eventail','arme.jambon':'katana','arme.bombe':'lanterne','tresor.meringue':'matcha'},
+  'seoul':{'sol.fondue':'bibimbap','arme.caquelon':'manette','arme.jambon':'clavier','arme.bombe':'kimchi','tresor.meringue':'bingsu'},
+  'montreal':{'sol.fondue':'poutine','arme.caquelon':'bagel','arme.jambon':'hockey','arme.bombe':'rondelle','tresor.meringue':'erable'},
+  'los-angeles':{'sol.fondue':'hamburger','arme.caquelon':'etoile','arme.jambon':'skate','arme.bombe':'avocat','tresor.meringue':'donut'},
+  'miami':{'sol.fondue':'cubain','arme.caquelon':'bouee','arme.jambon':'flamant','arme.bombe':'coco','tresor.meringue':'keylime'},
+  'dubai':{'sol.fondue':'shawarma','arme.jambon':'kebab','arme.bombe':'lampe','tresor.meringue':'lingot'},
+  'singapour':{'sol.fondue':'crabe','arme.jambon':'satay','arme.bombe':'durian','tresor.meringue':'kachang'},
+  'zoug':{'sol.fondue':'perche','arme.caquelon':'jeton','arme.jambon':'bratwurst','arme.bombe':'cerise','tresor.meringue':'kirschtorte'},
+  'lisbonne':{'sol.fondue':'sardines','arme.jambon':'chourico','arme.bombe':'chataigne','tresor.meringue':'nata'}
 };
 /*THEMES-FIN*/
 var THEME_ORIG=null,THEME_CACHE={},THEME_ACTIF={};
@@ -13874,6 +14185,10 @@ function rendreAchatCarte(){
   bouton('caNon',110,y+h+14,140,38,T('ca.annuler'),1,fermerAchatCarte,null,15);
 }
 function villesJouables(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&typeof l[i].empreinte==='string'&&(l[i].etat==='active'||(VERSION_QA&&l[i].etat==='qa')))o.push(l[i]);return o;}
+/* BIENTÔT (Dom, 30.11.2026) : villes annoncées par le serveur avec « bientot » : montrées dans l'écran des cartes, sans s'ouvrir ;
+   seulement les cartes numérotées (une carte sans numéro reste cachée)
+   (en version d'essai elles se jouent, avec la même étiquette) */
+function villesBientot(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&l[i].bientot===true&&typeof l[i].ordre==='number')o.push(l[i]);return o;}
 function nomVilleJeu(id){var l=NET.villes||[],i,n;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id){n=l[i].noms;return n&&typeof n==='object'&&(n[LANGUE]||n.fr)||id;}
   var d=SIM.villeDefaut?SIM.villeDefaut():null;n=d&&d.fiche&&d.fiche.id===id&&d.fiche.noms;return n&&(n[LANGUE]||n.fr)||id;}
 function hexSha256(texte){
@@ -16003,7 +16318,8 @@ function rendreEcranVilles(){
   fondMenu();entete(T('cartes.titre'));
   var l=villesJouables(),cur=villeAnnonce(),i,v,y=SAFE_H+50,h,im,ici,enf,ih,sy,nom,chn=chaineCartes(),ic,lo;
   if(chn&&l.length>1){lo=[];for(ic=0;ic<chn.length;ic++)for(i=0;i<l.length;i++)if(l[i].id===chn[ic].id)lo.push(l[i]);if(lo.length===l.length)l=lo;}   /* dans l'ordre des numéros */
-  if(l.length<2){l=cur?[{id:cur.id}]:[];}
+  if(l.length<2&&(cur||!l.length)){l=cur?[{id:cur.id}]:[];}
+  var bt=villesBientot(),BTI={},ib,jb,deja;l=l.slice();for(ib=0;ib<bt.length;ib++){BTI[bt[ib].id]=1;deja=false;for(jb=0;jb<l.length;jb++)if(l[jb].id===bt[ib].id)deja=true;if(!deja)l.push({id:bt[ib].id,aVenir:true});}
   /* 0.26.1 : jusqu'à trois cartes, tout tient à l'écran ; au-delà, vignettes entières (150) et la liste défile */
   var y0=y,num=l.length>1,defile=l.length>3,vis=BAS_DEFIL-y0,kc;
   h=defile?150:Math.min(160,Math.floor((586-y)/Math.max(1,l.length))-10);
@@ -16016,16 +16332,17 @@ function rendreEcranVilles(){
     if(defile&&(yc+h<y0||yc>BAS_DEFIL))return;
     var zy=defile?Math.max(yc,y0):yc,zh=defile?Math.min(yc+h,BAS_DEFIL)-zy:h;
     ici=!!(cur&&cur.id===v.id);im=imageVille(v.id);nom=nomVilleJeu(v.id);
-    var ci=l.length>1?infoCarte(v.id):null,ferme=!!ci&&!ci.ouverte,ac=ferme&&ci.achat&&connecte()?ci.achat:null,pret=!!ac&&ac.achetable;
+    var ci=l.length>1&&!v.aVenir?infoCarte(v.id):null,ferme=!!ci&&!ci.ouverte,ac=ferme&&ci.achat&&connecte()?ci.achat:null,pret=!!ac&&ac.achetable;
     /* carte verrouillée : elle ne se choisit pas ; sans connexion, la toucher mène à la connexion (seule issue) ; achetable : seul le bouton agit */
-    enf=zone('carte:'+v.id,16,zy,328,zh,function(){if(ferme){if(!connecte())allerEcran('connexion');return;}if(VIL.enVol)return;if(cur&&cur.id===v.id){allerEcran('titre');return;}if(choisirVille(v.id))allerEcran('titre');});
-    if(ferme)enf=false;
+    enf=zone('carte:'+v.id,16,zy,328,zh,function(){if(v.aVenir){afficherMsg(T('cartes.bientotMsg',nomVilleJeu(v.id)),C.or);return;}if(ferme){if(!connecte())allerEcran('connexion');return;}if(VIL.enVol)return;if(cur&&cur.id===v.id){allerEcran('titre');return;}if(choisirVille(v.id))allerEcran('titre');});
+    if(ferme||v.aVenir)enf=false;
     cx.save();cx.beginPath();rrect(cx,16,yc,328,h,14);cx.clip();
     cx.fillStyle='#1A1228';cx.fillRect(16,yc,328,h);
     if(im){ih=328*im.naturalHeight/im.naturalWidth;sy=ih>h?(ih-h)/2:0;cx.drawImage(im,16,yc-sy,328,Math.max(ih,h));}
     var gr=cx.createLinearGradient(0,yc+h-58,0,yc+h);gr.addColorStop(0,'rgba(13,9,20,0)');gr.addColorStop(1,'rgba(13,9,20,0.92)');cx.fillStyle=gr;cx.fillRect(16,yc+h-58,328,58);
     if(enf){cx.fillStyle='rgba(255,255,255,0.10)';cx.fillRect(16,yc,328,h);}
     if(ferme){cx.fillStyle=pret?'rgba(13,9,20,0.30)':'rgba(13,9,20,0.68)';cx.fillRect(16,yc,328,h);}
+    if(v.aVenir){cx.fillStyle='rgba(13,9,20,0.6)';cx.fillRect(16,yc,328,h);}
     if(CP.flash===v.id&&Date.now()-CP.flashT<700){cx.fillStyle='rgba(111,230,255,'+(0.35*(1-(Date.now()-CP.flashT)/700))+')';cx.fillRect(16,yc,328,h);}
     cx.restore();
     cx.strokeStyle=ferme&&!pret?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
@@ -16058,6 +16375,9 @@ function rendreEcranVilles(){
         cx.strokeStyle='rgba(255,210,63,'+(0.35+0.55*pul)+')';cx.lineWidth=2;cx.beginPath();rrect(cx,71,yb-4,218,52,16);cx.stroke();
         ttFit(T('cartes.solde',fmtNb(ac.solde)),180,yb+60,11.5,300,C.creme,'center',2,true);}
       cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+    if(v.aVenir||BTI[v.id]){var tb=T('cartes.bientot'),wb;cx.font=police(12,1);wb=cx.measureText(tb).width+22;
+      if(v.aVenir){ttFit(tb,180,yc+h*0.44,24,300,C.or,'center',0,true);cx.globalAlpha=0.8;ttFit(nom.toUpperCase(),30,yc+h-20,20,300,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+      cx.fillStyle=C.or;cx.beginPath();rrect(cx,num?54:24,yc+9,wb,22,11);cx.fill();tn(tb,(num?54:24)+wb/2,yc+20.6,12,C.encre,'center',1);}
     /* carte en cours : poletzes gagnées ici vers le prix de la suivante (bord doré une fois le prix atteint) */
     if(ci&&ci.vers&&connecte()){var tc=fmtNb(Math.min(ci.vers.gagne,ci.vers.prix))+'/'+fmtNb(ci.vers.prix),wc,okv=ci.vers.gagne>=ci.vers.prix;cx.font=police(12,1);wc=cx.measureText(tc).width+30;
       cx.fillStyle='rgba(13,9,20,0.72)';cx.beginPath();rrect(cx,336-wc,yc+8,wc,20,10);cx.fill();
@@ -17744,6 +18064,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa9 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.2-qa11 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
