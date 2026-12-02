@@ -8358,7 +8358,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.2-proto';
+var VERSION='0.26.3-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -14228,6 +14228,7 @@ function villesJouables(){var l=NET.villes,o=[],i,num=false,qa=VERSION_QA&&!qaFe
    (en version d'essai elles se jouent, avec la même étiquette)
    1.12.2026 (Dom) : toute carte numérotée à l'état QA est annoncée « Bientôt » en production, sans réglage de plus (hors carte de concours) */
 function villesBientot(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&(l[i].bientot===true||(l[i].etat==='qa'&&l[i].concours!==true))&&typeof l[i].ordre==='number')o.push(l[i]);return o;}
+function ordreVilleJeu(id){var l=NET.villes||[],i;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id&&typeof l[i].ordre==='number')return l[i].ordre;return undefined;}
 function nomVilleJeu(id){var l=NET.villes||[],i,n;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id){n=l[i].noms;return n&&typeof n==='object'&&(n[LANGUE]||n.fr)||id;}
   var d=SIM.villeDefaut?SIM.villeDefaut():null;n=d&&d.fiche&&d.fiche.id===id&&d.fiche.noms;return n&&(n[LANGUE]||n.fr)||id;}
 function hexSha256(texte){
@@ -16357,7 +16358,7 @@ function rendreEcranVilles(){
   fondMenu();entete(T('cartes.titre'));
   var l=villesJouables(),cur=villeAnnonce(),i,v,y=SAFE_H+50,h,im,ici,enf,ih,sy,nom,chn=chaineCartes(),ic,lo;
   if(chn&&l.length>1){lo=[];for(ic=0;ic<chn.length;ic++)for(i=0;i<l.length;i++)if(l[i].id===chn[ic].id)lo.push(l[i]);if(lo.length===l.length)l=lo;}   /* dans l'ordre des numéros */
-  if(l.length<2&&(cur||!l.length)){l=cur?[{id:cur.id}]:[];}
+  if(l.length<2&&(cur||!l.length)){l=cur?[{id:cur.id,ordre:ordreVilleJeu(cur.id)}]:[];}   /* 2.12.2026 : la carte seule garde son numéro (sinon rangée après les « Bientôt », avec leur dernier numéro) */
   var bt=villesBientot(),BTI={},ib,jb,deja;l=l.slice();for(ib=0;ib<bt.length;ib++){BTI[bt[ib].id]=1;deja=false;for(jb=0;jb<l.length;jb++)if(l[jb].id===bt[ib].id)deja=true;if(!deja)l.push({id:bt[ib].id,aVenir:true,ordre:bt[ib].ordre});}
   l.sort(function(a,b){var x=typeof a.ordre==='number'?a.ordre:1e9,y=typeof b.ordre==='number'?b.ordre:1e9;return x-y;});   /* les cartes à venir à leur place, par numéro (tri stable) */
   /* 0.26.1 : jusqu'à trois cartes, tout tient à l'écran ; au-delà, vignettes entières (150) et la liste défile */
