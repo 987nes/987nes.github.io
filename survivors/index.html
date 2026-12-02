@@ -8363,7 +8363,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.6-proto';
+var VERSION='0.26.7-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -9809,14 +9809,23 @@ function chargerDzo(){
    10 + k × 10 + f course (direction k, image f sur 10) ; 90..99 victoire. Chaque image est préparée à son premier
    usage (contours comme les autres sprites), ses variantes blanche et rouge (coup reçu) aussi. Tant que la planche
    n'est pas chargée, ou si elle manque, le jeu garde l'ancien dessin (image entière). Rendu seul : la simulation n'en sait rien. */
-var DZA={pret:false,im:null,f:[],k:0,arret:0,bras:-9,CASE:224,PIED:208,PAS:78};
+var DZA={pret:false,im:null,f:[],k:0,arret:0,bras:-9,CASE:224,PIED:208,PAS:78,imFete:null,fete:''};
+/* 2.12.2026 (Dom : « le DZÔ n'a pas de déguisement pour les fêtes ») : une planche costumée par fête, tirée du même modèle 3D
+   (outils/planche-dzo-fetes.js → assets/dzo-anim-<fête>.webp), chargée seulement quand la fête est allumée. Tant qu'elle
+   n'est pas arrivée, ou si elle manque, DZÔ garde sa planche habituelle. Rendu seul : la simulation n'en sait rien. */
+function chargerDzoFete(){
+  var f=typeof feteActive==='function'?feteActive():'';if(f===DZA.fete)return;DZA.fete=f;
+  if(DZA.imFete){DZA.imFete=null;DZA.f=[];}
+  if(!f)return;
+  var im=new Image();im.onload=function(){if(DZA.fete!==f||im.naturalWidth<DZA.CASE*10)return;DZA.imFete=im;DZA.f=[];};im.onerror=function(){};im.src='assets/dzo-anim-'+f+'.webp?v=1';
+}
 function chargerDzoAnime(){
   var im=new Image();im.onload=function(){DZA.im=im;DZA.pret=im.naturalWidth>=DZA.CASE*10;};im.onerror=function(){};im.src='assets/dzo-anim.webp?v=4';   /* numéro à augmenter à chaque nouvelle planche : force le rechargement de l'image */
 }
 function imageDza(i){
   var s=DZA.f[i];if(s)return s;
   var C=DZA.CASE,c=toile(C,C),g=c.getContext('2d'),r,o1,o;
-  g.drawImage(DZA.im,(i%10)*C,Math.floor(i/10)*C,C,C,0,0,C,C);
+  g.drawImage(DZA.imFete||DZA.im,(i%10)*C,Math.floor(i/10)*C,C,C,0,0,C,C);
   r=RES===2?c:reduire(c,Math.round(C*RES/2));
   o1=contourer(r,1.2*RES,'#0A1830');o=contourer(o1.c,1.8*RES,'rgb(111,230,255)');
   s={c:o.c,w:o.c.width/RES,h:o.c.height/RES,blanc:null,rouge:null};s.ax=s.w/2;s.ay=(DZA.PIED*RES/2+o.m+o1.m)/RES;
@@ -10782,14 +10791,40 @@ var COSTUMES={
   sorciere:{d:function(g){g.beginPath();g.moveTo(26,6);g.lineTo(54,-52);g.quadraticCurveTo(66,-42,60,-34);g.lineTo(74,6);g.closePath();thF(g,'#2A1E3C','#0A0614',2.4);
       g.beginPath();ell(g,50,8,46,9);thF(g,'#2A1E3C','#0A0614',2.4);g.fillStyle='#FF8A1E';g.fillRect(31,-6,39,7);g.fillStyle='#FFD86B';g.fillRect(45,-7,10,9);g.fillStyle='#2A1E3C';g.fillRect(48,-4.5,4,4);}},
   pelerin:{d:function(g){g.beginPath();g.moveTo(30,6);g.lineTo(34,-32);g.lineTo(66,-32);g.lineTo(70,6);g.closePath();thF(g,'#1C1A22','#000000',2.4);
-      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}}
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}},
+  /* 2.12.2026 (Dom : « toutes ») : Pâques, 1er août, Saint-Valentin, Nouvel An, carnaval, Saint-Nicolas, Saint-Patrick */
+  lapin:{d:function(g){var i,x,r;for(i=0;i<2;i++){x=i?66:34;r=i?0.2:-0.2;g.beginPath();ell(g,x,-24,10,31,r);thF(g,'#FFFFFF','#8A8FA0',2.2);g.beginPath();ell(g,x,-22,5,21,r);g.fillStyle='#FF9EC4';g.fill();}
+      g.beginPath();rrect(g,22,3,56,9,4);thF(g,'#FF9EC4','#8A3A60',1.8);}},
+  lampion:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(80,72);g.lineTo(88,-38);g.stroke();
+      g.strokeStyle='#2A1608';g.lineWidth=1.8;g.beginPath();g.moveTo(88,-38);g.lineTo(104,-32);g.lineTo(104,-25);g.stroke();
+      g.beginPath();ell(g,104,-2,18,21);thF(g,'#E3001B','#5A0008',2.2);g.fillStyle='#FFFFFF';g.fillRect(100,-14,8,24);g.fillRect(92,-6,24,8);
+      g.fillStyle='#2A1608';g.fillRect(96,-26,16,5);g.fillRect(96,17,16,5);}},
+  coeurs:{d:function(g){var i,x,y=-30,s=13;g.strokeStyle='#7A0024';g.lineWidth=2.4;g.lineCap='round';
+      for(i=0;i<2;i++){x=i?76:24;g.beginPath();g.moveTo(i?62:38,6);g.quadraticCurveTo(i?64:36,-10,x,y+s*0.8);g.stroke();
+        g.beginPath();g.moveTo(x,y+s*0.9);g.bezierCurveTo(x-s*1.5,y-s*0.1,x-s*0.8,y-s*1.1,x,y-s*0.35);g.bezierCurveTo(x+s*0.8,y-s*1.1,x+s*1.5,y-s*0.1,x,y+s*0.9);g.closePath();thF(g,'#FF2E63','#7A0024',2);}
+      g.beginPath();rrect(g,22,3,56,9,4);thF(g,'#FF2E63','#7A0024',1.8);}},
+  cotillon:{d:function(g){var i,p=function(){g.beginPath();g.moveTo(28,8);g.lineTo(52,-46);g.lineTo(74,8);g.closePath();},C=[[10,-22,'#3FA7FF'],[90,-30,'#E0218A'],[86,-6,'#FFD23F'],[14,-42,'#2DC653'],[78,-46,'#3FA7FF'],[4,-4,'#E0218A']];
+      p();g.fillStyle='#FFD23F';g.fill();g.save();p();g.clip();g.fillStyle='#E0218A';for(i=0;i<4;i++)g.fillRect(20,-38+i*15,60,7);g.restore();p();g.strokeStyle='#5A3A00';g.lineWidth=2.4;g.stroke();
+      g.beginPath();g.arc(52,-48,7,0,6.2832);thF(g,'#3FA7FF','#0A3A6A',2);for(i=0;i<C.length;i++){g.fillStyle=C[i][2];g.fillRect(C[i][0],C[i][1],6,6);}}},
+  bouffon:{d:function(g){g.beginPath();g.moveTo(22,8);g.quadraticCurveTo(14,-28,-6,-26);g.quadraticCurveTo(26,-18,44,8);g.closePath();thF(g,'#7B2CBF','#2A0A4A',2.2);
+      g.beginPath();g.moveTo(78,8);g.quadraticCurveTo(86,-28,106,-26);g.quadraticCurveTo(74,-18,56,8);g.closePath();thF(g,'#2DC653','#0A4A1A',2.2);
+      g.beginPath();g.moveTo(34,8);g.lineTo(50,-44);g.lineTo(66,8);g.closePath();thF(g,'#FFD23F','#5A3A00',2.2);
+      g.beginPath();rrect(g,18,3,64,10,5);thF(g,'#E3001B','#5A0008',2);
+      g.beginPath();g.arc(-6,-26,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);g.beginPath();g.arc(106,-26,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);g.beginPath();g.arc(50,-46,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  mitre:{d:function(g){var c=function(){g.beginPath();g.moveTo(10,78);g.lineTo(10,-18);g.arc(0,-18,10,0,3.1416,true);g.stroke();};
+      g.lineCap='round';g.strokeStyle='#6A4A0A';g.lineWidth=8;c();g.strokeStyle='#E9C46A';g.lineWidth=4.5;c();
+      g.beginPath();g.moveTo(26,8);g.lineTo(26,-14);g.quadraticCurveTo(38,-34,50,-52);g.quadraticCurveTo(62,-34,74,-14);g.lineTo(74,8);g.closePath();thF(g,'#E3001B','#5A0008',2.4);
+      g.fillStyle='#E9C46A';g.fillRect(47,-38,6,32);g.fillRect(38,-28,24,6);g.beginPath();rrect(g,24,0,52,9,3);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  trefle:{d:function(g){var i,T=[[82,-20],[91,-11],[80,-8]];g.beginPath();g.moveTo(30,6);g.lineTo(27,-36);g.lineTo(73,-36);g.lineTo(70,6);g.closePath();thF(g,'#1E8E3E','#0A3A16',2.4);
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1E8E3E','#0A3A16',2.4);g.fillStyle='#0F5A26';g.fillRect(30,-8,40,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#0F5A26';g.fillRect(47,-7,6,6);
+      for(i=0;i<3;i++){g.beginPath();g.arc(T[i][0],T[i][1],6.5,0,6.2832);thF(g,'#5BD06A','#0A3A16',1.8);}}}
 };
 /* les ennemis qu'on peut déguiser (le chat à chapeau et sa coiffe, les piécettes et la bulle gardent leur dessin) */
 var ENN_COSTUMES=['grenouille','toutou','clown','pingouin','vendeur','baleine','boss'];
 (function(){var i,k,o;for(i=0;i<ENN_COSTUMES.length;i++){o={};for(k in COSTUMES)o[k]={c:COSTUMES[k]};THEMES['ennemi.'+ENN_COSTUMES[i]]=o;}})();
 /* FÊTES : un déguisement posé sur tous les ennemis déguisables, dans toutes les villes.
    1.12.2026 (Dom) : rien d'automatique, plus de dates ; seule la console allume une fête (/api/sante, « fete ») ; sans serveur, pas de fête. */
-var FETES={noel:{costume:'noel'},thanksgiving:{costume:'pelerin'},halloween:{costume:'sorciere'}};
+var FETES={noel:{costume:'noel'},thanksgiving:{costume:'pelerin'},halloween:{costume:'sorciere'},nouvelan:{costume:'cotillon'},valentin:{costume:'coeurs'},carnaval:{costume:'bouffon'},patrick:{costume:'trefle'},paques:{costume:'lapin'},aout:{costume:'lampion'},nicolas:{costume:'mitre'}};
 var THEMES_DEFAUT={
   'new-york':{'sol.fondue':'hamburger','arme.caquelon':'bretzel','arme.jambon':'hotdog','tresor.meringue':'donut'},
   'playa-del-carmen':{'sol.fondue':'tacos','arme.caquelon':'sombrero','arme.jambon':'burrito','arme.bombe':'piment','tresor.meringue':'churros'},
@@ -10835,7 +10870,7 @@ function themeVar(th,el){var v=th[el],E=THEMES[el];return typeof v==='string'&&E
 function themeSpr(el,th,forme,f){var V=themeVar(th,el),c;if(!V||!V.d)return null;c=el+':'+th[el]+':'+forme;return THEME_CACHE[c]||(THEME_CACHE[c]=f(V.d));}
 /* appelé par habillerArmes (changement de ville, nouvelle liste du serveur) et à la fin de construireSprites */
 function appliquerTheme(P){
-  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;
+  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;chargerDzoFete();
   for(el in THEMES){V=themeVar(th,el);if(V&&V.t)for(k in V.t){if(!HABT)HABT={};HABT[k]=V.t[k];}}
   if(!O)return;
   SPR.fondue=themeSpr('sol.fondue',th,'sol',function(d){return sprite(36,34,17,30,function(g){g.translate(2,2);d(g);});})||O.fondue;
@@ -14381,10 +14416,10 @@ function visiteOuverture(){var r='',tg=0;try{r=document.referrer?new URL(documen
   try{tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?1:0;}catch(e){}
   visite('o',{ref:String(r).slice(0,80),l:String(navigator.language||'').slice(0,12),w:screen.width|0,h:screen.height|0,tg:tg});}
 function chargerVilles(){if(NET.villesVol)return;NET.villesVol=true;
-  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
+  apiAppel('GET','/api/sante').then(function(r){NET.villesVol=false;if(r.statut===200&&Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=VERSION_QA&&typeof r.json.feteQa==='string'?r.json.feteQa:typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}},function(){NET.villesVol=false;});}
 function sante(){
   return apiAppel('GET','/api/sante').then(function(r){NET.majT=Date.now();NET.etat=r.statut===200?'ok':'hors';
-    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
+    if(r.statut===200){if(r.json.versions)NET.versions=r.json.versions;if(Array.isArray(r.json.villes)){NET.villes=r.json.villes;NET.fete=VERSION_QA&&typeof r.json.feteQa==='string'?r.json.feteQa:typeof r.json.fete==='string'?r.json.fete:undefined;NET.deblocage=r.json.deblocage===true;chargerCartes();majVilles();}if(r.json.regles&&!connecte())NET.regles=r.json.regles;if(r.json.poletzes&&typeof r.json.poletzes.temps==='number')NET.pzPoids=r.json.poletzes;if(r.json.modeGraine&&!connecte())NET.modeGraine=r.json.modeGraine;
       if(typeof r.json.maintenant==='number'&&!connecte())NET.decalage=r.json.maintenant-Date.now();appliquerConcours(r.json);}return r;});
 }
 /* ---- 0.8 : concours ----

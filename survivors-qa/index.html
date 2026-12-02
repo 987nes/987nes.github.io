@@ -8363,7 +8363,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.7-qa2';
+var VERSION='0.26.7-qa3';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -9809,14 +9809,23 @@ function chargerDzo(){
    10 + k × 10 + f course (direction k, image f sur 10) ; 90..99 victoire. Chaque image est préparée à son premier
    usage (contours comme les autres sprites), ses variantes blanche et rouge (coup reçu) aussi. Tant que la planche
    n'est pas chargée, ou si elle manque, le jeu garde l'ancien dessin (image entière). Rendu seul : la simulation n'en sait rien. */
-var DZA={pret:false,im:null,f:[],k:0,arret:0,bras:-9,CASE:224,PIED:208,PAS:78};
+var DZA={pret:false,im:null,f:[],k:0,arret:0,bras:-9,CASE:224,PIED:208,PAS:78,imFete:null,fete:''};
+/* 2.12.2026 (Dom : « le DZÔ n'a pas de déguisement pour les fêtes ») : une planche costumée par fête, tirée du même modèle 3D
+   (outils/planche-dzo-fetes.js → assets/dzo-anim-<fête>.webp), chargée seulement quand la fête est allumée. Tant qu'elle
+   n'est pas arrivée, ou si elle manque, DZÔ garde sa planche habituelle. Rendu seul : la simulation n'en sait rien. */
+function chargerDzoFete(){
+  var f=typeof feteActive==='function'?feteActive():'';if(f===DZA.fete)return;DZA.fete=f;
+  if(DZA.imFete){DZA.imFete=null;DZA.f=[];}
+  if(!f)return;
+  var im=new Image();im.onload=function(){if(DZA.fete!==f||im.naturalWidth<DZA.CASE*10)return;DZA.imFete=im;DZA.f=[];};im.onerror=function(){};im.src='assets/dzo-anim-'+f+'.webp?v=1';
+}
 function chargerDzoAnime(){
   var im=new Image();im.onload=function(){DZA.im=im;DZA.pret=im.naturalWidth>=DZA.CASE*10;};im.onerror=function(){};im.src='assets/dzo-anim.webp?v=4';   /* numéro à augmenter à chaque nouvelle planche : force le rechargement de l'image */
 }
 function imageDza(i){
   var s=DZA.f[i];if(s)return s;
   var C=DZA.CASE,c=toile(C,C),g=c.getContext('2d'),r,o1,o;
-  g.drawImage(DZA.im,(i%10)*C,Math.floor(i/10)*C,C,C,0,0,C,C);
+  g.drawImage(DZA.imFete||DZA.im,(i%10)*C,Math.floor(i/10)*C,C,C,0,0,C,C);
   r=RES===2?c:reduire(c,Math.round(C*RES/2));
   o1=contourer(r,1.2*RES,'#0A1830');o=contourer(o1.c,1.8*RES,'rgb(111,230,255)');
   s={c:o.c,w:o.c.width/RES,h:o.c.height/RES,blanc:null,rouge:null};s.ax=s.w/2;s.ay=(DZA.PIED*RES/2+o.m+o1.m)/RES;
@@ -10861,7 +10870,7 @@ function themeVar(th,el){var v=th[el],E=THEMES[el];return typeof v==='string'&&E
 function themeSpr(el,th,forme,f){var V=themeVar(th,el),c;if(!V||!V.d)return null;c=el+':'+th[el]+':'+forme;return THEME_CACHE[c]||(THEME_CACHE[c]=f(V.d));}
 /* appelé par habillerArmes (changement de ville, nouvelle liste du serveur) et à la fin de construireSprites */
 function appliquerTheme(P){
-  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;
+  var th=themeDe(P),O=THEME_ORIG,el,V,k,s,r2=Math.max(RES,2),fe=feteActive(),t,v2,L,cle,cc,cv;THEME_ACTIF=th;chargerDzoFete();
   for(el in THEMES){V=themeVar(th,el);if(V&&V.t)for(k in V.t){if(!HABT)HABT={};HABT[k]=V.t[k];}}
   if(!O)return;
   SPR.fondue=themeSpr('sol.fondue',th,'sol',function(d){return sprite(36,34,17,30,function(g){g.translate(2,2);d(g);});})||O.fondue;
@@ -18147,6 +18156,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.7-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.7-qa3 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
