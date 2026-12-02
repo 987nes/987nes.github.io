@@ -8363,7 +8363,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.6-qa1';
+var VERSION='0.26.7-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -10782,14 +10782,40 @@ var COSTUMES={
   sorciere:{d:function(g){g.beginPath();g.moveTo(26,6);g.lineTo(54,-52);g.quadraticCurveTo(66,-42,60,-34);g.lineTo(74,6);g.closePath();thF(g,'#2A1E3C','#0A0614',2.4);
       g.beginPath();ell(g,50,8,46,9);thF(g,'#2A1E3C','#0A0614',2.4);g.fillStyle='#FF8A1E';g.fillRect(31,-6,39,7);g.fillStyle='#FFD86B';g.fillRect(45,-7,10,9);g.fillStyle='#2A1E3C';g.fillRect(48,-4.5,4,4);}},
   pelerin:{d:function(g){g.beginPath();g.moveTo(30,6);g.lineTo(34,-32);g.lineTo(66,-32);g.lineTo(70,6);g.closePath();thF(g,'#1C1A22','#000000',2.4);
-      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}}
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1C1A22','#000000',2.4);g.fillStyle='#F4F1EA';g.fillRect(31,-8,38,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#1C1A22';g.fillRect(47,-7,6,6);}},
+  /* 2.12.2026 (Dom : « toutes ») : Pâques, 1er août, Saint-Valentin, Nouvel An, carnaval, Saint-Nicolas, Saint-Patrick */
+  lapin:{d:function(g){var i,x,r;for(i=0;i<2;i++){x=i?66:34;r=i?0.2:-0.2;g.beginPath();ell(g,x,-24,10,31,r);thF(g,'#FFFFFF','#8A8FA0',2.2);g.beginPath();ell(g,x,-22,5,21,r);g.fillStyle='#FF9EC4';g.fill();}
+      g.beginPath();rrect(g,22,3,56,9,4);thF(g,'#FF9EC4','#8A3A60',1.8);}},
+  lampion:{d:function(g){g.strokeStyle='#5A3210';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(80,72);g.lineTo(88,-38);g.stroke();
+      g.strokeStyle='#2A1608';g.lineWidth=1.8;g.beginPath();g.moveTo(88,-38);g.lineTo(104,-32);g.lineTo(104,-25);g.stroke();
+      g.beginPath();ell(g,104,-2,18,21);thF(g,'#E3001B','#5A0008',2.2);g.fillStyle='#FFFFFF';g.fillRect(100,-14,8,24);g.fillRect(92,-6,24,8);
+      g.fillStyle='#2A1608';g.fillRect(96,-26,16,5);g.fillRect(96,17,16,5);}},
+  coeurs:{d:function(g){var i,x,y=-30,s=13;g.strokeStyle='#7A0024';g.lineWidth=2.4;g.lineCap='round';
+      for(i=0;i<2;i++){x=i?76:24;g.beginPath();g.moveTo(i?62:38,6);g.quadraticCurveTo(i?64:36,-10,x,y+s*0.8);g.stroke();
+        g.beginPath();g.moveTo(x,y+s*0.9);g.bezierCurveTo(x-s*1.5,y-s*0.1,x-s*0.8,y-s*1.1,x,y-s*0.35);g.bezierCurveTo(x+s*0.8,y-s*1.1,x+s*1.5,y-s*0.1,x,y+s*0.9);g.closePath();thF(g,'#FF2E63','#7A0024',2);}
+      g.beginPath();rrect(g,22,3,56,9,4);thF(g,'#FF2E63','#7A0024',1.8);}},
+  cotillon:{d:function(g){var i,p=function(){g.beginPath();g.moveTo(28,8);g.lineTo(52,-46);g.lineTo(74,8);g.closePath();},C=[[10,-22,'#3FA7FF'],[90,-30,'#E0218A'],[86,-6,'#FFD23F'],[14,-42,'#2DC653'],[78,-46,'#3FA7FF'],[4,-4,'#E0218A']];
+      p();g.fillStyle='#FFD23F';g.fill();g.save();p();g.clip();g.fillStyle='#E0218A';for(i=0;i<4;i++)g.fillRect(20,-38+i*15,60,7);g.restore();p();g.strokeStyle='#5A3A00';g.lineWidth=2.4;g.stroke();
+      g.beginPath();g.arc(52,-48,7,0,6.2832);thF(g,'#3FA7FF','#0A3A6A',2);for(i=0;i<C.length;i++){g.fillStyle=C[i][2];g.fillRect(C[i][0],C[i][1],6,6);}}},
+  bouffon:{d:function(g){g.beginPath();g.moveTo(22,8);g.quadraticCurveTo(14,-28,-6,-26);g.quadraticCurveTo(26,-18,44,8);g.closePath();thF(g,'#7B2CBF','#2A0A4A',2.2);
+      g.beginPath();g.moveTo(78,8);g.quadraticCurveTo(86,-28,106,-26);g.quadraticCurveTo(74,-18,56,8);g.closePath();thF(g,'#2DC653','#0A4A1A',2.2);
+      g.beginPath();g.moveTo(34,8);g.lineTo(50,-44);g.lineTo(66,8);g.closePath();thF(g,'#FFD23F','#5A3A00',2.2);
+      g.beginPath();rrect(g,18,3,64,10,5);thF(g,'#E3001B','#5A0008',2);
+      g.beginPath();g.arc(-6,-26,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);g.beginPath();g.arc(106,-26,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);g.beginPath();g.arc(50,-46,5.5,0,6.2832);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  mitre:{d:function(g){var c=function(){g.beginPath();g.moveTo(10,78);g.lineTo(10,-18);g.arc(0,-18,10,0,3.1416,true);g.stroke();};
+      g.lineCap='round';g.strokeStyle='#6A4A0A';g.lineWidth=8;c();g.strokeStyle='#E9C46A';g.lineWidth=4.5;c();
+      g.beginPath();g.moveTo(26,8);g.lineTo(26,-14);g.quadraticCurveTo(38,-34,50,-52);g.quadraticCurveTo(62,-34,74,-14);g.lineTo(74,8);g.closePath();thF(g,'#E3001B','#5A0008',2.4);
+      g.fillStyle='#E9C46A';g.fillRect(47,-38,6,32);g.fillRect(38,-28,24,6);g.beginPath();rrect(g,24,0,52,9,3);thF(g,'#E9C46A','#6A4A0A',1.8);}},
+  trefle:{d:function(g){var i,T=[[82,-20],[91,-11],[80,-8]];g.beginPath();g.moveTo(30,6);g.lineTo(27,-36);g.lineTo(73,-36);g.lineTo(70,6);g.closePath();thF(g,'#1E8E3E','#0A3A16',2.4);
+      g.beginPath();ell(g,50,7,44,8);thF(g,'#1E8E3E','#0A3A16',2.4);g.fillStyle='#0F5A26';g.fillRect(30,-8,40,8);g.beginPath();rrect(g,43,-10,14,12,2);thF(g,'#E9C46A','#6A4A0A',1.8);g.fillStyle='#0F5A26';g.fillRect(47,-7,6,6);
+      for(i=0;i<3;i++){g.beginPath();g.arc(T[i][0],T[i][1],6.5,0,6.2832);thF(g,'#5BD06A','#0A3A16',1.8);}}}
 };
 /* les ennemis qu'on peut déguiser (le chat à chapeau et sa coiffe, les piécettes et la bulle gardent leur dessin) */
 var ENN_COSTUMES=['grenouille','toutou','clown','pingouin','vendeur','baleine','boss'];
 (function(){var i,k,o;for(i=0;i<ENN_COSTUMES.length;i++){o={};for(k in COSTUMES)o[k]={c:COSTUMES[k]};THEMES['ennemi.'+ENN_COSTUMES[i]]=o;}})();
 /* FÊTES : un déguisement posé sur tous les ennemis déguisables, dans toutes les villes.
    1.12.2026 (Dom) : rien d'automatique, plus de dates ; seule la console allume une fête (/api/sante, « fete ») ; sans serveur, pas de fête. */
-var FETES={noel:{costume:'noel'},thanksgiving:{costume:'pelerin'},halloween:{costume:'sorciere'}};
+var FETES={noel:{costume:'noel'},thanksgiving:{costume:'pelerin'},halloween:{costume:'sorciere'},nouvelan:{costume:'cotillon'},valentin:{costume:'coeurs'},carnaval:{costume:'bouffon'},patrick:{costume:'trefle'},paques:{costume:'lapin'},aout:{costume:'lampion'},nicolas:{costume:'mitre'}};
 var THEMES_DEFAUT={
   'new-york':{'sol.fondue':'hamburger','arme.caquelon':'bretzel','arme.jambon':'hotdog','tresor.meringue':'donut'},
   'playa-del-carmen':{'sol.fondue':'tacos','arme.caquelon':'sombrero','arme.jambon':'burrito','arme.bombe':'piment','tresor.meringue':'churros'},
@@ -18121,6 +18147,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.6-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.7-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
