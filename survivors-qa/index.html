@@ -8358,7 +8358,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.3-qa1';
+var VERSION='0.26.4-qa2';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -12411,7 +12411,7 @@ function installerEntrees(){
     var b=boutonSous(LX,LY);
     /* 0.13 : mascotte du titre (poing, dents, ventre) : réaction tout de suite, plusieurs doigts possibles */
     if(ecran==='titre'&&toucherSecret(b))return;
-    if(ecran==='villes'&&!CA)vlGlisse={id:e.pointerId,y:LY,d:Math.max(0,VD.defil)};   /* glisser défile, même parti d'une carte */
+    if(ecran==='villes'&&!CA){VD.vit=0;vlGlisse={id:e.pointerId,y:LY,d:Math.max(0,VD.defil),ly:LY,lt:performance.now(),v:0};}   /* glisser défile, même parti d'une carte ; toucher arrête l'élan */
     if(b){if(presse===null){presse=b.id;pressePtr=e.pointerId;ptr.x=LX;ptr.y=LY;}return;}
     if(e.pointerType==='mouse'){ptr.x=LX;ptr.y=LY;}
     if(ecran==='classement'){clGlisse={id:e.pointerId,y:LY,d:NET.cl.defil};return;}
@@ -12432,6 +12432,7 @@ function installerEntrees(){
     if(nivGlisse&&nivGlisse.id===e.pointerId){NIV.defil=Math.max(0,nivGlisse.d-(LY-nivGlisse.y));}
     if(pjGlisse&&pjGlisse.id===e.pointerId){PJ.defil=Math.max(0,pjGlisse.d-(LY-pjGlisse.y));}
     if(vlGlisse&&vlGlisse.id===e.pointerId){VD.defil=Math.max(0,vlGlisse.d-(LY-vlGlisse.y));
+      var tvl=performance.now(),dvl=tvl-vlGlisse.lt;if(dvl>0){vlGlisse.v=0.6*((vlGlisse.ly-LY)/Math.max(4,dvl))+0.4*vlGlisse.v;vlGlisse.ly=LY;vlGlisse.lt=tvl;}   /* vitesse du doigt, lissée (unités du jeu par ms) */
       if(Math.abs(LY-vlGlisse.y)>8&&presse!==null&&pressePtr===e.pointerId&&/^(carte|acheter):/.test(String(presse))){presse=null;pressePtr=-1;}}   /* un glissé n'est pas un choix */
     if(joy.actif&&e.pointerId===joy.id){e.preventDefault();joy.x=LX;joy.y=LY;majJoy();}
   },opt);
@@ -12439,7 +12440,9 @@ function installerEntrees(){
     if(clGlisse&&clGlisse.id===e.pointerId)clGlisse=null;
     if(nivGlisse&&nivGlisse.id===e.pointerId)nivGlisse=null;
     if(pjGlisse&&pjGlisse.id===e.pointerId)pjGlisse=null;
-    if(vlGlisse&&vlGlisse.id===e.pointerId)vlGlisse=null;
+    if(vlGlisse&&vlGlisse.id===e.pointerId){   /* 2.12.2026 (Dom) : la liste se lance ; l'élan part vite et s'éteint tout seul */
+      if(e.type==='pointerup'&&performance.now()-vlGlisse.lt<90&&Math.abs(vlGlisse.v)>0.15)VD.vit=Math.max(-10,Math.min(10,vlGlisse.v*2.2));
+      vlGlisse=null;}
     var k=doigtIdx(e.pointerId);if(k>=0)doigts.splice(k,1);
     if(joy.actif&&e.pointerId===joy.id){
       if(doigts.length>0)piloter(doigts[doigts.length-1]);
@@ -12454,7 +12457,7 @@ function installerEntrees(){
   window.addEventListener('pointerup',fin,opt);window.addEventListener('pointercancel',fin,opt);
   ['contextmenu','gesturestart','gesturechange','dblclick','selectstart','dragstart'].forEach(function(n){window.addEventListener(n,function(e){if(!horsCanevas(e))e.preventDefault();},opt);});
   window.addEventListener('touchmove',function(e){if(!horsCanevas(e))e.preventDefault();},opt);
-  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();if(ecran==='classement')NET.cl.defil+=(e.deltaY||0)/Math.max(0.1,ECH);if(ecran==='niveau'&&!NIV.feuille)NIV.defil=Math.max(0,NIV.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='parties')PJ.defil=Math.max(0,PJ.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='villes'&&!CA)VD.defil=Math.max(0,Math.max(0,VD.defil)+(e.deltaY||0)/Math.max(0.1,ECH));},opt);
+  window.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();if(ecran==='classement')NET.cl.defil+=(e.deltaY||0)/Math.max(0.1,ECH);if(ecran==='niveau'&&!NIV.feuille)NIV.defil=Math.max(0,NIV.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='parties')PJ.defil=Math.max(0,PJ.defil+(e.deltaY||0)/Math.max(0.1,ECH));if(ecran==='villes'&&!CA){VD.defil=Math.max(0,Math.max(0,VD.defil)+1.5*(e.deltaY||0)/Math.max(0.1,ECH));VD.vit=Math.max(-9,Math.min(9,(VD.vit||0)*0.5+0.012*(e.deltaY||0)/Math.max(0.1,ECH)));}},opt);
   window.addEventListener('keydown',function(e){
     var k=e.key,c=e.code,bas=true;
     if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -14848,7 +14851,7 @@ function allerEcran(e){
   if(e==='profil'&&niveauxActifs())chargerNiveau();
   if((e==='parties'||e==='niveau')&&pjServeur()&&Date.now()-PJ.charge>3000)chargerParties();
   if(e==='parties'){PJ.erreur='';PJ.defil=0;}
-  if(e==='villes'){VD.defil=-1;vlGlisse=null;}
+  if(e==='villes'){VD.defil=-1;VD.vit=0;VD.tv=0;vlGlisse=null;}
   if(e==='parrainage'){NET.parr=null;chargerParrainage();}
   if(e==='boutique'){BQ.attente='';BQ.anim=null;}
   if(e==='classement'){NET.cl.defil=0;if(NET.cl.periode==='concours'&&!enConcours())NET.cl.periode='jour';chargerClassement(NET.cl.periode);}
@@ -16367,7 +16370,9 @@ function rendreEcranVilles(){
   VD.hTot=l.length*(h+10)-10;
   if(!defile)VD.defil=0;
   else{if(VD.defil<0){VD.defil=0;for(kc=0;kc<l.length;kc++)if(cur&&l[kc].id===cur.id)VD.defil=kc*(h+10)-(vis-h)/2;}
-    VD.defil=Math.max(0,Math.min(VD.defil,Math.max(0,VD.hTot-vis)));y=y0-VD.defil;
+    var tvd=performance.now(),dtd=VD.tv?Math.min(50,tvd-VD.tv):0,mxd=Math.max(0,VD.hTot-vis);VD.tv=tvd;
+    if(VD.vit&&!vlGlisse){VD.defil+=VD.vit*dtd;VD.vit*=Math.pow(0.998,dtd);if(Math.abs(VD.vit)<0.03||VD.defil<=0||VD.defil>=mxd)VD.vit=0;}   /* élan : environ 500 unités par unité de vitesse */
+    VD.defil=Math.max(0,Math.min(VD.defil,mxd));y=y0-VD.defil;
     cx.save();cx.beginPath();cx.rect(0,y0-3,360,vis+3);cx.clip();}
   for(i=0;i<l.length;i++){(function(v,yc,no){
     if(defile&&(yc+h<y0||yc>BAS_DEFIL))return;
@@ -16595,7 +16600,7 @@ function chargerClassement(per){
 }
 var CL_Y0=118,CL_H=26,clGlisse=null,nivGlisse=null,pjGlisse=null,vlGlisse=null;
 /* 0.26.1 : écran CARTES qui défile (Dom, 28.11.2026 : « je veux voir la carte comme avant ») ; defil<0 : à l'ouverture, amener la carte choisie à l'écran */
-var VD={defil:-1,hTot:0};
+var VD={defil:-1,hTot:0,vit:0,tv:0};
 /* bas des listes qui défilent : au-dessus du trait du pied (slogan de la bande basse) ; rien ne se dessine ni ne se touche dessous */
 var BAS_DEFIL=588;
 /* la liste continue plus bas : fondu sur les dernières lignes et petite flèche */
@@ -18105,6 +18110,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.3-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.4-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
