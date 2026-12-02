@@ -2960,6 +2960,7 @@ LANGUES.fr={
 "cartes.bientot":"BIENTÔT",
 "cartes.bientotMsg":"{0} ouvre bientôt.",
 "cartes.prixDe":"{0} · {1} poletzes",
+"cartes.passer":"{0} pour passer",
 "ca.titre":"Ouvrir {0} ?",
 "ca.ligne":"Prix : {0} · Solde : {1}",
 "ca.reste":"Il te restera {0} poletzes.",
@@ -4233,6 +4234,7 @@ LANGUES.de={
 "cartes.bientot":"BALD",
 "cartes.bientotMsg":"{0} öffnet bald.",
 "cartes.prixDe":"{0} · {1} Poletzes",
+"cartes.passer":"{0} zum Weiterkommen",
 "ca.titre":"{0} öffnen?",
 "ca.ligne":"Preis: {0} · Guthaben: {1}",
 "ca.reste":"Dir bleiben {0} Poletzes.",
@@ -5507,6 +5509,7 @@ LANGUES.it={
 "cartes.bientot":"PRESTO",
 "cartes.bientotMsg":"{0} apre presto.",
 "cartes.prixDe":"{0} · {1} poletzes",
+"cartes.passer":"{0} per passare",
 "ca.titre":"Aprire {0}?",
 "ca.ligne":"Prezzo: {0} · Saldo: {1}",
 "ca.reste":"Ti resteranno {0} poletzes.",
@@ -6780,6 +6783,7 @@ LANGUES.es={
 "cartes.bientot":"PRONTO",
 "cartes.bientotMsg":"{0} abre pronto.",
 "cartes.prixDe":"{0} · {1} poletzes",
+"cartes.passer":"{0} para pasar",
 "ca.titre":"¿Abrir {0}?",
 "ca.ligne":"Precio: {0} · Saldo: {1}",
 "ca.reste":"Te quedarán {0} poletzes.",
@@ -8052,6 +8056,7 @@ LANGUES.en={
 "cartes.bientot":"SOON",
 "cartes.bientotMsg":"{0} opens soon.",
 "cartes.prixDe":"{0} · {1} poletzes",
+"cartes.passer":"{0} to pass",
 "ca.titre":"Open {0}?",
 "ca.ligne":"Price: {0} · Balance: {1}",
 "ca.reste":"You will have {0} poletzes left.",
@@ -8358,7 +8363,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.5-qa1';
+var VERSION='0.26.6-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -14182,9 +14187,9 @@ function chaineCartes(){
   l.sort(function(a,b){var x=typeof a.ordre==='number'?a.ordre:1e9,y=typeof b.ordre==='number'?b.ordre:1e9;return x-y||(a.id<b.id?-1:1);});
   if(d){for(i=0;i<l.length;i++){v=l[i];sv=null;for(j=0;j<d.cartes.length;j++)if(d.cartes[j].id===v.id)sv=d.cartes[j];
       o.push(sv?{id:v.id,prix:sv.prix||0,ouverte:sv.ouverte!==false,achat:sv.achat||null,avant:sv.avant||null,encours:d.encours===v.id}:{id:v.id,prix:v.prix||0,ouverte:true,achat:null,avant:null,encours:false});}}
-  else{while(f+1<l.length&&!(l[f+1].prix>0))f++;
-    for(i=0;i<l.length;i++){v=l[i];var ouv=i<=f||!(v.prix>0)||v.concours===true;
-      o.push({id:v.id,prix:v.prix||0,ouverte:ouv,achat:i===f+1?{sur:l[f].id,gagne:0,prix:v.prix,solde:0,achetable:false}:null,avant:!ouv&&i>f+1?l[i-1].id:null,encours:i===f});}}
+  else{while(f+1<l.length&&!(l[f].prix>0))f++;   /* 2.12.2026 (Dom) : le prix d'une carte est le coût pour la passer : il ouvre la suivante */
+    for(i=0;i<l.length;i++){v=l[i];var ouv=i<=f||!(l[i-1].prix>0)||v.concours===true;
+      o.push({id:v.id,prix:v.prix||0,ouverte:ouv,achat:i===f+1?{sur:l[f].id,gagne:0,prix:l[f].prix,solde:0,achetable:false}:null,avant:!ouv&&i>f+1?l[i-1].id:null,encours:i===f});}}
   for(i=0;i<o.length;i++){o[i].vers=null;if(o[i].encours)for(j=0;j<o.length;j++)if(o[j].achat&&o[j].achat.sur===o[i].id)o[i].vers={id:o[j].id,prix:o[j].achat.prix,gagne:o[j].achat.gagne};}
   return o;
 }
@@ -14231,6 +14236,7 @@ function villesJouables(){var l=NET.villes,o=[],i,num=false,qa=VERSION_QA&&!qaFe
    (en version d'essai elles se jouent, avec la même étiquette)
    1.12.2026 (Dom) : toute carte numérotée à l'état QA est annoncée « Bientôt » en production, sans réglage de plus (hors carte de concours) */
 function villesBientot(){var l=NET.villes,o=[],i;if(!l)return o;for(i=0;i<l.length;i++)if(l[i]&&typeof l[i].id==='string'&&(l[i].bientot===true||(l[i].etat==='qa'&&l[i].concours!==true))&&typeof l[i].ordre==='number')o.push(l[i]);return o;}
+function prixVilleJeu(id){var l=NET.villes||[],i;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id&&typeof l[i].prix==='number')return l[i].prix;return 0;}
 function ordreVilleJeu(id){var l=NET.villes||[],i;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id&&typeof l[i].ordre==='number')return l[i].ordre;return undefined;}
 function nomVilleJeu(id){var l=NET.villes||[],i,n;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===id){n=l[i].noms;return n&&typeof n==='object'&&(n[LANGUE]||n.fr)||id;}
   var d=SIM.villeDefaut?SIM.villeDefaut():null;n=d&&d.fiche&&d.fiche.id===id&&d.fiche.noms;return n&&(n[LANGUE]||n.fr)||id;}
@@ -16392,14 +16398,19 @@ function rendreEcranVilles(){
     if(CP.flash===v.id&&Date.now()-CP.flashT<700){cx.fillStyle='rgba(111,230,255,'+(0.35*(1-(Date.now()-CP.flashT)/700))+')';cx.fillRect(16,yc,328,h);}
     cx.restore();
     cx.strokeStyle=ferme&&!pret?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
+    /* 2.12.2026 (Dom) : le coût pour PASSER une carte se lit sur elle (« Fribourg c'est 987 ») : ouverte, verrouillée ou à venir.
+       La carte en cours d'un joueur connecté garde son compteur gagné/coût (plus bas) ; le cadenas, s'il y en a un, reste à droite. */
+    var pxC=typeof v.prix==='number'?v.prix:prixVilleJeu(v.id);
+    if(pxC>0&&l.length>1&&!(ci&&ci.vers&&connecte())){var tpx=T('cartes.passer',fmtNb(pxC)),wpx,xd=ferme&&!pret?304:336;cx.font=police(12,1);wpx=cx.measureText(tpx).width+30;
+      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,xd-wpx,yc+8,wpx,20,10);cx.fill();icoPz(xd-wpx+12,yc+18,5);tn(tpx,xd-6,yc+18.6,12,C.creme,'right',1);}
     if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
       if(!pret){cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
         cx.fillStyle=C.creme;cx.beginPath();rrect(cx,313,yc+20,14,11,2.5);cx.fill();cx.fillStyle=C.encre;cx.beginPath();cx.arc(320,yc+25.5,1.7,0,PI2);cx.fill();}
       if(h<110){   /* carte basse (beaucoup de cartes) : une ligne de consigne, le compteur à droite du nom, le bouton à droite */
-        var yl=yc+h*0.36,yr=yc+h-19,prd=function(){if(!(ci.prix>0))return;var tp=fmtNb(ci.prix),wp;cx.font=police(12,1);wp=cx.measureText(tp).width;icoPz(322-wp,yr-0.6,5);tn(tp,330,yr,12,C.creme,'right',1);};   /* Dom, 1.12.2026 : le prix sur toutes les cartes verrouillées */
-        if(!connecte()){ttFit(T('cartes.cnx'),180,yl,12.5,300,C.creme,'center',0,true);prd();}
-        else if(ci.avant){ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,yl,12.5,300,C.creme,'center',0,true);prd();}
+        var yl=yc+h*0.36,yr=yc+h-19;
+        if(!connecte())ttFit(T('cartes.cnx'),180,yl,12.5,300,C.creme,'center',0,true);
+        else if(ci.avant)ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,yl,12.5,300,C.creme,'center',0,true);
         else if(ac&&ac.gagne<ac.prix){ttFit(T('cartes.gagne',fmtNb(ac.prix),nomVilleJeu(ac.sur)),180,yl,12.5,300,C.creme,'center',0,true);ttFit(T('cartes.gagnes',fmtNb(ac.gagne),fmtNb(ac.prix)),330,yr,12,130,C.cyan,'right',2,true);}
         else if(ac&&!pret){ttFit(T('cartes.manque',fmtNb(ac.solde),fmtNb(ac.prix-ac.solde)),180,yl,12,300,C.or,'center',2,true);ttFit(T('cartes.gagnesOk',fmtNb(ac.prix)),330,yr,12,130,C.vert,'right',2,true);}
         else if(pret){var yb2=yc+(h-36)/2,pu2=0.5+0.5*Math.sin(Date.now()/320);
@@ -16407,8 +16418,8 @@ function rendreEcranVilles(){
           cx.strokeStyle='rgba(255,210,63,'+(0.35+0.55*pu2)+')';cx.lineWidth=2;cx.beginPath();rrect(cx,182,yb2-4,154,50,15);cx.stroke();}
         cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,pret?148:200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
       var ym=yc+h*0.38;
-      if(!connecte()){ttFit(T('cartes.cnx'),180,ym,14,300,C.creme,'center',0,true);if(ci.prix>0)ttFit(T('cartes.prixDe',nom,fmtNb(ci.prix)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
-      else if(ci.avant){ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,ym,14,300,C.creme,'center',0,true);if(ci.prix>0)ttFit(T('cartes.prixDe',nom,fmtNb(ci.prix)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}   /* Dom, 1.12.2026 : le prix s'affiche sur toutes les cartes verrouillées (plus de suspense) */
+      if(!connecte()){ttFit(T('cartes.cnx'),180,ym,14,300,C.creme,'center',0,true);if(ci.achat)ttFit(T('cartes.gagne',fmtNb(ci.achat.prix),nomVilleJeu(ci.achat.sur)),180,ym+19,11.5,300,'rgba(246,241,231,0.85)','center',2,true);}
+      else if(ci.avant)ttFit(T('cartes.avant',nomVilleJeu(ci.avant)),180,ym,14,300,C.creme,'center',0,true);
       else if(ac&&ac.gagne<ac.prix){ttFit(T('cartes.gagne',fmtNb(ac.prix),nomVilleJeu(ac.sur)),180,ym,14,300,C.creme,'center',0,true);
         cx.fillStyle='rgba(246,241,231,0.15)';cx.beginPath();rrect(cx,80,ym+12,200,6,3);cx.fill();
         if(ac.gagne>0){cx.fillStyle=C.cyan;cx.beginPath();rrect(cx,80,ym+12,Math.max(6,200*Math.min(1,ac.gagne/ac.prix)),6,3);cx.fill();}
@@ -16422,10 +16433,7 @@ function rendreEcranVilles(){
         ttFit(T('cartes.solde',fmtNb(ac.solde)),180,yb+60,11.5,300,C.creme,'center',2,true);}
       cx.globalAlpha=pret?1:0.7;ttFit(nom.toUpperCase(),30,yc+h-20,20,200,C.creme,'left',0,true);cx.globalAlpha=1;return;}
     if(v.aVenir||BTI[v.id]){var tb=T('cartes.bientot'),wb;cx.font=police(12,1);wb=cx.measureText(tb).width+22;
-      if(v.aVenir){ttFit(tb,180,yc+h*(v.prix>0?0.38:0.44),24,300,C.or,'center',0,true);
-        /* 2.12.2026 (Dom) : les poletzes à gagner pour l'ouvrir se lisent déjà sur la carte à venir (sur la carte d'avant, dans l'ordre des numéros) */
-        if(v.prix>0&&h>=110){var pv=no>=2?l[no-2]:null;ttFit(pv?T('cartes.gagne',fmtNb(v.prix),nomVilleJeu(pv.id)):T('cartes.prixDe',nom,fmtNb(v.prix)),180,yc+h*0.38+26,12.5,300,C.creme,'center',2,true);}
-        cx.globalAlpha=0.8;ttFit(nom.toUpperCase(),30,yc+h-20,20,300,C.creme,'left',0,true);cx.globalAlpha=1;return;}
+      if(v.aVenir){ttFit(tb,180,yc+h*0.44,24,300,C.or,'center',0,true);cx.globalAlpha=0.8;ttFit(nom.toUpperCase(),30,yc+h-20,20,300,C.creme,'left',0,true);cx.globalAlpha=1;return;}
       cx.fillStyle=C.or;cx.beginPath();rrect(cx,num?54:24,yc+9,wb,22,11);cx.fill();tn(tb,(num?54:24)+wb/2,yc+20.6,12,C.encre,'center',1);}
     /* carte en cours : poletzes gagnées ici vers le prix de la suivante (bord doré une fois le prix atteint) */
     if(ci&&ci.vers&&connecte()){var tc=fmtNb(Math.min(ci.vers.gagne,ci.vers.prix))+'/'+fmtNb(ci.vers.prix),wc,okv=ci.vers.gagne>=ci.vers.prix;cx.font=police(12,1);wc=cx.measureText(tc).width+30;
@@ -18113,6 +18121,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.5-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.6-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
