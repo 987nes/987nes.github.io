@@ -8363,7 +8363,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.7-qa3';
+var VERSION='0.26.7-qa4';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -15480,6 +15480,12 @@ function lienTg(q){var d=NIV.d,c=d&&d.conditions&&d.conditions[q],r=reglesNiv(),
 function seuilNiv(p){var d=NIV.d,s=(d&&d.seuils)||(reglesNiv()&&reglesNiv().seuils)||{};return typeof s[p]==='number'?s[p]:(p==='banneret'?9870000:987000);}
 function etatOk(e){return e==='ok'||e==='suppose';}
 function condNiv(q){var d=NIV.d,c=d&&d.conditions?d.conditions[q]:null;return c&&typeof c==='object'?c:{etat:'inconnu'};}
+/* 4.12.2026 (Dom : « on peut changer les règles ? il faudrait des settings dans admin ») : le groupe, le canal et le compte X
+   peuvent être levés dans la console. Le serveur l'annonce (regles.niveaux.requis, conditions.<q>.requis) ; sans annonce : exigée.
+   Une condition levée n'est plus une étape : elle n'est ni comptée ni affichée. */
+function requisNiv(q){var c=condNiv(q),r=reglesNiv(),g=r&&r.requis;if(c.requis===false||c.requis===true)return c.requis;return!(g&&typeof g==='object'&&g[q]===false);}
+function etapesReq(){var L=[0];if(requisNiv('groupe'))L.push(1);if(requisNiv('canal'))L.push(2);if(requisNiv('x'))L.push(3);return L;}
+function recapNiv(){var p=T('niv.dzodzetRecap',compteX()).split(', '),R=etapesReq();return p.length===4?R.map(function(i){return p[i];}).join(', '):p.join(', ');}
 /* les quatre conditions de Dzodzet : faite ? */
 function etapesNiv(){
   var co=connecte(),x=condNiv('x');
@@ -15949,16 +15955,16 @@ function actionXOfficiel(y,mesure){
 }
 /* carte « Devenir Dzodzet » (ou « Redevenir ») : les quatre étapes, une seule action mise en avant */
 function carteEtapesNiv(y,mesure,o){
-  var e=etapesNiv(),fait=0,i,act=-1,h=10,x=condNiv('x'),cX=compteX(),co=connecte();
-  for(i=0;i<4;i++){if(e[i])fait++;else if(act<0)act=i;}
+  var e=etapesNiv(),fait=0,i,act=-1,h=10,x=condNiv('x'),cX=compteX(),co=connecte(),R=etapesReq(),k;
+  for(k=0;k<R.length;k++){i=R[k];if(e[i])fait++;else if(act<0)act=i;}
   tt(o.redevenir?T('niv.redevenir'):T('niv.devenir'),24,y+h+10,15,C.cyan,'left',0);
-  ttFit(fait+'/4',336,y+h+10,11.5,40,C.creme,'right',2,false);h+=24;
+  ttFit(fait+'/'+R.length,336,y+h+10,11.5,40,C.creme,'right',2,false);h+=24;
   if(!o.redevenir){ttFit(T('niv.sousMembre',essaisNiveau('dzodzet')),24,y+h+6,12,312,COUL_NIV.texte,'left',2,false);h+=18;}
   var xo=xOfficiel(),L=[[T('niv.e1'),T('niv.e1ok')],[T('niv.e2'),T('niv.e2ok')],[T('niv.e3'),T('niv.e3ok')],[xo||x.relie&&!x.aReconnecter?T('niv.e4suivre',cX):T('niv.e4',cX),T('niv.e4ok',cX)]];
-  for(i=0;i<4;i++){
+  for(k=0;k<R.length;k++){i=R[k];
     var et=e[i]?'fait':(i===act?(o.redevenir?'perdu':'actif'):'avenir'),
       sous=i===3&&et!=='fait'&&(xo?(xDeclare()&&!XO.edit?T('niv.xTonCompte',xDeclare()):null):(x.relie&&x.compte&&!x.aReconnecter?T('niv.e4relie',String(x.compte)):null));
-    h+=ligneNiv(y+h,{puce:true,n:et==='perdu'?'!':i+1,etat:et,texte:e[i]?L[i][1]:L[i][0],sous:sous},i>0&&!(i===act+1&&act>=0));
+    h+=ligneNiv(y+h,{puce:true,n:et==='perdu'?'!':k+1,etat:et,texte:e[i]?L[i][1]:L[i][0],sous:sous},k>0&&R[k-1]!==act);
     if(i!==act)continue;
     if(i===0)h+=actionNiv(y+h,'telegram',['nivCnx',T('cnx.bouton'),3,function(){allerEcran('connexion');}],null,mesure);
     else if(i===1)h+=actionNiv(y+h,'groupe',['nivGroupe',T('niv.e2b'),3,function(){rejoindreTg('groupe');}],T('niv.aide'),mesure);
@@ -16072,7 +16078,7 @@ function perduNiv(){
   var d=NIV.d;if(!d||!connecte())return'';
   var m=memNiv(),avant=d.maintenu===true||(d.niveau==='touriste'&&m&&NET.joueur&&m.id===NET.joueur.id&&m.n&&m.n!=='touriste'&&joursEntre(String(m.j||JOUR),JOUR)<=7);
   if(!avant)return'';
-  if(!etatOk(condNiv('groupe').etat))return'groupe';if(!etatOk(condNiv('canal').etat))return'canal';if(!etatOk(condNiv('x').etat))return'x';
+  if(requisNiv('groupe')&&!etatOk(condNiv('groupe').etat))return'groupe';if(requisNiv('canal')&&!etatOk(condNiv('canal').etat))return'canal';if(requisNiv('x')&&!etatOk(condNiv('x').etat))return'x';
   return'';
 }
 function rendreNiveau(){
@@ -16082,8 +16088,8 @@ function rendreNiveau(){
   if(connecte()&&!NIV.d&&!NIV.enVol&&Date.now()-NIV.essaiT>5000)chargerNiveau();
   if(connecte()&&!d){entete(T('niv.titre'));ttFit(T('niv.chargement'),180,y0+140,13,300,C.cyan,'center',2,true);pointsAttente(168,y0+166,C.cyan);return;}
   var n=d?d.niveau:'touriste',ess=d&&d.essais||{},bonus=d&&d.bonusNom&&etatOk(d.bonusNom.etat)&&n!=='touriste'?(ess.nom||1):0,perdu=perduNiv(),
-    memb=n!=='touriste',e=etapesNiv(),fait=0,i;
-  for(i=0;i<4;i++)if(e[i])fait++;
+    memb=n!=='touriste',e=etapesNiv(),fait=0,i,RQ=etapesReq(),nR=RQ.length;
+  for(i=0;i<nR;i++)if(e[RQ[i]])fait++;
   NIV.defil=Math.max(0,Math.min(NIV.defil,Math.max(0,NIV.hTot-(BAS_DEFIL-2-y0))));
   y=y0-NIV.defil;
   cx.save();cx.beginPath();cx.rect(0,0,360,BAS_DEFIL);cx.clip();
@@ -16096,7 +16102,7 @@ function rendreNiveau(){
   else{
     var t1,t2;
     if(memb){t1=T('niv.tuEs',nomNiveau(n));var b=(ess.base||essaisNiveau('dzodzet'))+(ess.detenteur||0);t2=bonus?T('niv.sousBonus',b,bonus,Math.min(reglesNiv().max||9,b+bonus)):T('niv.sousMembre',b);}
-    else if(fait>0&&fait<4){t1=4-fait===1?T('niv.plusQue1'):T('niv.plusQue',4-fait);t2=T('niv.pourPasser',essaisNiveau('dzodzet'));}
+    else if(fait>0&&fait<nR){t1=nR-fait===1?T('niv.plusQue1'):T('niv.plusQue',nR-fait);t2=T('niv.pourPasser',essaisNiveau('dzodzet'));}
     else{t1=T('niv.tuEs',nomNiveau('touriste'));t2=T('niv.sousTouriste',essaisNiveau('touriste'));}
     ttFit(t1,180,y+10,20,320,C.or,'center',0,true);ttFit(t2,180,y+34,12.5,330,COUL_NIV.texte,'center',2,false);y+=54;}
   /* 0.13 : vies illimitées en cours : une ligne discrète */
@@ -16110,7 +16116,7 @@ function rendreNiveau(){
     if(reglesNiv().bonusNom&&!(reglesNiv().x&&reglesNiv().x.api===false))y=carteNiv(y,'or',carteBonusNiv);
     if(!STORE)y=carteNiv(y,'cyan',carteDetenteurNiv);
     if(!STORE&&d.wallet&&d.wallet.relie)y=carteNiv(y,'calme',carteGestionWalletNiv);
-    if(!perdu)y=carteNiv(y,'calme',function(yy,m){return 4+ligneNiv(yy+4,{puce:true,etat:'fait',texte:'Dzodzet',sous:T('niv.dzodzetRecap',compteX())})+4;});
+    if(!perdu)y=carteNiv(y,'calme',function(yy,m){return 4+ligneNiv(yy+4,{puce:true,etat:'fait',texte:'Dzodzet',sous:recapNiv()})+4;});
   }else if(!STORE)y=carteNiv(y,'calme',carteDetCalmeNiv);
   y=carteNiv(y,'calme',carteMesPartiesNiv);
   NIV.hTot=y-(y0-NIV.defil)+8;
@@ -17190,7 +17196,7 @@ window.__dzo={
     essaisRestants:essaisRestants(),essaisMax:essaisMax(),compteEssais:texteProchainsEssais(),fidelite:fidelite(),vieBonusPartie:!!(partieSrv&&partieSrv.vieBonus),
     /* 0.11 : boosts sans code (état X, attentes, dernier texte de post), langue de l'adresse */
     /* 0.12 : niveau du jour, revérification en cours, feuille du wallet, Touriste (compteur local) */
-    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille),qr:NIV.feuille.qr?NIV.feuille.qrUrl:'',qrFin:NIV.feuille.qrFin||0}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
+    niv:{actifs:niveauxActifs(),niveau:niveauDuJour(),touriste:touriste(),d:NIV.d,verif:NIV.verif?{quoi:NIV.verif.quoi,etat:NIV.verif.etat,err:NIV.verif.err||''}:null,attente:NIV.attente?NIV.attente.quoi:'',feuille:NIV.feuille?{etat:NIV.feuille.etat,msg:NIV.feuille.msg||'',message:NIV.feuille.defi?NIV.feuille.defi.message:'',lien:NIV.dernierLienWallet||'',via:NIV.feuille.via||'',aide:aideAppVisible(NIV.feuille),qr:NIV.feuille.qr?NIV.feuille.qrUrl:'',qrFin:NIV.feuille.qrFin||0}:null,defil:NIV.defil,hTot:NIV.hTot,essaiTouriste:essaiTouriste,etapes:etapesReq(),recap:recapNiv(),walletPerdu:NIV.walletPerdu||'',xo:{officiel:xOfficiel(),sousEtat:xSousEtat(),compte:xDeclare(),msg:msgBX(XO.msg),edit:XO.edit,perdu:xPerdu()}},
     signer:WSIGNE?{etat:WSIGNE.etat,msg:WSIGNE.msg,message:WSIGNE.message,court:WSIGNE.court,compte:WSIGNE.compte||null,copie:WSIGNE.copie,bitget:dansBitget(),lienApp:WSIGNE.lienApp||'',ordi:surOrdinateur(),wallet:(function(){var f=fournisseurWallet();return f?f.nom:"";})()}:null,
     bx:{v2:boostsV2(),api:xApi(),x:BX.x,parrain:BX.parrain,charge:BX.charge,xVerif:BX.xVerif?BX.xVerif.etat:'',xMsg:msgBX(BX.xMsg),xFerme:BX.xFerme,tg:BX.tg?BX.tg.etat:'',tgMsg:msgBX(BX.tgMsg),coller:BX.coller,post:BX.dernierPost,tgLien:BX.dernierTg||'',lienSimule:BX.dernierLien,manif:MANIF.ids?MANIF.ids.length:0,xc:!!XRETOUR.jeton},langUrl:LANG_URL};},
   /* 0.11 : texte d'un post tel que le jeu le compose (cible : boost, fin, parr) */
@@ -18156,6 +18162,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.7-qa3 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.7-qa4 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
