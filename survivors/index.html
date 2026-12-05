@@ -8383,7 +8383,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.9-proto';
+var VERSION='1.0.0-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -11934,25 +11934,35 @@ function hudPari(y){
 function hudTournee(y){
   var T0=SIM.TOUR,k,w,val='  ×'+(T0.base+T0.coef*S.elan).toFixed(1).replace('.',LANGUE==='en'?'.':',');
   /* 46.143 : sans élan, la barre verte du haut suffit : la pastille ne s'affiche qu'avec au moins un cran */
-  if(S.elan<=0||hudLignes>=3)return y;
-  var dl=T0.delai*(S.M&&S.M.tk||1);hudLignes++;
-  pastille(352,y,T('tour.hud',S.elan,T0.max,Math.ceil((dl-S.elanT)/60))+val,COUL_TOUR);
-  k=1-S.elanT/dl;w=70;cx.fillStyle='rgba(13,9,20,0.8)';cx.fillRect(352-w,y+16,w,3);cx.fillStyle=k<0.2?C.danger:COUL_TOUR;cx.fillRect(352-w,y+16,w*k,3);
-  return y+23;
+  if(S.elan<=0)return y;
+  var dl=T0.delai*(S.M&&S.M.tk||1);k=1-S.elanT/dl;
+  /* forme courte, sans les secondes (la jauge les montre), quand la longue ne tient pas sur la ligne */
+  w=T('tour.hud',S.elan,T0.max,Math.ceil((dl-S.elanT)/60));
+  hudFile.push({s:w+val,court:w.split(' · ')[0]+val,coul:COUL_TOUR,k:k,jauge:k<0.2?C.danger:COUL_TOUR});
+  return y;
 }
-var hudLignes=0,hudYDroite=0;
+var hudLignes=0,hudYDroite=0,hudFile=[];
 /* 0.19.2 : en ville, la carte de poche commence à y 118 : la colonne s'arrête au-dessus d'elle */
 function hudCarte(){return typeof MW!=='undefined'&&MW&&MW.reel&&typeof vlCarteBoite==='function'?vlCarteBoite(false):null;}
-function pastilleCol(y,s,coul){var B=hudCarte();if(hudLignes>=3||(B&&y+18>B.y-4))return y;hudLignes++;pastille(352,y,s,coul);return y+20;}
-/* pastille avec une petite icône à gauche du texte (effet d'un trésor en cours, bricelets) et, si k >= 0, une jauge qui se vide */
-function pastilleIco(y,ico,s,coul,k){
-  if(hudLignes>=3)return y;hudLignes++;
-  cx.font=police(11,0);var w=cx.measureText(s).width+32;
-  cx.fillStyle='rgba(13,9,20,0.8)';cx.beginPath();rrect(cx,352-w,y,w,18,9);cx.fill();cx.strokeStyle=coul;cx.lineWidth=1;cx.stroke();
-  cx.drawImage(ico.c,352-w+3,y+1,16,16);tn(s,352-w+22+(w-28)/2,y+9.4,11,C.creme,'center',0);
-  if(k>=0){cx.fillStyle=coul;cx.fillRect(352-w+8,y+15.5,(w-16)*Math.max(0,Math.min(1,k)),1.5);}
-  return y+21;
+/* 5.12.2026 (Dom : « carte encore masquée par des textes… max 2 lignes, 2 ou plus de texte par ligne ») : les pastilles ne
+   se dessinent plus une par ligne : elles sont mises en file (ordre d'urgence), puis hudPoser les range de droite à gauche
+   sur deux lignes au plus, à droite des cases d'armes et de passifs, et jamais sur la carte de poche. */
+function pastilleCol(y,s,coul){hudFile.push({s:s,coul:coul});return y;}
+function hudPoser(y){
+  var B=hudCarte(),xg=S.nA*30+10,x=352,l=0,n=0,bas=y,i,p,w,h,x0,lg=function(t){return cx.measureText(t).width+(p.ico?32:14);};
+  for(i=0;i<hudFile.length;i++){p=hudFile[i];cx.font=police(11,0);w=lg(p.s);h=p.ico?18:16;
+    if(x-w<xg&&p.court&&x-lg(p.court)>=xg){p.s=p.court;w=lg(p.s);}
+    if(x-w<xg&&x<352){l++;x=352;y+=20;xg=Math.max(S.nA,S.nPa)*30+10;if(p.court&&x-w<xg){p.s=p.court;w=lg(p.s);}}
+    if(l>=2||(B&&y+18>B.y-4))break;
+    x0=x-w;cx.fillStyle='rgba(13,9,20,0.8)';cx.beginPath();rrect(cx,x0,y,w,h,h/2);cx.fill();cx.strokeStyle=p.coul;cx.lineWidth=1;cx.stroke();
+    if(p.ico){cx.drawImage(p.ico.c,x0+3,y+1,16,16);tn(p.s,x0+22+(w-28)/2,y+9.4,11,C.creme,'center',0);}
+    else tn(p.s,x0+w/2,y+8.6,11,p.coul,'center',0);
+    if(p.k>=0){cx.fillStyle=p.jauge||p.coul;cx.fillRect(x0+8,y+h-2.5,(w-16)*Math.max(0,Math.min(1,p.k)),1.5);}
+    x=x0-4;n++;bas=y+21;hudLignes=l+1;}
+  hudFile.length=0;if(!n)hudLignes=0;return bas;
 }
+/* pastille avec une petite icône à gauche du texte (effet d'un trésor en cours, bricelets) et, si k >= 0, une jauge qui se vide */
+function pastilleIco(y,ico,s,coul,k){hudFile.push({s:s,coul:coul,ico:ico,k:k});return y;}
 function hudEffets(y){
   var i,TR;
   for(i=0;i<TRESORS.length;i++)if(S.fx[i]>0){TR=TRESORS[i];y=pastilleIco(y,SPR.tresors[i],T('secondes',fr((Math.ceil(S.fx[i]/6)/10).toFixed(1))),RENDU_TRESOR[TR.cle].coul,S.fx[i]/TR.duree);}
@@ -12864,17 +12874,17 @@ function rendreHUD(dt){
   ttFit(T('niv',S.niveau),352,hy+60,13,70,C.cyan,'right',0,true);
   /* 46.143 : colonne de droite : une ligne de 20 px par information, trois au plus, dans l'ordre d'urgence :
      effets en cours (trésors, bricelets), multiplicateurs, paris, élan de la tournée (seulement s'il y en a) */
-  y=hy+74;m=S.mult+S.bonusSC;hudLignes=0;
+  y=hy+74;m=S.mult+S.bonusSC;hudLignes=0;hudFile.length=0;
   y=hudEffets(y);
   if(m>1.001)y=pastilleCol(y,T(S.bonusSC>0?'sansCoupX':'scoreX',fr(Math.round(m*10)/10)),C.cyan);
   if(S.xpMult>1)y=pastilleCol(y,T('xpX',S.xpMult),C.or);
   y=hudPari(y);   /* 0.11 : multiplicateur des paris, bise en cours */
-  y=hudTournee(y);hudYDroite=y;   /* 0.16 : élan de la tournée */
+  y=hudTournee(y);   /* 0.16 : élan de la tournée */
+  if(!REVOIR){if(echauffement)pastilleCol(y,T('echauffement.maj'),C.vert);else if(!classee)pastilleCol(y,T('entrainement.maj'),'rgba(246,241,231,0.85)');}
+  if(BOT)pastilleCol(y,T('robotX',VITESSE),'#8E6BFF');
+  y=hudPoser(y);hudYDroite=y;
   if(REVOIR){pastille(352,y,T('revoir.maj'),C.cyan);y+=19;
     var rv=REVOIR;bouton('rvVit',300,y+2,52,24,'×'+rv.vit,3,function(){rv.vit=rv.vit>=4?1:rv.vit*2;},null,12);y+=30;}
-  else if(echauffement){pastille(352,y,T('echauffement.maj'),C.vert);y+=19;}
-  else if(!classee){pastille(352,y,T('entrainement.maj'),'rgba(246,241,231,0.85)');y+=19;}
-  if(BOT){pastille(352,y,T('robotX',VITESSE),'#8E6BFF');}
   /* build */
   for(i=0;i<S.nA;i++){a=S.armes[i];caseBuild(8+i*30,hy+76,SPR.icoArme[a.id],a.evo?'★':''+a.niv,a.evo?C.or:(a.duo?C.cyan:C.creme),a.id===A_CAQ&&!a.actif);}
   hudMenu(hy);
@@ -13634,8 +13644,7 @@ function rendreTitre(){
   barreNavTitre(sec.indexOf(bNiv)>=0);
   /* barre du haut : classement du jour, profil, réglages */
   barreCompte();
-  /* bêta : petite pastille à gauche du logo, sous la plaque (touchée : panneau bêta) ;
-     l'avant-première (avant le jour 1 du jeu) passe juste dessous tant qu'elle dure */
+  /* version : petite pastille à gauche du logo, sous la plaque (plus de mention ni de panneau bêta depuis la V1) */
   var hBeta=etiquetteBeta(8,SAFE_H+46);
   /* étiquette « Avant-première » retirée (0.12.1) : le bandeau bêta suffit */
   if(!DZO.pret&&DZO_TENTE)tn(T('titre.secours'),180,400,10,'rgba(246,241,231,0.5)','center',2);
@@ -13669,10 +13678,10 @@ function barreNavTitre(nivEnOr){
     icoTitre(o[1],x+w/2,y+10,9.5,enf||o[4]?C.or:C.creme);
     ttFit(o[2],x+w/2,y+28,9.5,w-8,enf||o[4]?C.or:'rgba(246,241,231,0.82)','center',0,false);}
 }
-/* la petite étiquette « BÊTA » du titre (touchée : panneau bêta), à la place de la pastille de deux lignes */
+/* la petite étiquette de version du titre ; depuis la V1 (1.0.0) elle ne dit plus « BÊTA » et n'ouvre plus le panneau bêta */
 function etiquetteBeta(x,y){
-  var c=versionEcran(),w,enf;cx.font=police(9,2);w=Math.ceil(cx.measureText(c).width)+12;enf=zone('tbeta',x-4,y-6,w+8,28,ouvrirBeta);
-  cx.fillStyle=enf?'rgba(46,33,70,0.92)':'rgba(13,9,20,0.7)';cx.beginPath();rrect(cx,x,y,w,16,8);cx.fill();tn(c,x+w/2,y+8.5,9,C.or,'center',2);return 16;
+  var c=versionEcran(),w;cx.font=police(9,2);w=Math.ceil(cx.measureText(c).width)+12;
+  cx.fillStyle='rgba(13,9,20,0.7)';cx.beginPath();rrect(cx,x,y,w,16,8);cx.fill();tn(c,x+w/2,y+8.5,9,C.or,'center',2);return 16;
 }
 /* la ligne d'état du titre, sur une plaque sombre : essais (pastilles) et série, ou le compte à rebours, ou la connexion */
 function ligneEtatTitre(yc,epuise,tpe,restants){
@@ -14174,8 +14183,8 @@ var PUBLIC=CFG.PUBLIC===true;
 var STORE=CFG.STORE===true||(function(){try{return/\bDZOStore\//.test(String(navigator.userAgent||''))||(hoteLocal()&&params.get('store')==='1');}catch(e){return false;}})();
 /* PUBLIC:true masque la mention « proto » à l'écran (la VERSION envoyée au serveur ne change pas) */
 function versionAffichee(){return PUBLIC?VERSION.replace(/-proto$/,''):VERSION;}
-/* version montrée au joueur, toujours suivie de « BÊTA » (le jeu se construit encore chaque jour) */
-function versionEcran(){return 'v'+versionAffichee()+' · '+T('beta.court');}
+/* version montrée au joueur ; la mention « BÊTA » est retirée depuis la V1 (1.0.0) */
+function versionEcran(){return 'v'+versionAffichee();}
 var DEV_ID=hoteLocal()&&params.get('dev')?(parseInt(params.get('dev'),10)||1001):0;
 var HORS_RANG=BOT||VITESSE>1||TAB_FORCE>=0;
 var NET={actif:!!API_URL&&typeof fetch==='function',etat:'',jeton:'',expire:0,mode:'',joueur:null,jour:null,regles:null,versions:null,modeGraine:'jour',horde:null,
@@ -17203,7 +17212,7 @@ function init(){
   verifierVersion();
   window.requestAnimationFrame(function(ts){tPrec=ts/1000;window.requestAnimationFrame(boucle);});
 }
-window.__dzo={/* essais (4.12.2026) : retour au titre après un score validé ; lecture et enregistrement du pseudo */finEssai:function(o){NET.fin=o;NET.pseudoDemande=false;ecran='fin';allerEcran('titre');return ecran;},profilEssai:function(p){if(p!==undefined){poserChamp('pseudo',p);sauverProfil();}return{pseudo:valeurChamp('pseudo'),msg:NET.profilMsg||'',aChoisir:pseudoAChoisir(),nom:NET.joueur?NET.joueur.pseudo:''};},
+window.__dzo={/* essai du HUD (5.12.2026) : force des champs de la partie en cours pour regarder les pastilles */hudEssai:function(o){for(var k in o){if(k==="fx"){for(var i in o.fx)S.fx[i]=o.fx[i];}else S[k]=o[k];}return{lignes:hudLignes,carte:hudCarte(),yDroite:hudYDroite};},/* essais (4.12.2026) : retour au titre après un score validé ; lecture et enregistrement du pseudo */finEssai:function(o){NET.fin=o;NET.pseudoDemande=false;ecran='fin';allerEcran('titre');return ecran;},profilEssai:function(p){if(p!==undefined){poserChamp('pseudo',p);sauverProfil();}return{pseudo:valeurChamp('pseudo'),msg:NET.profilMsg||'',aChoisir:pseudoAChoisir(),nom:NET.joueur?NET.joueur.pseudo:''};},
   version:VERSION,
   /* 46.185 : essais du QR de la feuille wallet (expirer le code, sonde, version du QR) */
   walletQr:function(x){var f=NIV.feuille;if(x==='expirer'&&f)f.qrFin=Date.now()-1;return{sonde:NIV.sonde>0,version:f&&f.qrN>0?(f.qrN-17)/4:0};},sim:SIM,atlas:function(){return{SPR:SPR,DZO:DZO,TUILES:TUILES};},
@@ -18075,7 +18084,7 @@ function vlSolDecor(vw,vh){
 }
 /* ---- carte de poche (coordonnées de colonne 360 × 640) ---- */
 var VL_CT=132,vlCarteGrande=false,vlZ=1,vlCu=0,vlCv=0,vlPtr=null;   /* vlZ : zoom de la grande carte (1, 2 ou 4), centrée sur vlCu, vlCv */
-function vlCarteBoite(g){var F=vlD(),T=g?344:VL_CT,H=T*(F.by1-F.by0)/(F.bx1-F.bx0);return{T:T,H:H,x:g?8:360-8-T,y:g?212:118};}
+function vlCarteBoite(g){var F=vlD(),T=g?344:VL_CT,H=T*(F.by1-F.by0)/(F.bx1-F.bx0);return{T:T,H:H,x:g?8:360-8-T,y:g?212:118+SAFE_H};}   /* 5.12.2026 : la carte de poche suit le haut de l'écran (encoche), comme le reste du HUD : deux lignes de pastilles tiennent toujours au-dessus */
 function vlCarteCuire(){
   var F=vlD(),T=2000,k=T/(F.bx1-F.bx0),c=toile(T,(F.by1-F.by0)*k),g=c.getContext('2d'),i,o;   /* 2 000 px : la grande carte se regarde jusqu'à ×4 */
   g.scale(k,k);g.translate(-F.bx0,-F.by0);

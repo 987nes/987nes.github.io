@@ -8383,7 +8383,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='0.26.9-qa1';
+var VERSION='1.0.0-qa2';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -13644,8 +13644,7 @@ function rendreTitre(){
   barreNavTitre(sec.indexOf(bNiv)>=0);
   /* barre du haut : classement du jour, profil, réglages */
   barreCompte();
-  /* bêta : petite pastille à gauche du logo, sous la plaque (touchée : panneau bêta) ;
-     l'avant-première (avant le jour 1 du jeu) passe juste dessous tant qu'elle dure */
+  /* version : petite pastille à gauche du logo, sous la plaque (plus de mention ni de panneau bêta depuis la V1) */
   var hBeta=etiquetteBeta(8,SAFE_H+46);
   /* étiquette « Avant-première » retirée (0.12.1) : le bandeau bêta suffit */
   if(!DZO.pret&&DZO_TENTE)tn(T('titre.secours'),180,400,10,'rgba(246,241,231,0.5)','center',2);
@@ -13679,10 +13678,10 @@ function barreNavTitre(nivEnOr){
     icoTitre(o[1],x+w/2,y+10,9.5,enf||o[4]?C.or:C.creme);
     ttFit(o[2],x+w/2,y+28,9.5,w-8,enf||o[4]?C.or:'rgba(246,241,231,0.82)','center',0,false);}
 }
-/* la petite étiquette « BÊTA » du titre (touchée : panneau bêta), à la place de la pastille de deux lignes */
+/* la petite étiquette de version du titre ; depuis la V1 (1.0.0) elle ne dit plus « BÊTA » et n'ouvre plus le panneau bêta */
 function etiquetteBeta(x,y){
-  var c=versionEcran(),w,enf;cx.font=police(9,2);w=Math.ceil(cx.measureText(c).width)+12;enf=zone('tbeta',x-4,y-6,w+8,28,ouvrirBeta);
-  cx.fillStyle=enf?'rgba(46,33,70,0.92)':'rgba(13,9,20,0.7)';cx.beginPath();rrect(cx,x,y,w,16,8);cx.fill();tn(c,x+w/2,y+8.5,9,C.or,'center',2);return 16;
+  var c=versionEcran(),w;cx.font=police(9,2);w=Math.ceil(cx.measureText(c).width)+12;
+  cx.fillStyle='rgba(13,9,20,0.7)';cx.beginPath();rrect(cx,x,y,w,16,8);cx.fill();tn(c,x+w/2,y+8.5,9,C.or,'center',2);return 16;
 }
 /* la ligne d'état du titre, sur une plaque sombre : essais (pastilles) et série, ou le compte à rebours, ou la connexion */
 function ligneEtatTitre(yc,epuise,tpe,restants){
@@ -14184,8 +14183,8 @@ var PUBLIC=CFG.PUBLIC===true;
 var STORE=CFG.STORE===true||(function(){try{return/\bDZOStore\//.test(String(navigator.userAgent||''))||(hoteLocal()&&params.get('store')==='1');}catch(e){return false;}})();
 /* PUBLIC:true masque la mention « proto » à l'écran (la VERSION envoyée au serveur ne change pas) */
 function versionAffichee(){return PUBLIC?VERSION.replace(/-proto$/,''):VERSION;}
-/* version montrée au joueur, toujours suivie de « BÊTA » (le jeu se construit encore chaque jour) */
-function versionEcran(){return 'v'+versionAffichee()+' · '+T('beta.court');}
+/* version montrée au joueur ; la mention « BÊTA » est retirée depuis la V1 (1.0.0) */
+function versionEcran(){return 'v'+versionAffichee();}
 var DEV_ID=hoteLocal()&&params.get('dev')?(parseInt(params.get('dev'),10)||1001):0;
 var HORS_RANG=BOT||VITESSE>1||TAB_FORCE>=0;
 var NET={actif:!!API_URL&&typeof fetch==='function',etat:'',jeton:'',expire:0,mode:'',joueur:null,jour:null,regles:null,versions:null,modeGraine:'jour',horde:null,
@@ -18214,6 +18213,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 0.26.9-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.0.0-qa2 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
