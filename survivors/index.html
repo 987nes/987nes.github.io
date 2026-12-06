@@ -2956,7 +2956,7 @@ LANGUES.fr={
 "cartes.reste":"Plus que {0}",
 "cartes.cnx":"Connecte-toi pour débloquer",
 "cartes.gagne":"Gagne {0} poletzes à {1}",
-"cartes.diff":"Difficulté {0}",
+"cartes.diff":"Difficulté",
 "cartes.gagnes":"{0}/{1} gagnés",
 "cartes.gagnesOk":"✓ {0} poletzes gagnés",
 "cartes.manque":"Ton solde : {0}. Il t'en manque {1}.",
@@ -4236,7 +4236,7 @@ LANGUES.de={
 "cartes.reste":"Noch {0}",
 "cartes.cnx":"Melde dich an zum Freischalten",
 "cartes.gagne":"Verdiene {0} Poletzes in {1}",
-"cartes.diff":"Schwierigkeit {0}",
+"cartes.diff":"Schwierigkeit",
 "cartes.gagnes":"{0}/{1} verdient",
 "cartes.gagnesOk":"✓ {0} Poletzes verdient",
 "cartes.manque":"Dein Guthaben: {0}. Dir fehlen {1}.",
@@ -5517,7 +5517,7 @@ LANGUES.it={
 "cartes.reste":"Ancora {0}",
 "cartes.cnx":"Accedi per sbloccare",
 "cartes.gagne":"Guadagna {0} poletzes a {1}",
-"cartes.diff":"Difficoltà {0}",
+"cartes.diff":"Difficoltà",
 "cartes.gagnes":"{0}/{1} guadagnati",
 "cartes.gagnesOk":"✓ {0} poletzes guadagnati",
 "cartes.manque":"Saldo: {0}. Te ne mancano {1}.",
@@ -6797,7 +6797,7 @@ LANGUES.es={
 "cartes.reste":"Faltan {0}",
 "cartes.cnx":"Conéctate para desbloquear",
 "cartes.gagne":"Gana {0} poletzes en {1}",
-"cartes.diff":"Dificultad {0}",
+"cartes.diff":"Dificultad",
 "cartes.gagnes":"{0}/{1} ganados",
 "cartes.gagnesOk":"✓ {0} poletzes ganados",
 "cartes.manque":"Tu saldo: {0}. Te faltan {1}.",
@@ -8076,7 +8076,7 @@ LANGUES.en={
 "cartes.reste":"{0} to go",
 "cartes.cnx":"Sign in to unlock",
 "cartes.gagne":"Earn {0} poletzes in {1}",
-"cartes.diff":"Difficulty {0}",
+"cartes.diff":"Difficulty",
 "cartes.gagnes":"{0}/{1} earned",
 "cartes.gagnesOk":"✓ {0} poletzes earned",
 "cartes.manque":"Your balance: {0}. You need {1} more.",
@@ -8396,7 +8396,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.2-proto';
+var VERSION='1.1.3-proto';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -14339,7 +14339,7 @@ function paquetVille(id,emp){
 }
 function appliquerVille(v,P){
   SIM.villeCourante(P,v.empreinte);VIL.id=v.id;MW_TITRE_J='';apercuCarte=null;
-  if(SAUV.ville!==v.id){SAUV.ville=v.id;sauver();}
+  if(SAUV.ville!==v.id&&!VIL.prov){SAUV.ville=v.id;sauver();}
   if(NET.cl)NET.cl.donnees=null;NET.pub={};
   majPastilleVille();
   if(ccLancerT){var frais=Date.now()-ccLancerT<20000;ccLancerT=0;if(frais&&ecran==='titre'&&v.id===villeConcours())demarrer(true);}
@@ -14351,7 +14351,7 @@ function majVilles(force){
   var l=villesJouables(),cur=villeAnnonce(),veut=SAUV.ville||(cur?cur.id:''),v=null,i;
   for(i=0;i<l.length;i++)if(l[i].id===veut)v=l[i];
   if(!v&&cur)for(i=0;i<l.length;i++)if(l[i].id===cur.id)v=l[i];
-  if(v&&carteVerrouillee(v.id)){var chn=chaineCartes(),co=null,jc;for(i=0;i<chn.length&&!co;i++)if(chn[i].ouverte)for(jc=0;jc<l.length;jc++)if(l[jc].id===chn[i].id)co=l[jc];if(co){v=co;SAUV.ville=co.id;sauver();}}
+  VIL.prov=false;if(v&&carteVerrouillee(v.id)){var chn=chaineCartes(),co=null,jc;for(i=0;i<chn.length&&!co;i++)if(chn[i].ouverte)for(jc=0;jc<l.length;jc++)if(l[jc].id===chn[i].id)co=l[jc];if(co){v=co;if(connecte()&&CP.d&&CP.joueur===NET.joueur.id){VIL.prov=false;SAUV.ville=co.id;sauver();}else VIL.prov=true;}}
   if(!v&&!cur&&l.length&&SIM.villeDefaut)v=l[0];
   majPastilleVille();
   if(!v||(cur&&cur.id===v.id&&cur.empreinte===v.empreinte))return;
@@ -14360,7 +14360,7 @@ function majVilles(force){
   paquetVille(v.id,v.empreinte).then(function(P){VIL.enVol='';if(ecran==='jeu'||ecran==='fin')return;appliquerVille(v,P);},
     function(){VIL.enVol='';VIL.echecT=Date.now();majPastilleVille();if(force)afficherMsg(T('ville.echec'),C.danger);});
 }
-function choisirVille(id){var l=villesJouables(),i;if(carteVerrouillee(id))return false;for(i=0;i<l.length;i++)if(l[i].id===id){SAUV.ville=id;sauver();VIL.echecT=0;majVilles(true);return true;}return false;}
+function choisirVille(id){var l=villesJouables(),i;if(carteVerrouillee(id))return false;for(i=0;i<l.length;i++)if(l[i].id===id){VIL.prov=false;SAUV.ville=id;sauver();VIL.echecT=0;majVilles(true);return true;}return false;}
 function villeSuivante(){var l=villesJouables(),cur=villeAnnonce(),i,k=-1;if(l.length<2||VIL.enVol)return;for(i=0;i<l.length;i++)if(cur&&l[i].id===cur.id)k=i;choisirVille(l[(k+1)%l.length].id);}
 /* pastille de l'écran titre : « Ville : Fribourg ▸ », un appui passe à la suivante ; cachée s'il n'y a pas le choix */
 function majPastilleVille(){
@@ -16510,13 +16510,18 @@ function rendreEcranVilles(){
     cx.strokeStyle=ferme&&!pret?'rgba(111,230,255,0.25)':(ici?C.or:'rgba(111,230,255,0.55)');cx.lineWidth=ici&&!ferme?3:1.5;cx.beginPath();rrect(cx,16,yc,328,h,14);cx.stroke();
     /* 2.12.2026 (Dom) : le coût pour PASSER une carte se lit sur elle (« Fribourg c'est 987 ») : ouverte, verrouillée ou à venir.
        La carte en cours d'un joueur connecté garde son compteur gagné/coût (plus bas) ; le cadenas, s'il y en a un, reste à droite. */
-    var pxC=typeof v.prix==='number'?v.prix:prixVilleJeu(v.id);
+    var pxC=typeof v.prix==='number'?v.prix:prixVilleJeu(v.id),xLib=336;   /* xLib : bord gauche de la pastille de droite (la difficulté ne la touche pas) */
     if(pxC>0&&l.length>1&&!(ci&&ci.vers&&connecte())){var tpx=T('cartes.passer',fmtNb(pxC)),wpx,xd=ferme&&!pret?304:336;cx.font=police(12,1);wpx=cx.measureText(tpx).width+30;
-      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,xd-wpx,yc+8,wpx,20,10);cx.fill();icoPz(xd-wpx+12,yc+18,5);tn(tpx,xd-6,yc+18.6,12,C.creme,'right',1);}
+      cx.fillStyle='rgba(13,9,20,0.78)';xLib=xd-wpx;cx.beginPath();rrect(cx,xd-wpx,yc+8,wpx,20,10);cx.fill();icoPz(xd-wpx+12,yc+18,5);tn(tpx,xd-6,yc+18.6,12,C.creme,'right',1);}
     /* 6.12.2026 (Dom) : difficulté de la carte, à côté de son numéro : « Difficulté 3 », sans parler du gain */
     var dfc=diffAnnonce(v.id);
-    if(!v.aVenir){var tdf=T('cartes.diff',dfc?dfc.n:1),wdf;cx.font=police(11.5,1);wdf=cx.measureText(tdf).width+18;
-      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,54,yc+10,wdf,20,10);cx.fill();tn(tdf,54+wdf/2,yc+20.6,11.5,C.creme,'center',1);}
+    if(!v.aVenir){var tdf=T('cartes.diff'),ndf=dfc?dfc.n:1,wtx,wdf,kd,pdf=11.5,dispo;
+      if(ci&&ci.vers&&connecte()){cx.font=police(12,1);xLib=336-(cx.measureText(fmtNb(ci.vers.prix)+'/'+fmtNb(ci.vers.prix)).width+30);}
+      dispo=xLib-5-54;   /* la place manque (prix long, cadenas, autre langue) : lettres plus petites, puis les points seuls */
+      cx.font=police(pdf,1);wtx=cx.measureText(tdf).width;if(wtx+62>dispo){pdf=10;cx.font=police(pdf,1);wtx=cx.measureText(tdf).width;}
+      if(wtx+62>dispo){tdf='';wtx=-7;}wdf=wtx+62;
+      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,54,yc+10,wdf,20,10);cx.fill();if(tdf)tn(tdf,63,yc+20.6,pdf,C.creme,'left',1);
+      for(kd=0;kd<5;kd++){cx.beginPath();cx.arc(63+wtx+10+kd*9,yc+20,3,0,PI2);if(kd<ndf){cx.fillStyle=C.danger;cx.fill();}else{cx.strokeStyle='rgba(246,241,231,0.5)';cx.lineWidth=1;cx.stroke();}}}
     if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
       if(!pret){cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
