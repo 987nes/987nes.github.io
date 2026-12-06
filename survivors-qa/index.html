@@ -394,7 +394,7 @@ function creer(graine,tab,ville){
   graine=graine>>>0;s.graine=graine;
   s.rApp=mulberry32(melange(graine,11));s.rCar=mulberry32(melange(graine,22));s.rBut=mulberry32(melange(graine,33));s.rCbt=mulberry32(melange(graine,44));
   s.n=0;s.fini=0;s.victoire=0;s.modal=0;s.tueur=-1;s.tueurV=0;s.xpTot=0;   /* 46.177 : XP ramassée au total (poletzes) */
-  s.decret=decretDe(graine);s.dec=DECRETS[s.decret];s.sur=new Int32Array(SURCHARGES.length);s.nEvo=0;s.ouv=0;s.sansCoup=0;s.bonusSC=0;s.degMult=1;s.dif=ville&&ville.reglages&&ville.reglages.diff?ville.reglages.diff.n:0;s.difE=s.dif&&ville.reglages.diff.e?1:0;s.vitDec=(s.dec.vitEnn||1)*(s.dif&&!s.difE?1+0.02*s.dif:1);s.dist=0;s.bFuiteT=0;
+  s.decret=decretDe(graine);s.dec=DECRETS[s.decret];s.sur=new Int32Array(SURCHARGES.length);s.nEvo=0;s.ouv=0;s.sansCoup=0;s.bonusSC=0;s.degMult=1;s.difN=ville&&ville.reglages&&ville.reglages.diff?ville.reglages.diff.n:0;s.dif=s.difN>=2?[2.5,4,5,6.5][s.difN-2]:0;s.difE=s.dif&&ville.reglages.diff.e?1:0;s.vitDec=(s.dec.vitEnn||1)*(s.dif&&!s.difE?1+0.02*s.dif:1);s.dist=0;s.bFuiteT=0;
   s.px=0;s.py=0;s.opx=0;s.opy=0;s.dx=1;s.dy=0;s.face=1;s.marche=0;s.jkx=0;s.jky=0;s.lx=0;s.ly=0;s.dir=0;
   s.pv=100;s.pvMax=100;s.inv=0;s.vit=120;s.regen=0;s.rayonRam=32;
   s.niveau=1;s.xp=0;s.xpSuiv=XPT[1];s.attente=0;s.relances=1;
@@ -8396,7 +8396,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.1-qa1';
+var VERSION='1.1.2-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -12628,7 +12628,7 @@ function villeReglee(P,e,b,df){
 function ecartAnnonce(){var c=villeAnnonce(),l=NET.villes||[],i;if(!c)return null;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===c.id)return ecartOk(l[i].ecart)?l[i].ecart:null;return null;}
 /* 6.12.2026 : difficulté annoncée pour la carte choisie ({n, e}) et gain en poletzes qui va avec (× 1 sans palier) */
 function diffAnnonce(id){var c=id?{id:id}:villeAnnonce(),l=NET.villes||[],i;if(!c)return null;for(i=0;i<l.length;i++)if(l[i]&&l[i].id===c.id)return SIM.diffValide(l[i].diff)?l[i].diff:null;return null;}
-var GAIN_DIFF=[1,1.05,1.1,1.2,1.3,1.5];
+var GAIN_DIFF=[1,1,1.1,1.2,1.3,1.5];
 function lancer(rang,graineForcee,o){
   audioInit();majJour();motifDuJour();
   /* première partie de l'appareil : échauffement hors classement, les essais restent intacts */
@@ -13934,7 +13934,7 @@ var finTampon=0;
 var PZ={detail:false};
 function modePz(){if(REVOIR||BOT||VITESSE>1||TAB_FORCE>=0)return'';if(partieSrv)return'srv';if(essaiTouriste&&NET.pzPoids)return'tour';return'';}
 function pzCalcul(p,nPas,etapes,xp,score){var d={temps:Math.round(p.temps*nPas/60/10),drapeaux:Math.round(p.drapeau*Math.max(0,etapes||0)),pieces:Math.round(p.pieces*Math.sqrt(Math.max(0,xp||0))),points:Math.round(p.points*Math.sqrt(Math.max(0,score||0)))};d.total=d.temps+d.drapeaux+d.pieces+d.points;return d;}
-function pzEstime(){var p=NET.pzPoids,d=p&&S?pzCalcul(p,S.n,S.etapes,S.xpTot,SIM.score(S)):null;if(d&&S.dif)d.total=Math.round(d.total*GAIN_DIFF[S.dif]);return d;}
+function pzEstime(){var p=NET.pzPoids,d=p&&S?pzCalcul(p,S.n,S.etapes,S.xpTot,SIM.score(S)):null;if(d&&S.difN)d.total=Math.round(d.total*GAIN_DIFF[S.difN]);return d;}
 function icoPz(x,y,r){var a=r*0.72;cx.beginPath();cx.moveTo(x,y-r);cx.lineTo(x+a,y);cx.lineTo(x,y+r);cx.lineTo(x-a,y);cx.closePath();cx.fillStyle='#6FE6FF';cx.fill();
   cx.beginPath();cx.moveTo(x,y-r);cx.lineTo(x-a,y);cx.lineTo(x,y);cx.closePath();cx.fillStyle='rgba(255,255,255,0.5)';cx.fill();
   cx.beginPath();cx.moveTo(x,y+r);cx.lineTo(x+a,y);cx.lineTo(x,y);cx.closePath();cx.fillStyle='rgba(13,9,20,0.3)';cx.fill();
@@ -16515,7 +16515,7 @@ function rendreEcranVilles(){
       cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,xd-wpx,yc+8,wpx,20,10);cx.fill();icoPz(xd-wpx+12,yc+18,5);tn(tpx,xd-6,yc+18.6,12,C.creme,'right',1);}
     /* 6.12.2026 (Dom) : difficulté de la carte, à côté de son numéro : « Difficulté 3 », sans parler du gain */
     var dfc=diffAnnonce(v.id);
-    if(dfc&&!v.aVenir){var tdf=T('cartes.diff',dfc.n),wdf;cx.font=police(11.5,1);wdf=cx.measureText(tdf).width+18;
+    if(!v.aVenir){var tdf=T('cartes.diff',dfc?dfc.n:1),wdf;cx.font=police(11.5,1);wdf=cx.measureText(tdf).width+18;
       cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,54,yc+10,wdf,20,10);cx.fill();tn(tdf,54+wdf/2,yc+20.6,11.5,C.creme,'center',1);}
     if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
@@ -18235,6 +18235,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.1-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.2-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
