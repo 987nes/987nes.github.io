@@ -2956,6 +2956,7 @@ LANGUES.fr={
 "cartes.reste":"Plus que {0}",
 "cartes.cnx":"Connecte-toi pour débloquer",
 "cartes.gagne":"Gagne {0} poletzes à {1}",
+"cartes.diff":"Difficulté {0}",
 "cartes.gagnes":"{0}/{1} gagnés",
 "cartes.gagnesOk":"✓ {0} poletzes gagnés",
 "cartes.manque":"Ton solde : {0}. Il t'en manque {1}.",
@@ -4235,6 +4236,7 @@ LANGUES.de={
 "cartes.reste":"Noch {0}",
 "cartes.cnx":"Melde dich an zum Freischalten",
 "cartes.gagne":"Verdiene {0} Poletzes in {1}",
+"cartes.diff":"Schwierigkeit {0}",
 "cartes.gagnes":"{0}/{1} verdient",
 "cartes.gagnesOk":"✓ {0} Poletzes verdient",
 "cartes.manque":"Dein Guthaben: {0}. Dir fehlen {1}.",
@@ -5515,6 +5517,7 @@ LANGUES.it={
 "cartes.reste":"Ancora {0}",
 "cartes.cnx":"Accedi per sbloccare",
 "cartes.gagne":"Guadagna {0} poletzes a {1}",
+"cartes.diff":"Difficoltà {0}",
 "cartes.gagnes":"{0}/{1} guadagnati",
 "cartes.gagnesOk":"✓ {0} poletzes guadagnati",
 "cartes.manque":"Saldo: {0}. Te ne mancano {1}.",
@@ -6794,6 +6797,7 @@ LANGUES.es={
 "cartes.reste":"Faltan {0}",
 "cartes.cnx":"Conéctate para desbloquear",
 "cartes.gagne":"Gana {0} poletzes en {1}",
+"cartes.diff":"Dificultad {0}",
 "cartes.gagnes":"{0}/{1} ganados",
 "cartes.gagnesOk":"✓ {0} poletzes ganados",
 "cartes.manque":"Tu saldo: {0}. Te faltan {1}.",
@@ -8072,6 +8076,7 @@ LANGUES.en={
 "cartes.reste":"{0} to go",
 "cartes.cnx":"Sign in to unlock",
 "cartes.gagne":"Earn {0} poletzes in {1}",
+"cartes.diff":"Difficulty {0}",
 "cartes.gagnes":"{0}/{1} earned",
 "cartes.gagnesOk":"✓ {0} poletzes earned",
 "cartes.manque":"Your balance: {0}. You need {1} more.",
@@ -8391,7 +8396,7 @@ SIM.LANGUES=LANGUES;
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-var VERSION='1.1.0-qa1';
+var VERSION='1.1.1-qa1';
 /* versions dont le bloc SIM est identique octet pour octet à celui-ci : leurs parties se revoient fidèlement */
 var SIM_IDENTIQUE={'0.7.0-proto':1,'0.7.1-proto':1,'0.7.2-proto':1,'0.7.3-proto':1,'0.8.0-proto':1};
 var URL_JEU=(function(){try{return String((window.DZO_CONFIG||{}).URL_JEU||'');}catch(e){return'';}})();
@@ -16508,12 +16513,10 @@ function rendreEcranVilles(){
     var pxC=typeof v.prix==='number'?v.prix:prixVilleJeu(v.id);
     if(pxC>0&&l.length>1&&!(ci&&ci.vers&&connecte())){var tpx=T('cartes.passer',fmtNb(pxC)),wpx,xd=ferme&&!pret?304:336;cx.font=police(12,1);wpx=cx.measureText(tpx).width+30;
       cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,xd-wpx,yc+8,wpx,20,10);cx.fill();icoPz(xd-wpx+12,yc+18,5);tn(tpx,xd-6,yc+18.6,12,C.creme,'right',1);}
-    /* 6.12.2026 (Dom) : difficulté de la carte, à côté de son numéro : cinq points (pleins jusqu'au palier) et le gain en poletzes */
+    /* 6.12.2026 (Dom) : difficulté de la carte, à côté de son numéro : « Difficulté 3 », sans parler du gain */
     var dfc=diffAnnonce(v.id);
-    if(dfc&&!v.aVenir){var tdf='×'+String(GAIN_DIFF[dfc.n]).replace('.',','),wdf,kd;cx.font=police(11.5,1);wdf=62+cx.measureText(tdf).width;
-      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,54,yc+10,wdf,20,10);cx.fill();
-      for(kd=0;kd<5;kd++){cx.beginPath();cx.arc(65+kd*9,yc+20,3,0,PI2);if(kd<dfc.n){cx.fillStyle=C.danger;cx.fill();}else{cx.strokeStyle='rgba(246,241,231,0.5)';cx.lineWidth=1;cx.stroke();}}
-      tn(tdf,54+wdf-7,yc+20.6,11.5,C.cyan,'right',1);}
+    if(dfc&&!v.aVenir){var tdf=T('cartes.diff',dfc.n),wdf;cx.font=police(11.5,1);wdf=cx.measureText(tdf).width+18;
+      cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();rrect(cx,54,yc+10,wdf,20,10);cx.fill();tn(tdf,54+wdf/2,yc+20.6,11.5,C.creme,'center',1);}
     if(num){cx.fillStyle='rgba(13,9,20,0.78)';cx.beginPath();cx.arc(36,yc+20,12,0,PI2);cx.fill();cx.strokeStyle=ferme&&!pret?'rgba(246,241,231,0.55)':C.or;cx.lineWidth=1.6;cx.stroke();tn(String(typeof v.ordre==='number'?v.ordre:no),36,yc+20.6,typeof v.ordre==='number'&&v.ordre>99?10:13,ferme&&!pret?C.creme:C.or,'center',1);}
     if(ferme){
       if(!pret){cx.strokeStyle=C.creme;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.arc(320,yc+17,4.6,Math.PI,0);cx.lineTo(324.6,yc+21);cx.moveTo(315.4,yc+17);cx.lineTo(315.4,yc+21);cx.stroke();
@@ -18232,6 +18235,6 @@ visiteOuverture();
 })();
 </script>
 <div id="qaPastille" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:2147483647;cursor:pointer;background:#b3261e;color:#fff;font:700 9px/1 system-ui,sans-serif;padding:2px 10px 3px;border-radius:8px 8px 0 0;opacity:.92;letter-spacing:.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation"></div>
-<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.0-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
+<script>(function(){var p=document.getElementById("qaPastille"),N=["printemps","été","automne","hiver"],i=0;try{i=Math.max(0,Math.min(3,parseInt(localStorage.getItem("dzoqa.qaSaison"),10)||0));}catch(e){}function poser(){if(window.__sz)window.__sz.decal=i*60;p.textContent="QA 1.1.1-qa1 · départ : "+N[i]+" ▸ · © OpenStreetMap";}function appui(e){e.preventDefault();e.stopPropagation();i=(i+1)%4;try{localStorage.setItem("dzoqa.qaSaison",String(i));}catch(x){}poser();}p.addEventListener("pointerdown",appui);poser();setInterval(function(){try{var j=window.__dzo&&window.__dzo.etat().ecran==="jeu";p.style.display=j?"none":"block";}catch(e){}},300);})();</script>
 </body>
 </html>
