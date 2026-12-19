@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- PRIMARY SEO -->
-<title>987NES ($NES) · Swiss Memecoin on Solana · Memecoin Suisse</title>
-<meta name="description" content="987NES ($NES) is the Swiss memecoin on Solana, born in Fribourg. Mascot: DZÔ (DZO), the blue monster. 987,654,321 supply, 0% tax, LP locked, team doxxed.">
-<meta name="keywords" content="Swiss memecoin, memecoin suisse, memecoin suizo, Solana memecoin, 987NES, NineEightSeven, $NES, DZÔ, DZO, DZO memecoin, blue monster mascot, crypto Fribourg, crypto Switzerland, how to buy 987NES, how to buy NES, buy NES Solana, comment acheter NES, como comprar NES, Phantom wallet guide">
+<title>987NES ($NES) · Swiss Memecoin on Solana · Free Game DZÔ Survivors</title>
+<meta name="description" content="987NES ($NES) is the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, its free browser game. 987,654,321 supply, 0% tax, LP locked, team doxxed.">
+<meta name="keywords" content="Swiss memecoin, memecoin suisse, memecoin suizo, Solana memecoin, 987NES, NineEightSeven, $NES, DZÔ, DZO, DZO memecoin, blue monster mascot, crypto Fribourg, crypto Switzerland, how to buy 987NES, how to buy NES, buy NES Solana, comment acheter NES, como comprar NES, Phantom wallet guide, DZÔ Survivors, DZO Survivors, free browser game">
 <meta name="author" content="987NES Team">
 <link rel="canonical" href="https://987nes.com/">
 
@@ -19,8 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://987nes.com/">
 <meta property="og:site_name" content="987NES">
-<meta property="og:title" content="Swiss Memecoin on Solana | 987NES ($NES) - Born in Fribourg, Switzerland">
-<meta property="og:description" content="The Swiss memecoin on Solana, born in Fribourg. Mascot: DZÔ (DZO), the blue monster. 987,654,321 $NES, 0% tax, LP locked, team doxxed.">
+<meta property="og:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
+<meta property="og:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
 <meta property="og:image" content="https://987nes.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,14 +32,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@987_nes">
 <meta name="twitter:creator" content="@987_nes">
-<meta name="twitter:title" content="Swiss Memecoin on Solana | 987NES ($NES) - Born in Fribourg, Switzerland">
-<meta name="twitter:description" content="The Swiss memecoin on Solana, born in Fribourg. Mascot: DZÔ (DZO), the blue monster. 987,654,321 $NES, 0% tax, LP locked, team doxxed.">
+<meta name="twitter:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
+<meta name="twitter:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
 <meta name="twitter:image" content="https://987nes.com/og-image.jpg">
 
-<!-- HREFLANG (multilingual) -->
-<link rel="alternate" hreflang="en" href="https://987nes.com/">
-<link rel="alternate" hreflang="fr" href="https://987nes.com/">
-<link rel="alternate" hreflang="es" href="https://987nes.com/">
+<!-- HREFLANG: one URL for all languages, so only x-default -->
 <link rel="alternate" hreflang="x-default" href="https://987nes.com/">
 
 <!-- ROBOTS -->
@@ -232,6 +229,30 @@ nav {
 }
 .btn-nav-buy:hover { background: var(--white); }
 
+/* "Play" next to Buy: same shape, NES blue (yellow stays unique to Buy) */
+.btn-nav-play {
+  font-family: var(--body);
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--nes-blue);
+  padding: 10px 18px;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  font-weight: 800;
+}
+.btn-nav-play:hover { background: #1472bd; }
+
+/* keyboard focus on the new game links */
+.btn-nav-play:focus-visible, .btn-nav-buy:focus-visible, .hype-banner:focus-visible,
+.game-card:focus-visible, .sticky-play:focus-visible, .game-bridge a:focus-visible {
+  outline: 2px solid var(--nes-yellow);
+  outline-offset: 3px;
+}
+
 /* LANG */
 [data-l] { display: none; }
 [data-l="en"] { display: inline; }
@@ -361,30 +382,11 @@ nav {
   filter: contrast(1.05);
 }
 
-.hero-full-name {
-  font-family: var(--body);
-  font-size: 0.75rem;
-  letter-spacing: 6px;
-  color: var(--gray-mid);
-  text-transform: uppercase;
-  margin: 20px 0 0;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.hero-full-name::before {
-  content: '';
-  width: 30px;
-  height: 1px;
-  background: var(--nes-blue);
-}
-
 .hero-tagline {
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--offwhite);
-  margin: 32px 0 16px;
+  margin: 28px 0 14px;
   line-height: 1.5;
   max-width: 700px;
 }
@@ -392,11 +394,12 @@ nav {
 .hero-tagline .accent { color: var(--nes-yellow); }
 
 .hero-sub {
-  font-size: 1.05rem;
-  color: var(--gray-mid);
+  font-size: 1.15rem;
+  color: var(--offwhite);
   max-width: 600px;
-  line-height: 1.85;
+  line-height: 1.7;
 }
+.hero-sub strong { color: var(--nes-yellow); }
 
 .hero-ctas {
   display: flex;
@@ -473,44 +476,49 @@ nav {
   50% { opacity: 0.5; transform: scale(0.7); }
 }
 
-/* Hero right stat */
-.hero-stats-float {
-  position: absolute;
-  right: 56px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 220px;
+/* ===== GAME CLIP CARD (hero ≥1025px, #game ≤1024px) ===== */
+.game-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 13;
+  border-radius: 28px;
+  border: 1px solid rgba(14,95,160,0.55);
+  background: var(--dark2) center / cover no-repeat;
+  overflow: hidden;
+  box-shadow: 0 0 0 5px rgba(7,8,10,0.85), 0 0 48px rgba(14,95,160,0.40), 0 18px 40px rgba(0,0,0,0.5);
+  transition: box-shadow 0.25s, transform 0.25s;
 }
-
-.hstat {
-  background: var(--dark2);
-  border: 1px solid rgba(14,95,160,0.2);
-  border-left: 3px solid var(--nes-blue);
-  padding: 18px 20px;
+.game-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 5px rgba(7,8,10,0.85), 0 0 60px rgba(14,95,160,0.55), 0 22px 44px rgba(0,0,0,0.5); }
+.game-card video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-clip { display: none; }
+.game-clip-mobile { width: min(260px, 70vw); margin: 0 auto; }
+@media (min-width: 1025px) {
+  .hero-clip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: absolute;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    /* portrait phone that always fits the hero height */
+    width: clamp(200px, calc((100vh - 260px) * 0.4615), 270px);
+  }
+  .hero-clip-cap {
+    font-family: var(--body);
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .hero-inner { max-width: min(900px, calc(100% - 350px)); }
+  .game-clip-mobile { display: none; }
 }
-
-.hstat-label {
-  font-family: var(--body);
-  font-size: 0.55rem;
-  letter-spacing: 3px;
-  color: var(--gray);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.hstat-val {
-  font-family: var(--display);
-  font-size: 1.6rem;
-  color: var(--white);
-  letter-spacing: 1px;
-}
-
-.hstat-val.y { color: var(--nes-yellow); }
-.hstat-val.g { color: #5bcc88; }
 
 /* ===== TICKER ===== */
 .ticker {
@@ -563,7 +571,11 @@ nav {
   animation: tick 26s linear infinite;
 }
 .hype-banner:hover .hype-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hype-track, .ticker-track { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hype-track, .ticker-track { animation: none; }
+  .hype-track { justify-content: center; }
+  .hype-clone { display: none; }
+}
 .hype-item {
   display: flex;
   align-items: center;
@@ -575,7 +587,6 @@ nav {
   text-transform: uppercase;
   color: var(--black);
 }
-.hype-pct { color: var(--nes-blue-deep); }
 .hype-sep { color: var(--nes-blue); font-size: 0.75em; }
 
 /* ===== SECTION BASE ===== */
@@ -902,6 +913,15 @@ section { position: relative; z-index: 1; }
 .buy-card:hover .buy-arr { transform: translateX(6px); }
 
 @media (max-width: 1240px) { .nav-links { display: none; } }
+/* 1241-1400px: with the Play button the nav needs tighter spacing to fit in FR/ES */
+@media (min-width: 1241px) and (max-width: 1400px) {
+  nav { padding: 0 28px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { letter-spacing: 1.5px; }
+  .nav-right { gap: 10px; }
+  .btn-nav-play { padding: 10px 14px; }
+  .btn-nav-buy { padding: 10px 16px; }
+}
 
 /* ===== GAME SECTION ===== */
 #game {
@@ -909,6 +929,17 @@ section { position: relative; z-index: 1; }
   border-top: 1px solid rgba(14,95,160,0.15);
 }
 .game-img { display: block; }
+.game-bridge {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--offwhite);
+}
+.game-bridge a {
+  color: var(--nes-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.game-bridge a:hover { color: var(--white); }
 .game-note {
   margin-top: 18px;
   font-size: 0.8rem;
@@ -1351,7 +1382,6 @@ footer {
 @media (max-width: 1024px) {
   nav { padding: 0 20px; }
   .hero { padding: 44px 20px 60px; }
-  .hero-stats-float { display: none; }
   .container { padding: 0 20px; }
   .story-grid, .token-top, .dzo-layout, .wp-layout, .footer-layout { grid-template-columns: 1fr; }
   .comm-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -1373,6 +1403,7 @@ footer {
     height: 60px;
   }
   .nav-links { display: none; }
+  .btn-nav-play { display: none; }   /* the sticky bottom bar replaces it */
   .btn-nav-buy {
     padding: 8px 14px;
     font-size: 0.55rem;
@@ -1385,8 +1416,10 @@ footer {
 
   /* Top banner sits under the (shorter) fixed nav on mobile */
   .hype-banner { margin-top: 60px; }
-  .hype-track { padding: 9px 0; animation-duration: 18s; }
-  .hype-item { padding: 0 18px; gap: 12px; letter-spacing: 1px; }
+  /* one static, centred line: no marquee, no clones, wraps to at most two lines */
+  .hype-track { padding: 9px 0; animation: none; white-space: normal; justify-content: center; }
+  .hype-clone, .hype-sep { display: none; }
+  .hype-item { padding: 0 16px; letter-spacing: 1px; font-size: 1.05rem; line-height: 1.2; text-align: center; justify-content: center; }
 
   /* HERO — DZÔ close-up ("Not recycled"), 4:3 source that crops cleanly into a portrait viewport */
   .hero {
@@ -1405,11 +1438,6 @@ footer {
     font-size: clamp(4rem, 22vw, 7rem);
     letter-spacing: -2px;
   }
-  .hero-full-name {
-    font-size: 0.6rem;
-    letter-spacing: 3px;
-    flex-wrap: wrap;
-  }
   .hero-tagline {
     font-size: 1.1rem;
     margin: 20px 0 10px;
@@ -1419,10 +1447,13 @@ footer {
     line-height: 1.7;
   }
   .hero-ctas {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 28px;
   }
+  .hero-ctas .btn-primary { flex: 1 1 100%; }
+  .hero-ctas .btn-secondary { flex: 1 1 calc(50% - 5px); width: auto; padding: 14px 10px; text-align: center; }
   .btn-primary, .btn-secondary {
     width: 100%;
     justify-content: center;
@@ -1508,6 +1539,34 @@ footer {
   .f-disc { text-align: left; max-width: 100%; }
   .f-ca { font-size: 0.5rem; }
 }
+
+/* Sticky "Play" pill: phones only */
+.sticky-play { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }   /* never covers the last footer lines */
+  .sticky-play {
+    display: inline-flex;
+    position: fixed;
+    left: 14px; right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 850;
+    width: auto;
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.55), 0 0 0 1px rgba(7,8,10,0.6);
+    transform: translateY(calc(100% + 40px));
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .sticky-play.is-on {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
+  }
+  .sticky-play.is-on:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-play { transition: none !important; } }
 
 /* =====================
    RESPONSIVE / SMALL MOBILE
@@ -1646,22 +1705,6 @@ footer {
   font-family: var(--body);
   font-size: 0.9rem;
   color: rgba(255,255,255,0.6);
-}
-.hero-firsttime {
-  display: inline-block;
-  margin-top: 18px;
-  font-family: var(--body);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  color: rgba(240,208,32,0.85);
-  text-decoration: none;
-  border-bottom: 1px dashed rgba(240,208,32,0.3);
-  padding-bottom: 3px;
-  transition: color 0.2s;
-}
-.hero-firsttime:hover {
-  color: var(--white);
-  border-bottom-color: var(--white);
 }
 @media (max-width: 768px) {
   #how-to-buy { padding: 56px 0; }
@@ -2049,7 +2092,7 @@ footer {
 /* Mobile legibility floor (no text under 11px) and 32px+ touch targets */
 @media (max-width: 768px) {
   .lbl, .countdown-label, .countdown-sub, .supply-label, .supply-sub,
-  .toko-label, .toko-sub, .hero-full-name, .hero-trust, .dzo-patois,
+  .toko-label, .toko-sub, .hero-trust, .dzo-patois,
   .news-date, .wallet-note, .f-ca, .f-disc,
   .hero-trust span, .ca-lbl, .ca-addr, .copy-btn, .buy-desc, .wallet-addr, .wallet-link,
   .wallet-label, .wallet-sub, .toko-sub a, .htb-link, .wallet-type, .wallet-row span, .wallets-header-sub,
@@ -2058,7 +2101,6 @@ footer {
   .toko-sub a, .wallet-note a, .htb-link, .wallet-link { display: inline-block; padding: 6px 0; }
   .f-col h3, .f-col a, .f-copy, .f-copy span { font-size: 11px; }
   .btn-primary, .btn-secondary { font-size: 11px; }
-  .hero-firsttime { padding: 8px 0; display: inline-block; }
   .team-linkedin { width: 36px; height: 36px; }
   .f-col a, .comm-handle { display: inline-block; padding: 5px 0; }
 }
@@ -2184,7 +2226,8 @@ footer {
       "isPartOf": { "@id": "https://987nes.com/#website" },
       "about": [
         { "@id": "https://987nes.com/#organization" },
-        { "@id": "https://987nes.com/#nes" }
+        { "@id": "https://987nes.com/#nes" },
+        { "@id": "https://dzo.987nes.com/#game" }
       ],
       "mentions": { "@id": "https://987nes.com/dzo/#dzo" },
       "primaryImageOfPage": {
@@ -2194,28 +2237,31 @@ footer {
         "height": 630
       },
       "inLanguage": "en",
-      "dateModified": "2026-09-15",
+      "dateModified": "2026-12-19",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".hero-tagline", ".hero-sub", "#news .news-card", "#story .container", "#token .container", "#faq .container"]
       }
     },
     {
-      "@type": "NewsArticle",
-      "@id": "https://987nes.com/#news-dzo-survivors-2026",
-      "headline": "DZÔ Survivors Is Live",
-      "description": "DZÔ Survivors, the first 987NES game, is live: a free browser game in which DZÔ, the blue monster, survives hordes of recycled memecoins in the streets of Fribourg.",
-      "datePublished": "2026-11-21",
-      "dateModified": "2026-11-21",
-      "inLanguage": ["en", "fr", "es"],
-      "about": { "@id": "https://987nes.com/#nes" },
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "@type": ["VideoGame", "WebApplication"],
+      "@id": "https://dzo.987nes.com/#game",
+      "name": "DZÔ Survivors",
+      "alternateName": "DZO Survivors",
+      "url": "https://dzo.987nes.com/",
+      "description": "Free survivor-like browser game: DZÔ, the blue monster mascot of 987NES, survives hordes of recycled memecoins in the old town of Fribourg. Ten-minute runs, daily leaderboard with Telegram sign-in.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "gamePlatform": "Web browser",
+      "genre": "Survivor-like arcade",
+      "playMode": "SinglePlayer",
+      "inLanguage": ["fr", "de", "it", "es", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
       "image": "https://987nes.com/survivors-home-1200.jpg",
-      "mainEntityOfPage": "https://987nes.com/#news",
-      "articleBody": "DZÔ Survivors is the first game from 987NES. DZÔ, the blue monster mascot, stands alone in the streets of Fribourg against hordes of recycled memecoins: frogs, dogs, clowns. A run lasts ten minutes and the weapons are local specialities such as fondue and meringue. The game is free, runs in the browser on phone and computer, with nothing to install and nothing to buy. Players sign in with Telegram to enter the daily leaderboard. Play: https://987nes.com/survivors/",
-      "keywords": "987NES, $NES, DZÔ Survivors, DZO Survivors, browser game, free game, Fribourg, Swiss memecoin, Solana"
+      "datePublished": "2026-11-21",
+      "publisher": { "@id": "https://987nes.com/#organization" },
+      "sameAs": ["https://987nes.itch.io/dzo-survivors"]
     },
     {
       "@type": "NewsArticle",
@@ -2425,13 +2471,11 @@ footer {
   </a>
 
   <ul class="nav-links">
-    <li><a href="#news" class="nav-news"><span data-l="en">News</span><span data-l="fr">Actus</span><span data-l="es">Noticias</span></a></li>
     <li><a href="#story">NineEightSeven</a></li>
     <li><a href="#token">$NES</a></li>
     <li><a href="#team"><span data-l="en">Team</span><span data-l="fr">Équipe</span><span data-l="es">Equipo</span></a></li>
     <li><a href="#how-to-buy"><span data-l="en">How to Buy</span><span data-l="fr">Comment Acheter</span><span data-l="es">Cómo Comprar</span></a></li>
     <li><a href="#dzo">DZÔ</a></li>
-    <li><a href="#game"><span data-l="en">Game</span><span data-l="fr">Jeu</span><span data-l="es">Juego</span></a></li>
     <li><a href="#whitepaper">White Paper</a></li>
     <li><a href="#community"><span data-l="en">Community</span><span data-l="fr">Communauté</span><span data-l="es">Comunidad</span></a></li>
   </ul>
@@ -2442,6 +2486,11 @@ footer {
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
       <button class="lang-btn" onclick="setLang('es')">ES</button>
     </div>
+    <a href="https://dzo.987nes.com/" class="btn-nav-play">
+      <span data-l="en">🎮 Play</span>
+      <span data-l="fr">🎮 Jouer</span>
+      <span data-l="es">🎮 Jugar</span>
+    </a>
     <a href="https://raydium.io/swap/?inputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" class="btn-nav-buy" target="_blank">
       <span data-l="en">⚡ Buy $NES</span>
       <span data-l="fr">⚡ Acheter</span>
@@ -2452,13 +2501,12 @@ footer {
 
 <!-- TOP HYPE BANNER: one item in the HTML (crawlers and AI readers see it once);
      the copies the seamless loop needs are cloned right below -->
-<a href="#how-to-buy" class="hype-banner">
+<a href="https://dzo.987nes.com/" class="hype-banner">
   <div class="hype-track" id="hype-track">
     <span class="hype-item">
-      <span class="hype-pct">+1500%</span>
-      <span data-l="en">since launch. Still scrolling, or finally jumping in?</span>
-      <span data-l="fr">depuis le lancement. Tu continues à scroller ou tu te lances enfin ?</span>
-      <span data-l="es">desde el lanzamiento. ¿Sigues scrolleando o por fin te lanzas?</span>
+      <span data-l="en">🎮 DZÔ Survivors is live. Free. Beat today's podium&nbsp;→</span>
+      <span data-l="fr">🎮 DZÔ Survivors est en ligne. Gratuit. Bats le podium du jour&nbsp;→</span>
+      <span data-l="es">🎮 DZÔ Survivors ya está en línea. Gratis. Supera el podio de hoy&nbsp;→</span>
       <span class="hype-sep" aria-hidden="true">◆</span>
     </span>
   </div>
@@ -2468,9 +2516,10 @@ footer {
   var track = document.getElementById('hype-track');
   var item = track && track.querySelector('.hype-item');
   if (!item) return;
-  for (var i = 0; i < 3; i++) {
+  for (var i = 0; i < 5; i++) {   /* 6 copies in all: the loop moves by half, so it stays seamless up to wide screens */
     var copy = item.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
+    copy.className += ' hype-clone';
     track.appendChild(copy);
   }
 })();
@@ -2494,12 +2543,6 @@ footer {
       <span class="nes">$NES</span>
     </div>
 
-    <p class="hero-full-name">
-      <span data-l="en">Nine · Eight · Seven. A permanent countdown.</span>
-      <span data-l="fr">Nine · Eight · Seven. Un compte à rebours permanent</span>
-      <span data-l="es">Nine · Eight · Seven. Una cuenta regresiva permanente</span>
-    </p>
-
     <h1 class="hero-tagline">
       <span data-l="en">The Swiss Memecoin. A crypto token on <span class="accent">Solana.</span></span>
       <span data-l="fr">Le Memecoin Suisse. Un token crypto sur <span class="accent">Solana.</span></span>
@@ -2507,30 +2550,24 @@ footer {
     </h1>
 
     <p class="hero-sub">
-      <span data-l="en">A Swiss memecoin, and proud of it: liquidity locked forever, a fully doxxed team, 0% tax. Honest, transparent from day one. And we're only just getting started. Come grow with us.</span>
-      <span data-l="fr">Un memecoin suisse, et fier de l'être : liquidité verrouillée pour toujours, équipe entièrement doxxée, 0 % de taxe. Honnête, transparent depuis le premier jour. Et ce n'est que le début. Viens grandir avec nous.</span>
-      <span data-l="es">Un memecoin suizo, y orgulloso de serlo: liquidez bloqueada para siempre, un equipo totalmente doxxed, 0 % de impuestos. Honesto, transparente desde el primer día. Y esto apenas empieza. Crece con nosotros.</span>
+      <span data-l="en"><strong>DZÔ Survivors.</strong> Survive 10 minutes in old Fribourg. Free, in your browser.</span>
+      <span data-l="fr"><strong>DZÔ Survivors.</strong> Tiens 10 minutes dans la vieille ville de Fribourg. Gratuit, dans ton navigateur.</span>
+      <span data-l="es"><strong>DZÔ Survivors.</strong> Aguanta 10 minutos en el casco antiguo de Friburgo. Gratis, en tu navegador.</span>
     </p>
 
     <div class="hero-ctas">
-      <a href="survivors/" class="btn-primary">
-        <span data-l="en">🎮 Play DZÔ Survivors</span>
-        <span data-l="fr">🎮 Jouer à DZÔ Survivors</span>
-        <span data-l="es">🎮 Jugar a DZÔ Survivors</span>
+      <a href="https://dzo.987nes.com/" class="btn-primary">
+        <span data-l="en">🎮 Play free</span>
+        <span data-l="fr">🎮 Jouer gratuitement</span>
+        <span data-l="es">🎮 Jugar gratis</span>
       </a>
-      <a href="#story" class="btn-secondary">
-        <span data-l="en">The Story →</span>
-        <span data-l="fr">L'Histoire →</span>
-        <span data-l="es">La Historia →</span>
+      <a href="https://t.me/NES_987" class="btn-secondary" target="_blank" rel="noopener">Telegram ↗</a>
+      <a href="#how-to-buy" class="btn-secondary">
+        <span data-l="en">How to buy $NES →</span>
+        <span data-l="fr">Comment acheter $NES →</span>
+        <span data-l="es">Cómo comprar $NES →</span>
       </a>
-      <a href="https://t.me/NES_987" class="btn-secondary" target="_blank">Telegram ↗</a>
     </div>
-
-    <a href="#how-to-buy" class="hero-firsttime">
-      <span data-l="en">First token purchase? See the 5-min guide →</span>
-      <span data-l="fr">Premier achat de token ? Voir le guide en 5 min →</span>
-      <span data-l="es">¿Primera compra de token? Ver la guía de 5 min →</span>
-    </a>
 
     <div class="hero-trust">
       <span class="trust-item"><span class="trust-dot"></span>LP Locked</span>
@@ -2545,38 +2582,25 @@ footer {
         <span data-l="es">0 Tokens vendidos</span>
       </span>
       <span class="trust-item"><span class="trust-dot"></span>
-        <span data-l="en">AI Running 24/7</span>
-        <span data-l="fr">IA active 24h/24</span>
-        <span data-l="es">IA activa 24/7</span>
+        <span data-l="en">0% Tax</span>
+        <span data-l="fr">0 % de taxe</span>
+        <span data-l="es">0% de impuestos</span>
       </span>
     </div>
   </div>
 
-  <!-- Stats float -->
-  <div class="hero-stats-float">
-    <div class="hstat">
-      <div class="hstat-label">Total Supply</div>
-      <div class="hstat-val y" style="font-size:1.1rem">987 654 321</div>
-      <div class="hstat-label" style="margin-top:4px">NES tokens</div>
-    </div>
-    <div class="hstat">
-      <div class="hstat-label">
-        <span data-l="en">Launched</span>
-        <span data-l="fr">Lancé le</span>
-        <span data-l="es">Lanzado</span>
-      </div>
-      <div class="hstat-val" style="font-size:1.1rem">16.10.2025</div>
-    </div>
-    <div class="hstat">
-      <div class="hstat-label">Liquidity</div>
-      <div class="hstat-val g" style="font-size:1rem">Locked ✓</div>
-      <div class="hstat-label" style="margin-top:4px">Burn &amp; Earn</div>
-    </div>
-    <div class="hstat">
-      <div class="hstat-label">Tax</div>
-      <div class="hstat-val" style="color:#5bcc88">0%</div>
-      <div class="hstat-label" style="margin-top:4px">Zero blacklist</div>
-    </div>
+  <!-- Game card: desktop only (hidden and never loaded at 1024px and below) -->
+  <div class="hero-clip">
+    <a class="game-card" href="https://dzo.987nes.com/" aria-label="Play DZÔ Survivors">
+      <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="survivors-clip.mp4" type="video/mp4">
+      </video>
+    </a>
+    <p class="hero-clip-cap">
+      <span data-l="en">Free · 10 min · phone &amp; desktop</span>
+      <span data-l="fr">Gratuit · 10 min · téléphone et ordinateur</span>
+      <span data-l="es">Gratis · 10 min · móvil y ordenador</span>
+    </p>
   </div>
 </section>
 
@@ -2595,293 +2619,6 @@ footer {
     <span class="ticker-item">LP Locked <span class="ticker-dot"></span> Team Doxxed</span>
   </div>
 </div>
-
-<!-- NEWS -->
-<section id="news" class="reveal">
-  <div class="container sec">
-    <div class="news-carousel" id="news-carousel">
-      <div class="news-viewport">
-        <div class="news-track" id="news-track">
-
-          <!-- Slide 1: DZÔ Survivors (newest) -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-badge">NEW</span>
-                <span class="news-date">
-                  <span data-l="en">Game &middot; November 2026</span>
-                  <span data-l="fr">Jeu &middot; Novembre 2026</span>
-                  <span data-l="es">Juego &middot; Noviembre 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">DZÔ Survivors Is <span class="y">Live</span></span>
-                <span data-l="fr">DZÔ Survivors est <span class="y">en ligne</span></span>
-                <span data-l="es">DZÔ Survivors ya está <span class="y">en línea</span></span>
-              </h2>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">Our first game is out: DZÔ alone in the streets of Fribourg against hordes of recycled memecoins. Frogs, dogs, clowns. Ten minutes to survive, armed with fondue, meringue and a few other local specialities.</span>
-                  <span data-l="fr">Notre premier jeu est sorti : DZÔ seul dans les rues de Fribourg face à des hordes de memecoins recyclés. Grenouilles, chiens, clowns. Dix minutes à tenir, armé de fondue, de meringue et de quelques autres spécialités du coin.</span>
-                  <span data-l="es">Nuestro primer juego ya está aquí: DZÔ solo en las calles de Friburgo contra hordas de memecoins reciclados. Ranas, perros, payasos. Diez minutos para sobrevivir, armado con fondue, merengue y otras especialidades locales.</span>
-                </p>
-                <p>
-                  <span data-l="en">Free, straight in the browser, on phone and computer. Nothing to install, nothing to buy. Sign in with Telegram to enter the daily leaderboard.</span>
-                  <span data-l="fr">Gratuit, directement dans le navigateur, sur téléphone et ordinateur. Rien à installer, rien à acheter. Connecte-toi avec Telegram pour entrer au classement du jour.</span>
-                  <span data-l="es">Gratis, directo en el navegador, en móvil y ordenador. Nada que instalar, nada que comprar. Conéctate con Telegram para entrar en la clasificación del día.</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">Free &middot; No Install &middot; Daily Leaderboard</span>
-                <span data-l="fr">Gratuit &middot; Sans installation &middot; Classement du jour</span>
-                <span data-l="es">Gratis &middot; Sin instalación &middot; Clasificación diaria</span>
-              </p>
-
-              <ul class="news-proof-list">
-                <li><a href="survivors/">987nes.com / survivors &#8594;</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Slide 2: Liquidity locked forever -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-date">
-                  <span data-l="en">Liquidity &middot; October 2026</span>
-                  <span data-l="fr">Liquidité &middot; Octobre 2026</span>
-                  <span data-l="es">Liquidez &middot; Octubre 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">Liquidity Locked <span class="y">Forever</span></span>
-                <span data-l="fr">Liquidité verrouillée <span class="y">à vie</span></span>
-                <span data-l="es">Liquidez bloqueada <span class="y">para siempre</span></span>
-              </h2>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">On October 18, 2026, we permanently locked 100% of the $NES/USDC liquidity on Raydium with Burn &amp; Earn. It can never be withdrawn, by anyone, not even by us.</span>
-                  <span data-l="fr">Le 18 octobre 2026, nous avons verrouillé définitivement 100 % de la liquidité $NES/USDC sur Raydium avec Burn &amp; Earn. Elle ne pourra jamais être retirée, par personne, pas même par nous.</span>
-                  <span data-l="es">El 18 de octubre de 2026 bloqueamos de forma permanente el 100 % de la liquidez $NES/USDC en Raydium con Burn &amp; Earn. Nunca podrá retirarse, por nadie, ni siquiera por nosotros.</span>
-                </p>
-                <p>
-                  <span data-l="en">No unlock date, no way back: the liquidity stays in the pool for good. Bitget Wallet and RugCheck now show 100% of the LP as locked.</span>
-                  <span data-l="fr">Pas de date de déblocage, pas de retour en arrière : la liquidité reste dans le pool pour toujours. Bitget Wallet et RugCheck affichent désormais 100 % de la LP verrouillée.</span>
-                  <span data-l="es">Sin fecha de desbloqueo, sin vuelta atrás: la liquidez se queda en el pool para siempre. Bitget Wallet y RugCheck ya muestran el 100 % de la LP bloqueada.</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">No Unlock Date &middot; Zero Rug Risk</span>
-                <span data-l="fr">Aucune date de déblocage &middot; Risque de rug zéro</span>
-                <span data-l="es">Sin fecha de desbloqueo &middot; Riesgo de rug cero</span>
-              </p>
-
-              <p class="news-proof-label">
-                <span data-l="en">&#128274; On-chain Proof</span>
-                <span data-l="fr">&#128274; Preuve On-chain</span>
-                <span data-l="es">&#128274; Prueba On-chain</span>
-              </p>
-              <ul class="news-proof-list">
-                <li><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">solscan.io / tx 4E1nXx...PaXaM &#8594;</a></li>
-                <li><a href="https://rugcheck.xyz/tokens/DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank" rel="noopener">rugcheck.xyz / $NES report &#8594;</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Slide 2: DZO-isation -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-date">
-                  <span data-l="en">DZÔ, the $NES mascot &middot; September 2026</span>
-                  <span data-l="fr">DZÔ, mascotte de $NES &middot; Septembre 2026</span>
-                  <span data-l="es">DZÔ, mascota de $NES &middot; Septiembre 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">DZO-isation has <span class="y">begun.</span></span>
-                <span data-l="fr">La DZO-isation a <span class="y">commencé.</span></span>
-                <span data-l="es">La DZO-ización ha <span class="y">comenzado.</span></span>
-              </h2>
-
-              <div class="dzo-names" role="list" aria-label="DZÔ parody names (memes, not tokens)">
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-nald Trump</span>
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-Lensky</span>
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ctor</span>
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ro</span>
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-cky</span>
-                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-zilla</span>
-              </div>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">You know the original. Now meet the DZO version.</span>
-                  <span data-l="fr">Tu connais l'original. Voici la version DZO.</span>
-                  <span data-l="es">Conoces el original. Ahora conoce la versión DZO.</span>
-                </p>
-                <p>
-                  <span data-l="en">Same monster. Different identity.</span>
-                  <span data-l="fr">Même monstre. Identité différente.</span>
-                  <span data-l="es">Mismo monstruo. Distinta identidad.</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">If the name fits, DZO becomes it.</span>
-                <span data-l="fr">Si le nom colle, DZO le devient.</span>
-                <span data-l="es">Si el nombre encaja, DZO se convierte en él.</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Slide 3: New website look -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-date">
-                  <span data-l="en">Website &middot; September 2026</span>
-                  <span data-l="fr">Site Web &middot; Septembre 2026</span>
-                  <span data-l="es">Sitio Web &middot; Septiembre 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">987nes.com Gets a <span class="y">New Look</span></span>
-                <span data-l="fr">987nes.com fait <span class="y">peau neuve</span></span>
-                <span data-l="es">987nes.com se <span class="y">renueva</span></span>
-              </h2>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">The website has been fully refreshed: new DZÔ artworks from top to bottom, a cleaner layout and a lighter, faster page. Same team, same values, sharper look.</span>
-                  <span data-l="fr">Le site a été entièrement rafraîchi : nouveaux visuels de DZÔ de haut en bas, mise en page épurée, page plus légère et plus rapide. Même équipe, mêmes valeurs, un look plus tranchant.</span>
-                  <span data-l="es">El sitio ha sido renovado por completo: nuevas ilustraciones de DZÔ de arriba abajo, un diseño más limpio y una página más ligera y rápida. Mismo equipo, mismos valores, un look más afilado.</span>
-                </p>
-                <p>
-                  <span data-l="en">Nothing changes on-chain: same contract, same locked liquidity, same locked team allocation.</span>
-                  <span data-l="fr">Rien ne change on-chain : même contrat, même liquidité verrouillée, même allocation d'équipe bloquée.</span>
-                  <span data-l="es">Nada cambia on-chain: mismo contrato, misma liquidez bloqueada, misma asignación del equipo bloqueada.</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">Not Recycled &middot; Execution over Promise</span>
-                <span data-l="fr">Pas Recyclé &middot; L'Exécution plutôt que la Promesse</span>
-                <span data-l="es">No Reciclado &middot; Ejecución antes que Promesa</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Slide 4: Flavien -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-date">
-                  <span data-l="en">Team Update &middot; June 2026</span>
-                  <span data-l="fr">Update Equipe &middot; Juin 2026</span>
-                  <span data-l="es">Update Equipo &middot; Junio 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">987NES is Growing &middot; Welcome <span class="y">Flavien</span></span>
-                <span data-l="fr">987NES Grandit &middot; Bienvenue <span class="y">Flavien</span></span>
-                <span data-l="es">987NES Crece &middot; Bienvenido <span class="y">Flavien</span></span>
-              </h2>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">We are excited to announce that Flavien has officially joined the 987NES team.</span>
-                  <span data-l="fr">Nous sommes ravis d'annoncer que Flavien a officiellement rejoint l'equipe 987NES.</span>
-                  <span data-l="es">Nos complace anunciar que Flavien se ha unido oficialmente al equipo 987NES.</span>
-                </p>
-                <p>
-                  <span data-l="en">He will be in charge of prospecting new partners and investors. Welcome aboard, Flavien!</span>
-                  <span data-l="fr">Il sera en charge de la prospection de nouveaux partenaires et investisseurs. Bienvenue a bord, Flavien !</span>
-                  <span data-l="es">Estara a cargo de la prospeccion de nuevos socios e inversores. Bienvenido a bordo, Flavien!</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
-                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
-                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
-              </p>
-            </div>
-          </div>
-
-          <!-- Slide 5: Team Tokens Locked -->
-          <div class="news-slide">
-            <div class="news-card">
-              <div class="news-meta">
-                <span class="news-date">
-                  <span data-l="en">Token Allocation &middot; June 2026</span>
-                  <span data-l="fr">Allocation Token &middot; Juin 2026</span>
-                  <span data-l="es">Asignacion Token &middot; Junio 2026</span>
-                </span>
-              </div>
-
-              <h2 class="news-title">
-                <span data-l="en">Team Tokens Locked Until <span class="y">October 2027</span></span>
-                <span data-l="fr">Tokens de l'Equipe Verrouilles Jusqu'en <span class="y">Octobre 2027</span></span>
-                <span data-l="es">Tokens del Equipo Bloqueados Hasta <span class="y">Octubre 2027</span></span>
-              </h2>
-
-              <div class="news-body">
-                <p>
-                  <span data-l="en">The 987NES team has decided to lock its 20% $NES allocation until October 16, 2027. As a result, no team sales will be possible before this date.</span>
-                  <span data-l="fr">L'equipe 987NES a decide de verrouiller ses 20% d'allocation $NES jusqu'au 16 octobre 2027. Aucune vente de la part de l'equipe ne sera possible avant cette date.</span>
-                  <span data-l="es">El equipo 987NES ha decidido bloquear su 20% de asignacion $NES hasta el 16 de octubre de 2027. Ninguna venta del equipo sera posible antes de esa fecha.</span>
-                </p>
-                <p>
-                  <span data-l="en">This decision was made to once again reassure the community about our intentions and to send a strong signal: 987NES is here for the long term.</span>
-                  <span data-l="fr">Cette decision a ete prise pour rassurer une fois de plus la communaute sur nos intentions et envoyer un signal fort : 987NES est la pour le long terme.</span>
-                  <span data-l="es">Esta decision se ha tomado para tranquilizar una vez mas a la comunidad sobre nuestras intenciones y enviar una senal fuerte: 987NES esta aqui a largo plazo.</span>
-                </p>
-              </div>
-
-              <p class="news-tagline">
-                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
-                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
-                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
-              </p>
-
-              <p class="news-proof-label">
-                <span data-l="en">&#128274; On-chain Proof</span>
-                <span data-l="fr">&#128274; Preuve On-chain</span>
-                <span data-l="es">&#128274; Prueba On-chain</span>
-              </p>
-              <ul class="news-proof-list">
-                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/89dRjHvp5NehJ8MQ4CeznsZBdX8fmLXfgXyVo34L3Zsa?new" target="_blank" rel="noopener">streamflow.finance / contract 89dRjH...3Zsa &#8594;</a></li>
-                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/3ao3MPSNjYjewSG4picQdXtmUCzVBSB5UrWxdaiGj3FP?new" target="_blank" rel="noopener">streamflow.finance / contract 3ao3MP...j3FP &#8594;</a></li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <button class="news-arrow news-prev" type="button" aria-label="Previous news">&#8249;</button>
-      <button class="news-arrow news-next" type="button" aria-label="Next news">&#8250;</button>
-
-      <div class="news-dots" id="news-dots">
-        <button type="button" class="news-dot active" data-slide="0" aria-label="Slide 1"></button>
-        <button type="button" class="news-dot" data-slide="1" aria-label="Slide 2"></button>
-        <button type="button" class="news-dot" data-slide="2" aria-label="Slide 3"></button>
-        <button type="button" class="news-dot" data-slide="3" aria-label="Slide 4"></button>
-        <button type="button" class="news-dot" data-slide="4" aria-label="Slide 5"></button>
-        <button type="button" class="news-dot" data-slide="5" aria-label="Slide 6"></button>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- GAME -->
 <section id="game" class="reveal">
@@ -2915,7 +2652,7 @@ footer {
           </div>
         </div>
 
-        <a href="survivors/" class="btn-primary">
+        <a href="https://dzo.987nes.com/" class="btn-primary">
           <span data-l="en">🎮 Play now</span>
           <span data-l="fr">🎮 Jouer maintenant</span>
           <span data-l="es">🎮 Jugar ahora</span>
@@ -2925,8 +2662,21 @@ footer {
           <span data-l="fr">Gratuit · Téléphone et ordinateur · Rien à installer · 5 langues</span>
           <span data-l="es">Gratis · Móvil y ordenador · Nada que instalar · 5 idiomas</span>
         </p>
+        <p class="game-bridge">
+          <span data-l="en">Play first. Then join the people playing: <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
+          <span data-l="fr">Joue d'abord. Rejoins ensuite ceux qui jouent : <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
+          <span data-l="es">Juega primero. Luego únete a los que juegan: <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
+        </p>
       </div>
-      <a class="dzo-img game-img" href="survivors/" aria-label="DZÔ Survivors">
+      <!-- Real gameplay for phones and tablets (the hero card covers desktop) -->
+      <div class="game-clip-mobile">
+        <a class="game-card" href="https://dzo.987nes.com/" aria-label="Play DZÔ Survivors">
+      <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="survivors-clip.mp4" type="video/mp4">
+      </video>
+    </a>
+      </div>
+      <a class="dzo-img game-img" href="https://dzo.987nes.com/" aria-label="DZÔ Survivors">
         <picture>
           <source type="image/webp" srcset="survivors-home-800.webp 800w, survivors-home-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 610px">
           <img src="survivors-home-1200.jpg" srcset="survivors-home-800.jpg 800w, survivors-home-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 610px" width="1200" height="675" alt="DZÔ Survivors: DZÔ, the 987NES blue monster, fist raised in a Fribourg street at night, facing a horde of frogs, dogs, cats and clowns" loading="lazy" decoding="async">
@@ -3243,6 +2993,249 @@ footer {
       </p>
       <div class="team-motto">Swiss Precision. <span class="y">Memecoin Revolution.</span></div>
       <div class="team-motto">Swiss Precision. <span class="y">Degen Domination.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="reveal">
+  <div class="container sec">
+    <div class="news-carousel" id="news-carousel">
+      <div class="news-viewport">
+        <div class="news-track" id="news-track">
+
+          <!-- Slide 1: Liquidity locked forever -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span data-l="en">Liquidity &middot; October 2026</span>
+                  <span data-l="fr">Liquidité &middot; Octobre 2026</span>
+                  <span data-l="es">Liquidez &middot; Octubre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span data-l="en">Liquidity Locked <span class="y">Forever</span></span>
+                <span data-l="fr">Liquidité verrouillée <span class="y">à vie</span></span>
+                <span data-l="es">Liquidez bloqueada <span class="y">para siempre</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span data-l="en">On October 18, 2026, we permanently locked 100% of the $NES/USDC liquidity on Raydium with Burn &amp; Earn. It can never be withdrawn, by anyone, not even by us.</span>
+                  <span data-l="fr">Le 18 octobre 2026, nous avons verrouillé définitivement 100 % de la liquidité $NES/USDC sur Raydium avec Burn &amp; Earn. Elle ne pourra jamais être retirée, par personne, pas même par nous.</span>
+                  <span data-l="es">El 18 de octubre de 2026 bloqueamos de forma permanente el 100 % de la liquidez $NES/USDC en Raydium con Burn &amp; Earn. Nunca podrá retirarse, por nadie, ni siquiera por nosotros.</span>
+                </p>
+                <p>
+                  <span data-l="en">No unlock date, no way back: the liquidity stays in the pool for good. Bitget Wallet and RugCheck now show 100% of the LP as locked.</span>
+                  <span data-l="fr">Pas de date de déblocage, pas de retour en arrière : la liquidité reste dans le pool pour toujours. Bitget Wallet et RugCheck affichent désormais 100 % de la LP verrouillée.</span>
+                  <span data-l="es">Sin fecha de desbloqueo, sin vuelta atrás: la liquidez se queda en el pool para siempre. Bitget Wallet y RugCheck ya muestran el 100 % de la LP bloqueada.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span data-l="en">No Unlock Date &middot; Zero Rug Risk</span>
+                <span data-l="fr">Aucune date de déblocage &middot; Risque de rug zéro</span>
+                <span data-l="es">Sin fecha de desbloqueo &middot; Riesgo de rug cero</span>
+              </p>
+
+              <p class="news-proof-label">
+                <span data-l="en">&#128274; On-chain Proof</span>
+                <span data-l="fr">&#128274; Preuve On-chain</span>
+                <span data-l="es">&#128274; Prueba On-chain</span>
+              </p>
+              <ul class="news-proof-list">
+                <li><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">solscan.io / tx 4E1nXx...PaXaM &#8594;</a></li>
+                <li><a href="https://rugcheck.xyz/tokens/DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank" rel="noopener">rugcheck.xyz / $NES report &#8594;</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Slide 2: DZO-isation -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span data-l="en">DZÔ, the $NES mascot &middot; September 2026</span>
+                  <span data-l="fr">DZÔ, mascotte de $NES &middot; Septembre 2026</span>
+                  <span data-l="es">DZÔ, mascota de $NES &middot; Septiembre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span data-l="en">DZO-isation has <span class="y">begun.</span></span>
+                <span data-l="fr">La DZO-isation a <span class="y">commencé.</span></span>
+                <span data-l="es">La DZO-ización ha <span class="y">comenzado.</span></span>
+              </h2>
+
+              <div class="dzo-names" role="list" aria-label="DZÔ parody names (memes, not tokens)">
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-nald Trump</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-Lensky</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ctor</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ro</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-cky</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-zilla</span>
+              </div>
+
+              <div class="news-body">
+                <p>
+                  <span data-l="en">You know the original. Now meet the DZO version.</span>
+                  <span data-l="fr">Tu connais l'original. Voici la version DZO.</span>
+                  <span data-l="es">Conoces el original. Ahora conoce la versión DZO.</span>
+                </p>
+                <p>
+                  <span data-l="en">Same monster. Different identity.</span>
+                  <span data-l="fr">Même monstre. Identité différente.</span>
+                  <span data-l="es">Mismo monstruo. Distinta identidad.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span data-l="en">If the name fits, DZO becomes it.</span>
+                <span data-l="fr">Si le nom colle, DZO le devient.</span>
+                <span data-l="es">Si el nombre encaja, DZO se convierte en él.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 3: New website look -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span data-l="en">Website &middot; September 2026</span>
+                  <span data-l="fr">Site Web &middot; Septembre 2026</span>
+                  <span data-l="es">Sitio Web &middot; Septiembre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span data-l="en">987nes.com Gets a <span class="y">New Look</span></span>
+                <span data-l="fr">987nes.com fait <span class="y">peau neuve</span></span>
+                <span data-l="es">987nes.com se <span class="y">renueva</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span data-l="en">The website has been fully refreshed: new DZÔ artworks from top to bottom, a cleaner layout and a lighter, faster page. Same team, same values, sharper look.</span>
+                  <span data-l="fr">Le site a été entièrement rafraîchi : nouveaux visuels de DZÔ de haut en bas, mise en page épurée, page plus légère et plus rapide. Même équipe, mêmes valeurs, un look plus tranchant.</span>
+                  <span data-l="es">El sitio ha sido renovado por completo: nuevas ilustraciones de DZÔ de arriba abajo, un diseño más limpio y una página más ligera y rápida. Mismo equipo, mismos valores, un look más afilado.</span>
+                </p>
+                <p>
+                  <span data-l="en">Nothing changes on-chain: same contract, same locked liquidity, same locked team allocation.</span>
+                  <span data-l="fr">Rien ne change on-chain : même contrat, même liquidité verrouillée, même allocation d'équipe bloquée.</span>
+                  <span data-l="es">Nada cambia on-chain: mismo contrato, misma liquidez bloqueada, misma asignación del equipo bloqueada.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span data-l="en">Not Recycled &middot; Execution over Promise</span>
+                <span data-l="fr">Pas Recyclé &middot; L'Exécution plutôt que la Promesse</span>
+                <span data-l="es">No Reciclado &middot; Ejecución antes que Promesa</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 4: Flavien -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span data-l="en">Team Update &middot; June 2026</span>
+                  <span data-l="fr">Update Equipe &middot; Juin 2026</span>
+                  <span data-l="es">Update Equipo &middot; Junio 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span data-l="en">987NES is Growing &middot; Welcome <span class="y">Flavien</span></span>
+                <span data-l="fr">987NES Grandit &middot; Bienvenue <span class="y">Flavien</span></span>
+                <span data-l="es">987NES Crece &middot; Bienvenido <span class="y">Flavien</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span data-l="en">We are excited to announce that Flavien has officially joined the 987NES team.</span>
+                  <span data-l="fr">Nous sommes ravis d'annoncer que Flavien a officiellement rejoint l'equipe 987NES.</span>
+                  <span data-l="es">Nos complace anunciar que Flavien se ha unido oficialmente al equipo 987NES.</span>
+                </p>
+                <p>
+                  <span data-l="en">He will be in charge of prospecting new partners and investors. Welcome aboard, Flavien!</span>
+                  <span data-l="fr">Il sera en charge de la prospection de nouveaux partenaires et investisseurs. Bienvenue a bord, Flavien !</span>
+                  <span data-l="es">Estara a cargo de la prospeccion de nuevos socios e inversores. Bienvenido a bordo, Flavien!</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
+                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
+                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 5: Team Tokens Locked -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span data-l="en">Token Allocation &middot; June 2026</span>
+                  <span data-l="fr">Allocation Token &middot; Juin 2026</span>
+                  <span data-l="es">Asignacion Token &middot; Junio 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span data-l="en">Team Tokens Locked Until <span class="y">October 2027</span></span>
+                <span data-l="fr">Tokens de l'Equipe Verrouilles Jusqu'en <span class="y">Octobre 2027</span></span>
+                <span data-l="es">Tokens del Equipo Bloqueados Hasta <span class="y">Octubre 2027</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span data-l="en">The 987NES team has decided to lock its 20% $NES allocation until October 16, 2027. As a result, no team sales will be possible before this date.</span>
+                  <span data-l="fr">L'equipe 987NES a decide de verrouiller ses 20% d'allocation $NES jusqu'au 16 octobre 2027. Aucune vente de la part de l'equipe ne sera possible avant cette date.</span>
+                  <span data-l="es">El equipo 987NES ha decidido bloquear su 20% de asignacion $NES hasta el 16 de octubre de 2027. Ninguna venta del equipo sera posible antes de esa fecha.</span>
+                </p>
+                <p>
+                  <span data-l="en">This decision was made to once again reassure the community about our intentions and to send a strong signal: 987NES is here for the long term.</span>
+                  <span data-l="fr">Cette decision a ete prise pour rassurer une fois de plus la communaute sur nos intentions et envoyer un signal fort : 987NES est la pour le long terme.</span>
+                  <span data-l="es">Esta decision se ha tomado para tranquilizar una vez mas a la comunidad sobre nuestras intenciones y enviar una senal fuerte: 987NES esta aqui a largo plazo.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
+                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
+                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
+              </p>
+
+              <p class="news-proof-label">
+                <span data-l="en">&#128274; On-chain Proof</span>
+                <span data-l="fr">&#128274; Preuve On-chain</span>
+                <span data-l="es">&#128274; Prueba On-chain</span>
+              </p>
+              <ul class="news-proof-list">
+                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/89dRjHvp5NehJ8MQ4CeznsZBdX8fmLXfgXyVo34L3Zsa?new" target="_blank" rel="noopener">streamflow.finance / contract 89dRjH...3Zsa &#8594;</a></li>
+                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/3ao3MPSNjYjewSG4picQdXtmUCzVBSB5UrWxdaiGj3FP?new" target="_blank" rel="noopener">streamflow.finance / contract 3ao3MP...j3FP &#8594;</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="news-arrow news-prev" type="button" aria-label="Previous news">&#8249;</button>
+      <button class="news-arrow news-next" type="button" aria-label="Next news">&#8250;</button>
+
+      <div class="news-dots" id="news-dots">
+        <button type="button" class="news-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="news-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="news-dot" data-slide="2" aria-label="Slide 3"></button>
+        <button type="button" class="news-dot" data-slide="3" aria-label="Slide 4"></button>
+        <button type="button" class="news-dot" data-slide="4" aria-label="Slide 5"></button>
+      </div>
     </div>
   </div>
 </section>
@@ -3711,6 +3704,13 @@ footer {
   </div>
 </section>
 
+<!-- STICKY PLAY BAR (phones only; shown once the hero is out of view, hidden over #how-to-buy) -->
+<a href="https://dzo.987nes.com/" class="btn-primary sticky-play" id="sticky-play">
+  <span data-l="en">🎮 Play DZÔ Survivors</span>
+  <span data-l="fr">🎮 Jouer à DZÔ Survivors</span>
+  <span data-l="es">🎮 Jugar a DZÔ Survivors</span>
+</a>
+
 <!-- FOOTER -->
 <footer>
   <div class="container">
@@ -3790,8 +3790,11 @@ function setLang(l) {
   try { localStorage.setItem('nes_lang', l); } catch (e) {}
 }
 (function () {
-  var saved = null; try { saved = localStorage.getItem('nes_lang'); } catch (e) {}
-  setLang(['en', 'fr', 'es'].indexOf(saved) >= 0 ? saved : 'en');
+  var ok = ['en', 'fr', 'es'], asked = null, saved = null;
+  // ?lang=fr / ?lang=es in the address wins over the saved choice (links from the sub-pages and llms.txt use it)
+  try { asked = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  try { saved = localStorage.getItem('nes_lang'); } catch (e) {}
+  setLang(ok.indexOf(asked) >= 0 ? asked : ok.indexOf(saved) >= 0 ? saved : 'en');
 })();
 
 const obs = new IntersectionObserver(entries => {
@@ -3844,7 +3847,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function nextSlide() { go(current + 1); }
   function prevSlide() { go(current - 1); }
 
-  /* Rotation automatique coupée : l'actu du jeu reste en tête ; flèches et points servent à voir les autres. */
+  /* Rotation automatique coupée : flèches et points servent à parcourir les actus. */
   function startAuto() {
     stopAuto();
   }
@@ -3867,41 +3870,37 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   if (slides.length > 1) startAuto();
 })();
 
-/* ===== "since launch" banner ===== */
+/* ===== GAME CLIPS: play only while visible, never with reduced motion, never any sound ===== */
 (function () {
-  // Owner decision (Sept 2026): the banner shows a fixed +1500%. Set LIVE_PCT to true
-  // to compute it live from DexScreener against LAUNCH_PRICE_USD again.
-  var LIVE_PCT = false;
-  if (!LIVE_PCT) return;
-  // $NES USD price at launch (owner-confirmed). The % is computed live vs this.
-  var LAUNCH_PRICE_USD = 0.00001;
-  var CA = 'DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t';
+  var vids = document.querySelectorAll('.game-card video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* poster only */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        v.muted = true;
+        if (v.preload === 'none') v.preload = 'auto';
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
 
-  function setPct(txt) {
-    document.querySelectorAll('.hype-pct').forEach(function (el) { el.textContent = txt; });
-  }
-  function fmt(pct) {
-    var sign = pct >= 0 ? '+' : '−';
-    var v = Math.abs(pct);
-    var s = v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 100 ? 1 : 0);
-    return sign + s + '%';
-  }
-  function refresh() {
-    fetch('https://api.dexscreener.com/latest/dex/tokens/' + CA)
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var pairs = (d && d.pairs) || [];
-        if (!pairs.length) return;                       // keep static fallback
-        pairs.sort(function (a, b) { return ((b.liquidity || {}).usd || 0) - ((a.liquidity || {}).usd || 0); });
-        var price = parseFloat(pairs[0].priceUsd);
-        if (!price || !LAUNCH_PRICE_USD) return;
-        var pct = (price / LAUNCH_PRICE_USD - 1) * 100;
-        if (isFinite(pct)) setPct(fmt(pct));
-      })
-      .catch(function () { /* offline / API down -> static banner stays */ });
-  }
-  refresh();
-  setInterval(refresh, 60000);   // update every minute
+/* ===== STICKY PLAY BAR (phones): visible once the hero has left the screen, hidden over #how-to-buy ===== */
+(function () {
+  var bar = document.getElementById('sticky-play');
+  var hero = document.getElementById('home');
+  var buy = document.getElementById('how-to-buy');
+  if (!bar || !hero || !buy || !('IntersectionObserver' in window)) return;
+  var heroSeen = true, buySeen = false;
+  function update() { bar.classList.toggle('is-on', !heroSeen && !buySeen); }
+  new IntersectionObserver(function (es) { heroSeen = es[es.length - 1].isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(function (es) { buySeen = es[es.length - 1].isIntersecting; update(); }).observe(buy);
 })();
 </script>
 </body>
