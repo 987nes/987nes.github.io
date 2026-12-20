@@ -34,24 +34,30 @@
 - Also listed on itch.io: https://987nes.itch.io/dzo-survivors
 
 ## Pages
-- Home (token, team, how to buy, FAQ): https://987nes.com/
-- DZÔ, the mascot (facts, name origin, disambiguation, artworks): https://987nes.com/dzo/
-- DZÔ Survivors, the free browser game (play): https://dzo.987nes.com/
-- DZÔ Survivors rules (FR/DE/IT/ES/EN): https://987nes.com/survivors/regles/
-- Whitepaper (EN/FR/ES, printable): https://987nes.com/whitepaper/
-- Languages: English by default; French and Spanish on the same pages (language switcher, ?lang=fr or ?lang=es).
+- [Home](https://987nes.com/): token, team, how to buy, FAQ
+- [DZÔ, the mascot](https://987nes.com/dzo/): facts, name origin, disambiguation, artworks
+- [DZÔ Survivors, the game](https://dzo.987nes.com/): play the free browser game
+- [DZÔ Survivors rules](https://987nes.com/survivors/regles/): the rules of the game, in French, German, Italian, Spanish and English
+- [Whitepaper](https://987nes.com/whitepaper/): English, French and Spanish, printable
+- [Privacy](https://987nes.com/survivors/confidentialite/): what the game and the website record, and for how long
+
+Languages: English by default; French and Spanish on the same pages (language switcher, ?lang=fr or ?lang=es).
 
 ## Official channels
-- X / Twitter: https://x.com/987_nes
-- Instagram: https://www.instagram.com/987_nes/
-- Telegram channel: https://t.me/NES_987
-- Telegram chat: https://t.me/NES_987_Chat
-- GitHub: https://github.com/987nes
-- LinkedIn: https://www.linkedin.com/company/987nes
-- Live chart: https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v
+- [X / Twitter](https://x.com/987_nes): @987_nes
+- [Instagram](https://www.instagram.com/987_nes/): @987_nes
+- [Telegram channel](https://t.me/NES_987): announcements
+- [Telegram chat](https://t.me/NES_987_Chat): community
+- [GitHub](https://github.com/987nes): public repositories
+- [LinkedIn](https://www.linkedin.com/company/987nes): company page
+- [Live chart](https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v): DexScreener, NES/SOL pool
 - Contact: info@987nes.com
+
+## Optional
+- [DZÔ Survivors on itch.io](https://987nes.itch.io/dzo-survivors): store page of the game
+- [Liquidity lock transaction](https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM): on-chain proof on Solscan
 
 ## Disclaimer
 $NES is a memecoin. Cryptocurrencies are volatile and speculative; nothing on 987nes.com is financial advice.
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20

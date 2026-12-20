@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- PRIMARY SEO -->
-<title>987NES ($NES) · Swiss Memecoin on Solana · Free Game DZÔ Survivors</title>
+<title>987NES ($NES) · Swiss Memecoin on Solana · Memecoin Suisse</title>
 <meta name="description" content="987NES ($NES) is the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, its free browser game. 987,654,321 supply, 0% tax, LP locked, team doxxed.">
 <meta name="keywords" content="Swiss memecoin, memecoin suisse, memecoin suizo, Solana memecoin, 987NES, NineEightSeven, $NES, DZÔ, DZO, DZO memecoin, blue monster mascot, crypto Fribourg, crypto Switzerland, how to buy 987NES, how to buy NES, buy NES Solana, comment acheter NES, como comprar NES, Phantom wallet guide, DZÔ Survivors, DZO Survivors, free browser game">
 <meta name="author" content="987NES Team">
@@ -22,6 +22,7 @@
 <meta property="og:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
 <meta property="og:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
 <meta property="og:image" content="https://987nes.com/og-image.jpg">
+<meta property="og:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -35,6 +36,7 @@
 <meta name="twitter:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
 <meta name="twitter:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
 <meta name="twitter:image" content="https://987nes.com/og-image.jpg">
+<meta name="twitter:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 
 <!-- HREFLANG: one URL for all languages, so only x-default -->
 <link rel="alternate" hreflang="x-default" href="https://987nes.com/">
@@ -2237,14 +2239,14 @@ footer {
         "height": 630
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".hero-tagline", ".hero-sub", "#news .news-card", "#story .container", "#token .container", "#faq .container"]
       }
     },
     {
-      "@type": ["VideoGame", "WebApplication"],
+      "@type": "VideoGame",
       "@id": "https://dzo.987nes.com/#game",
       "name": "DZÔ Survivors",
       "alternateName": "DZO Survivors",
@@ -2486,12 +2488,12 @@ footer {
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
       <button class="lang-btn" onclick="setLang('es')">ES</button>
     </div>
-    <a href="https://dzo.987nes.com/" class="btn-nav-play">
+    <a href="https://dzo.987nes.com/#de=menu" class="btn-nav-play" data-st="jouer-menu">
       <span data-l="en">🎮 Play</span>
       <span data-l="fr">🎮 Jouer</span>
       <span data-l="es">🎮 Jugar</span>
     </a>
-    <a href="https://raydium.io/swap/?inputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" class="btn-nav-buy" target="_blank">
+    <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-nav-buy" target="_blank" rel="noopener" data-st="acheter-menu">
       <span data-l="en">⚡ Buy $NES</span>
       <span data-l="fr">⚡ Acheter</span>
       <span data-l="es">⚡ Comprar</span>
@@ -2501,7 +2503,7 @@ footer {
 
 <!-- TOP HYPE BANNER: one item in the HTML (crawlers and AI readers see it once);
      the copies the seamless loop needs are cloned right below -->
-<a href="https://dzo.987nes.com/" class="hype-banner">
+<a href="https://dzo.987nes.com/#de=bandeau" class="hype-banner" data-st="jouer-bandeau">
   <div class="hype-track" id="hype-track">
     <span class="hype-item">
       <span data-l="en">🎮 DZÔ Survivors is live. Free. Beat today's podium&nbsp;→</span>
@@ -2525,6 +2527,7 @@ footer {
 })();
 </script>
 
+<main id="contenu">
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg-overlay"></div>
@@ -2556,13 +2559,13 @@ footer {
     </p>
 
     <div class="hero-ctas">
-      <a href="https://dzo.987nes.com/" class="btn-primary">
+      <a href="https://dzo.987nes.com/#de=hero" class="btn-primary" data-st="jouer-hero">
         <span data-l="en">🎮 Play free</span>
         <span data-l="fr">🎮 Jouer gratuitement</span>
         <span data-l="es">🎮 Jugar gratis</span>
       </a>
-      <a href="https://t.me/NES_987" class="btn-secondary" target="_blank" rel="noopener">Telegram ↗</a>
-      <a href="#how-to-buy" class="btn-secondary">
+      <a href="https://t.me/NES_987" class="btn-secondary" target="_blank" rel="noopener" data-st="telegram-hero">Telegram ↗</a>
+      <a href="#how-to-buy" class="btn-secondary" data-st="guide-achat-hero">
         <span data-l="en">How to buy $NES →</span>
         <span data-l="fr">Comment acheter $NES →</span>
         <span data-l="es">Cómo comprar $NES →</span>
@@ -2591,7 +2594,7 @@ footer {
 
   <!-- Game card: desktop only (hidden and never loaded at 1024px and below) -->
   <div class="hero-clip">
-    <a class="game-card" href="https://dzo.987nes.com/" aria-label="Play DZÔ Survivors">
+    <a class="game-card" href="https://dzo.987nes.com/#de=hero-clip" aria-label="Play DZÔ Survivors" data-st="jouer-hero-clip">
       <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
         <source src="survivors-clip.mp4" type="video/mp4">
       </video>
@@ -2652,7 +2655,7 @@ footer {
           </div>
         </div>
 
-        <a href="https://dzo.987nes.com/" class="btn-primary">
+        <a href="https://dzo.987nes.com/#de=section" class="btn-primary" data-st="jouer-section">
           <span data-l="en">🎮 Play now</span>
           <span data-l="fr">🎮 Jouer maintenant</span>
           <span data-l="es">🎮 Jugar ahora</span>
@@ -2670,13 +2673,13 @@ footer {
       </div>
       <!-- Real gameplay for phones and tablets (the hero card covers desktop) -->
       <div class="game-clip-mobile">
-        <a class="game-card" href="https://dzo.987nes.com/" aria-label="Play DZÔ Survivors">
+        <a class="game-card" href="https://dzo.987nes.com/#de=section-clip" aria-label="Play DZÔ Survivors" data-st="jouer-section-clip">
       <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
         <source src="survivors-clip.mp4" type="video/mp4">
       </video>
     </a>
       </div>
-      <a class="dzo-img game-img" href="https://dzo.987nes.com/" aria-label="DZÔ Survivors">
+      <a class="dzo-img game-img" href="https://dzo.987nes.com/#de=section-image" aria-label="DZÔ Survivors" data-st="jouer-section-image">
         <picture>
           <source type="image/webp" srcset="survivors-home-800.webp?v=2 800w, survivors-home-1200.webp?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px">
           <img src="survivors-home-1200.jpg?v=2" srcset="survivors-home-800.jpg?v=2 800w, survivors-home-1200.jpg?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px" width="1200" height="800" alt="DZÔ Survivors: DZÔ, the 987NES blue monster, spinning fondue pots around him and sending a frog flying, in a Fribourg street at night with the cathedral behind" loading="lazy" decoding="async">
@@ -2786,9 +2789,9 @@ footer {
 
     <div class="token-top">
       <p class="token-body">
-        <span data-l="en">No fake promises. No hidden mechanism. No tax. No blacklist. The contract is readable and verifiable on-chain.<br><br>All wallets are public and fully trackable on Solscan. 100% of the liquidity is permanently locked via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: it can never be withdrawn. Zero rug risk.<br><br>The team has sold <strong>zero tokens to date</strong>. Full transparency from day one.</span>
-        <span data-l="fr">Pas de fausses promesses. Pas de mécanisme caché. Pas de taxe. Pas de blacklist. Le contrat est lisible et vérifiable on-chain.<br><br>Tous les wallets sont publics et traçables sur Solscan. 100 % de la liquidité est verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: impossible à retirer, risque de rug zéro.<br><br>La team n'a vendu <strong>aucun token à ce jour</strong>. Transparence totale depuis le premier jour.</span>
-        <span data-l="es">Sin falsas promesas. Sin mecanismo oculto. Sin impuesto. Sin lista negra. El contrato es legible y verificable on-chain.<br><br>Todas las wallets son públicas y rastreables en Solscan. El 100 % de la liquidez está bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: no se puede retirar, riesgo de rug cero.<br><br>El equipo ha vendido <strong>cero tokens hasta la fecha</strong>. Transparencia total desde el primer día.</span>
+        <span data-l="en">No fake promises. No hidden mechanism. No tax. No blacklist. The contract is readable and verifiable on-chain.<br><br>All wallets are public and fully trackable on Solscan. 100% of the liquidity is permanently locked via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: it can never be withdrawn. Zero rug risk.<br><br>The team has sold <strong>zero tokens to date</strong>. Full transparency from day one.</span>
+        <span data-l="fr">Pas de fausses promesses. Pas de mécanisme caché. Pas de taxe. Pas de blacklist. Le contrat est lisible et vérifiable on-chain.<br><br>Tous les wallets sont publics et traçables sur Solscan. 100 % de la liquidité est verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: impossible à retirer, risque de rug zéro.<br><br>La team n'a vendu <strong>aucun token à ce jour</strong>. Transparence totale depuis le premier jour.</span>
+        <span data-l="es">Sin falsas promesas. Sin mecanismo oculto. Sin impuesto. Sin lista negra. El contrato es legible y verificable on-chain.<br><br>Todas las wallets son públicas y rastreables en Solscan. El 100 % de la liquidez está bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: no se puede retirar, riesgo de rug cero.<br><br>El equipo ha vendido <strong>cero tokens hasta la fecha</strong>. Transparencia total desde el primer día.</span>
       </p>
 
       <div class="tokenomics-grid">
@@ -2822,7 +2825,7 @@ footer {
         <div class="toko-item">
           <div class="toko-label">Liquidity</div>
           <div class="toko-val g">Locked ✓</div>
-          <div class="toko-sub"><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow);text-decoration:none">Raydium Burn &amp; Earn · Forever</a></div>
+          <div class="toko-sub"><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow);text-decoration:none" rel="noopener">Raydium Burn &amp; Earn · Forever</a></div>
         </div>
         <div class="toko-item">
           <div class="toko-label">
@@ -2858,17 +2861,17 @@ footer {
     </div>
 
     <div class="buy-grid">
-      <a href="https://raydium.io/swap/?inputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" class="buy-card" target="_blank">
+      <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="buy-card" target="_blank" rel="noopener">
         <div class="buy-name">Raydium</div>
         <div class="buy-desc">Primary DEX</div>
         <div class="buy-arr">→</div>
       </a>
-      <a href="https://jup.ag/swap/SOL-DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="buy-card" target="_blank">
+      <a href="https://jup.ag/swap/SOL-DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="buy-card" target="_blank" rel="noopener">
         <div class="buy-name">Jupiter</div>
         <div class="buy-desc">Best price aggregator</div>
         <div class="buy-arr">→</div>
       </a>
-      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="buy-card" target="_blank">
+      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="buy-card" target="_blank" rel="noopener">
         <div class="buy-name">Chart</div>
         <div class="buy-desc">DEX Screener · Live</div>
         <div class="buy-arr">→</div>
@@ -2891,7 +2894,7 @@ footer {
           <span data-l="en">Token creation</span><span data-l="fr">Création du token</span><span data-l="es">Creación del token</span>
         </div>
         <div class="wallet-addr">F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP</div>
-        <a href="https://solscan.io/account/F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP" target="_blank" class="wallet-link">Solscan ↗</a>
+        <a href="https://solscan.io/account/F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
@@ -2899,7 +2902,7 @@ footer {
           <span data-l="en">60M tokens / giveaways &amp; promos</span><span data-l="fr">60M tokens, concours &amp; promos</span><span data-l="es">60M tokens, sorteos &amp; promos</span>
         </div>
         <div class="wallet-addr">HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV</div>
-        <a href="https://solscan.io/account/HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV" target="_blank" class="wallet-link">Solscan ↗</a>
+        <a href="https://solscan.io/account/HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
@@ -2907,7 +2910,7 @@ footer {
           <span data-l="en">Zero sales since listing</span><span data-l="fr">Zéro vente depuis le listing</span><span data-l="es">Cero ventas desde el listing</span>
         </div>
         <div class="wallet-addr">9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm</div>
-        <a href="https://solscan.io/account/9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm" target="_blank" class="wallet-link">Solscan ↗</a>
+        <a href="https://solscan.io/account/9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
@@ -2915,12 +2918,12 @@ footer {
           <span data-l="en">Zero sales since listing</span><span data-l="fr">Zéro vente depuis le listing</span><span data-l="es">Cero ventas desde el listing</span>
         </div>
         <div class="wallet-addr">8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg</div>
-        <a href="https://solscan.io/account/8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg" target="_blank" class="wallet-link">Solscan ↗</a>
+        <a href="https://solscan.io/account/8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-note">
-        <span data-l="en">💧 100% of the LP locked forever via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: zero rug risk. Check it yourself.</span>
-        <span data-l="fr">💧 100 % de la LP verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: risque de rug zéro. Vérifiez vous-mêmes.</span>
-        <span data-l="es">💧 100 % de la LP bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)">Raydium Burn &amp; Earn</a>: riesgo de rug cero. Compruébalo tú mismo.</span>
+        <span data-l="en">💧 100% of the LP locked forever via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: zero rug risk. Check it yourself.</span>
+        <span data-l="fr">💧 100 % de la LP verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: risque de rug zéro. Vérifiez vous-mêmes.</span>
+        <span data-l="es">💧 100 % de la LP bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: riesgo de rug cero. Compruébalo tú mismo.</span>
       </div>
     </div>
   </div>
@@ -3361,7 +3364,7 @@ footer {
     </div>
 
     <div style="text-align:center; margin-top:40px;">
-      <a href="https://raydium.io/swap/?inputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" class="btn-primary" target="_blank" rel="noopener">
+      <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-primary" data-st="acheter-guide" target="_blank" rel="noopener">
         <span data-l="en">⚡ Buy $NES on Raydium</span>
         <span data-l="fr">⚡ Acheter $NES sur Raydium</span>
         <span data-l="es">⚡ Comprar $NES en Raydium</span>
@@ -3607,7 +3610,7 @@ footer {
     </h2>
 
     <div class="comm-grid" style="grid-template-columns:repeat(3,1fr)">
-      <a href="https://x.com/987_nes" class="comm-card" target="_blank">
+      <a href="https://x.com/987_nes" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
         <div class="comm-name">X / Twitter</div>
         <div class="comm-handle">@987_nes</div>
@@ -3627,7 +3630,7 @@ footer {
           <span data-l="es">Visuales · Comunidad</span>
         </div>
       </a>
-      <a href="https://t.me/NES_987" class="comm-card" target="_blank">
+      <a href="https://t.me/NES_987" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
         <div class="comm-name">Telegram Channel</div>
         <div class="comm-handle">t.me/NES_987</div>
@@ -3637,7 +3640,7 @@ footer {
           <span data-l="es">Anuncios · Alpha</span>
         </div>
       </a>
-      <a href="https://t.me/NES_987_Chat" class="comm-card" target="_blank">
+      <a href="https://t.me/NES_987_Chat" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg></div>
         <div class="comm-name">Telegram Chat</div>
         <div class="comm-handle">t.me/NES_987_Chat</div>
@@ -3647,7 +3650,7 @@ footer {
           <span data-l="es">Comunidad · Chat</span>
         </div>
       </a>
-      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="comm-card" target="_blank">
+      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2v18H3V3zm4 4h2v10H7V7zm4-2h2v14h-2V5zm4 4h2v8h-2v-8zm4-4h2v16h-2V5z"/></svg></div>
         <div class="comm-name">Chart</div>
         <div class="comm-handle">DEX Screener</div>
@@ -3657,7 +3660,7 @@ footer {
           <span data-l="es">Precio en vivo · Datos reales</span>
         </div>
       </a>
-      <a href="https://github.com/987nes" class="comm-card" target="_blank">
+      <a href="https://github.com/987nes" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
         <div class="comm-name">GitHub</div>
         <div class="comm-handle">github.com/987nes</div>
@@ -3667,7 +3670,7 @@ footer {
           <span data-l="es">Open source · Verifica todo</span>
         </div>
       </a>
-      <a href="https://www.linkedin.com/company/987nes" class="comm-card" target="_blank">
+      <a href="https://www.linkedin.com/company/987nes" class="comm-card" target="_blank" rel="noopener">
         <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></div>
         <div class="comm-name">LinkedIn</div>
         <div class="comm-handle">linkedin.com/company/987nes</div>
@@ -3705,13 +3708,14 @@ footer {
 </section>
 
 <!-- STICKY PLAY BAR (phones only; shown once the hero is out of view, hidden over #how-to-buy) -->
-<a href="https://dzo.987nes.com/" class="btn-primary sticky-play" id="sticky-play">
+<a href="https://dzo.987nes.com/#de=barre" class="btn-primary sticky-play" id="sticky-play" data-st="jouer-barre">
   <span data-l="en">🎮 Play DZÔ Survivors</span>
   <span data-l="fr">🎮 Jouer à DZÔ Survivors</span>
   <span data-l="es">🎮 Jugar a DZÔ Survivors</span>
 </a>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="container">
     <div class="footer-layout">
@@ -3732,14 +3736,14 @@ footer {
       <div class="f-col">
         <h3>Links</h3>
         <ul>
-          <li><a href="https://x.com/987_nes" target="_blank">X / Twitter</a></li>
+          <li><a href="https://x.com/987_nes" target="_blank" rel="noopener">X / Twitter</a></li>
           <li><a href="https://www.instagram.com/987_nes/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://t.me/NES_987" target="_blank">Telegram Channel</a></li>
-          <li><a href="https://t.me/NES_987_Chat" target="_blank">Telegram Chat</a></li>
-          <li><a href="https://github.com/987nes" target="_blank">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/company/987nes" target="_blank">LinkedIn</a></li>
-          <li><a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" target="_blank">DEX Screener</a></li>
-          <li><a href="https://raydium.io/swap/?inputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank">Raydium</a></li>
+          <li><a href="https://t.me/NES_987" target="_blank" rel="noopener">Telegram Channel</a></li>
+          <li><a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram Chat</a></li>
+          <li><a href="https://github.com/987nes" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/company/987nes" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" target="_blank" rel="noopener">DEX Screener</a></li>
+          <li><a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank" rel="noopener">Raydium</a></li>
           <li><a href="mailto:info@987nes.com">info@987nes.com</a></li>
         </ul>
       </div>
@@ -3749,7 +3753,8 @@ footer {
           <li><a href="whitepaper/" data-lang-link="whitepaper/">Whitepaper</a></li>
           <li><a href="dzo/" data-lang-link="dzo/"><span data-l="en">DZÔ (DZO), the mascot</span><span data-l="fr">DZÔ (DZO), la mascotte</span><span data-l="es">DZÔ (DZO), la mascota</span></a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="survivors/confidentialite/"><span data-l="en">Game privacy</span><span data-l="fr">Confidentialité du jeu</span><span data-l="es">Privacidad del juego</span></a></li>
+          <li><a href="survivors/regles/"><span data-l="en">Game rules</span><span data-l="fr">Règles du jeu</span><span data-l="es">Reglas del juego</span></a></li>
+          <li><a href="survivors/confidentialite/"><span data-l="en">Privacy</span><span data-l="fr">Confidentialité</span><span data-l="es">Privacidad</span></a></li>
           <li><a href="mailto:info@987nes.com">info@987nes.com</a></li>
         </ul>
       </div>
@@ -3903,5 +3908,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   new IntersectionObserver(function (es) { buySeen = es[es.length - 1].isIntersecting; update(); }).observe(buy);
 })();
 </script>
+<script defer src="stats.js"></script>
 </body>
 </html>
