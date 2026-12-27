@@ -37,9 +37,9 @@
 - [Home](https://987nes.com/): token, team, how to buy, FAQ
 - [DZÔ, the mascot](https://987nes.com/dzo/): facts, name origin, disambiguation, artworks
 - [DZÔ Survivors, the game](https://dzo.987nes.com/): play the free browser game
-- [DZÔ Survivors rules](https://987nes.com/survivors/regles/): the rules of the game, in French, German, Italian, Spanish and English
+- [DZÔ Survivors rules](https://dzo.987nes.com/regles/): the rules of the game, in French, German, Italian, Spanish and English
 - [Whitepaper](https://987nes.com/whitepaper/): English, French and Spanish, printable
-- [Privacy](https://987nes.com/survivors/confidentialite/): what the game and the website record, and for how long
+- [Privacy](https://dzo.987nes.com/confidentialite/): what the game and the website record, and for how long
 
 Languages: English by default; French and Spanish on the same pages (language switcher, ?lang=fr or ?lang=es).
 

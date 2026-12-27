@@ -2,7 +2,7 @@
    No cookie, nothing stored in the browser, no third party: one small message to the project's own server
    (api.987nes.com) per page view and per click on a marked link. The server keeps a shortened IP address only.
    Fire-and-forget: if the server is down or unreachable, nothing happens and the site works exactly the same.
-   Details: https://987nes.com/survivors/confidentialite/ */
+   Details: https://dzo.987nes.com/confidentialite/ */
 (function () {
   'use strict';
   var ADRESSE = 'https://api.987nes.com/api/site/visite';

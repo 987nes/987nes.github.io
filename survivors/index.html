@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DZÔ Survivors</title>
 <script>
-/* Le jeu a déménagé (6.12.2026) : 987nes.com/survivors/ → dzo.987nes.com/ ; 987nes.com/survivors-qa/ → dzo.987nes.com/qa/.
+/* Le jeu a déménagé (6.12.2026) : 987nes.com/survivors/ → dzo.987nes.com/ ; 987nes.com/survivors-qa/ aussi (27.12.2026).
    Cette page remplace l'ancien jeu à ses deux adresses. Le navigateur range la mémoire du jeu par adresse : elle l'emporte
    donc avec elle, dans le fragment (#m=…, jamais envoyé à un serveur), et le jeu la range à l'arrivée (une seule fois).
    Elle la renvoie à chaque passage pendant 30 jours (l'arrivée ignore ce qu'elle a déjà), puis l'efface d'ici.
@@ -26,10 +26,10 @@
       cles.sort(function (a, b) { return rang(a) - rang(b) || (a < b ? -1 : 1); });
       var o = {}, n = 0;
       cles.forEach(function (c) { var v = L.getItem(c); if (typeof v === 'string' && n + c.length + v.length <= MAX) { o[c] = v; n += c.length + v.length; } });
-      if (n) frag = (h.length > 1 ? h + '&' : '#') + 'm=' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      if (n && !qa) frag = (h.length > 1 ? h + '&' : '#') + 'm=' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
   } catch (e) {}
-  location.replace(CIBLE + (qa ? 'qa/' : '') + location.search + frag);
+  location.replace(CIBLE + location.search + frag);
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=https://dzo.987nes.com/"></noscript>
