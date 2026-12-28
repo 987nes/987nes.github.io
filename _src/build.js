@@ -143,6 +143,12 @@ function page(P, l) {
 
 for (const P of PAGES) console.log(P.src + ' → ' + LANGUES.map((l) => adresse(P.dossier, l) + ' ' + Math.round(page(P, l) / 1024) + ' Ko').join(', '));
 
+// /en/, /en/dzo/, /en/whitepaper/ tapés à la main : l'anglais est à la racine ; ?lang=en pour passer avant un choix de langue déjà fait
+for (const P of PAGES) {
+  const vers = adresse(P.dossier, 'en'), f = path.join(R, 'en', P.dossier, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>987NES</title>\n<link rel="canonical" href="' + B + vers + '">\n<script>location.replace("' + vers + '?lang=en" + location.hash);</script>\n<meta http-equiv="refresh" content="0; url=' + vers + '">\n</head>\n<body><a href="' + vers + '">987NES</a></body>\n</html>\n');
+}
+
 const IMAGES = { '': ['survivors-home-1200.jpg'], 'dzo/': ['dzo-flag.jpg', 'dzo-closeup.jpg', 'dzo-market.jpg', 'dzo-execution.jpg', 'dzo-nobullshit.jpg'] };
 let plan = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n';
 for (const P of PAGES) for (const l of LANGUES) plan += '  <url>\n    <loc>' + B + adresse(P.dossier, l) + '</loc>\n    <lastmod>' + JOUR + '</lastmod>\n'
