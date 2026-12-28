@@ -26,17 +26,20 @@
 - Motto: "Execution over promise."
 
 ## DZÔ Survivors (the game)
-- DZÔ Survivors (also typed DZO Survivors) is the free browser game of 987NES, playable at https://dzo.987nes.com/ on phone and computer. Nothing to install, nothing to buy.
-- Genre: survivor-like arcade game. DZÔ, the blue monster, stands alone in the old town of Fribourg against hordes of recycled memecoins: frogs, dogs, clowns. His weapons are local: fondue, meringue with double cream, the Bénichon menu.
-- A run lasts ten minutes. Players sign in with Telegram to enter the daily leaderboard; the daily podium is public.
-- Languages: French, German, Italian, Spanish, English.
+- DZÔ Survivors (also typed DZO Survivors) is the free survivor-style arcade game of 987NES, playable at https://dzo.987nes.com/ in the browser, on phone and computer, or inside Telegram. Nothing to install.
+- Goal: steer DZÔ, the blue monster, against hordes of memecoins and clear 50 maps, one city at a time, from Fribourg to San Salvador. A map is cleared by saving the requested poletzes and capturing the requested flags.
+- Poletzes are the in-game currency, earned by playing. The shop sells weapons and upgrades for poletzes; purchases are optional and every map can be cleared without paying anything. Poletzes are not $NES and have no value outside the game.
+- $NES: the game currently gives out no $NES and asks for none.
+- Account: a Telegram account. A first game can be played without an account. 3 lives per day, up to 8 with bonuses.
+- Languages, one address each: [English](https://dzo.987nes.com/), [French](https://dzo.987nes.com/fr), [German](https://dzo.987nes.com/de), [Italian](https://dzo.987nes.com/it), [Spanish](https://dzo.987nes.com/es).
+- Full and current description, kept by the game itself: https://dzo.987nes.com/llms.txt (all the rules in one file: https://dzo.987nes.com/llms-full.txt)
 - Until December 6, 2026 the game was at https://987nes.com/survivors/, which now redirects to https://dzo.987nes.com/.
 - Also listed on itch.io: https://987nes.itch.io/dzo-survivors
 
 ## Pages
 - [Home](https://987nes.com/): token, team, how to buy, FAQ
-- [DZÔ, the mascot](https://987nes.com/dzo/): facts, name origin, disambiguation, artworks
-- [DZÔ Survivors, the game](https://dzo.987nes.com/): play the free browser game
+- [DZÔ, the mascot](https://987nes.com/dzo/): facts, name origin, his game, disambiguation, artworks
+- [DZÔ Survivors, the game](https://dzo.987nes.com/): play the free game, in the browser or in Telegram
 - [DZÔ Survivors rules](https://dzo.987nes.com/regles/): the rules of the game, in French, German, Italian, Spanish and English
 - [Whitepaper](https://987nes.com/whitepaper/): English, French and Spanish, printable
 - [Privacy](https://dzo.987nes.com/confidentialite/): what the game and the website record, and for how long
@@ -60,4 +63,4 @@ Languages: English by default; French and Spanish on the same pages (language sw
 ## Disclaimer
 $NES is a memecoin. Cryptocurrencies are volatile and speculative; nothing on 987nes.com is financial advice.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-28

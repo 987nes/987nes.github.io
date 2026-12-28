@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://987nes.com/">
 <meta property="og:site_name" content="987NES">
 <meta property="og:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
-<meta property="og:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
+<meta property="og:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free game: DZÔ against hordes of memecoins, 50 cities to clear, from Fribourg to San Salvador.">
 <meta property="og:image" content="https://987nes.com/og-image.jpg">
 <meta property="og:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 <meta name="twitter:site" content="@987_nes">
 <meta name="twitter:creator" content="@987_nes">
 <meta name="twitter:title" content="Swiss Memecoin on Solana + Free Game DZÔ Survivors | 987NES ($NES)">
-<meta name="twitter:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free browser game: DZÔ against hordes of recycled memecoins in Fribourg's old town.">
+<meta name="twitter:description" content="987NES: the Swiss memecoin on Solana, born in Fribourg. Play DZÔ Survivors, the free game: DZÔ against hordes of memecoins, 50 cities to clear, from Fribourg to San Salvador.">
 <meta name="twitter:image" content="https://987nes.com/og-image.jpg">
 <meta name="twitter:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 
@@ -936,7 +936,7 @@ section { position: relative; z-index: 1; }
   font-size: 0.95rem;
   color: var(--offwhite);
 }
-.game-bridge a {
+.game-bridge a, #game .dzo-body a {
   color: var(--nes-yellow);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -2239,7 +2239,7 @@ footer {
         "height": 630
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-28",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".hero-tagline", ".hero-sub", "#news .news-card", "#story .container", "#token .container", "#faq .container"]
@@ -2251,12 +2251,13 @@ footer {
       "name": "DZÔ Survivors",
       "alternateName": "DZO Survivors",
       "url": "https://dzo.987nes.com/",
-      "description": "Free survivor-like browser game: DZÔ, the blue monster mascot of 987NES, survives hordes of recycled memecoins in the old town of Fribourg. Ten-minute runs, daily leaderboard with Telegram sign-in.",
+      "description": "Free survivor-like arcade game: DZÔ, the blue monster mascot of 987NES, survives hordes of memecoins and clears 50 maps, one city at a time, from Fribourg to San Salvador. Played in the browser or in Telegram.",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any (web browser)",
-      "gamePlatform": "Web browser",
+      "gamePlatform": ["Web browser", "Telegram"],
       "genre": "Survivor-like arcade",
-      "playMode": "SinglePlayer",
+      "playMode": "https://schema.org/SinglePlayer",
+      "character": { "@id": "https://987nes.com/dzo/#dzo" },
       "inLanguage": ["fr", "de", "it", "es", "en"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -2506,9 +2507,9 @@ footer {
 <a href="https://dzo.987nes.com/#de=bandeau" class="hype-banner" data-st="jouer-bandeau">
   <div class="hype-track" id="hype-track">
     <span class="hype-item">
-      <span data-l="en">🎮 DZÔ Survivors is live. Free. Beat today's podium&nbsp;→</span>
-      <span data-l="fr">🎮 DZÔ Survivors est en ligne. Gratuit. Bats le podium du jour&nbsp;→</span>
-      <span data-l="es">🎮 DZÔ Survivors ya está en línea. Gratis. Supera el podio de hoy&nbsp;→</span>
+      <span data-l="en">🎮 DZÔ Survivors is live. Free. 50 cities to clear&nbsp;→</span>
+      <span data-l="fr">🎮 DZÔ Survivors est en ligne. Gratuit. 50 villes à passer&nbsp;→</span>
+      <span data-l="es">🎮 DZÔ Survivors ya está en línea. Gratis. 50 ciudades por superar&nbsp;→</span>
       <span class="hype-sep" aria-hidden="true">◆</span>
     </span>
   </div>
@@ -2553,9 +2554,9 @@ footer {
     </h1>
 
     <p class="hero-sub">
-      <span data-l="en"><strong>DZÔ Survivors.</strong> Survive 10 minutes in old Fribourg. Free, in your browser.</span>
-      <span data-l="fr"><strong>DZÔ Survivors.</strong> Tiens 10 minutes dans la vieille ville de Fribourg. Gratuit, dans ton navigateur.</span>
-      <span data-l="es"><strong>DZÔ Survivors.</strong> Aguanta 10 minutos en el casco antiguo de Friburgo. Gratis, en tu navegador.</span>
+      <span data-l="en"><strong>DZÔ Survivors.</strong> 50 cities to clear, starting in Fribourg. Free, in your browser.</span>
+      <span data-l="fr"><strong>DZÔ Survivors.</strong> 50 villes à passer, en partant de Fribourg. Gratuit, dans ton navigateur.</span>
+      <span data-l="es"><strong>DZÔ Survivors.</strong> 50 ciudades por superar, empezando por Friburgo. Gratis, en tu navegador.</span>
     </p>
 
     <div class="hero-ctas">
@@ -2600,9 +2601,9 @@ footer {
       </video>
     </a>
     <p class="hero-clip-cap">
-      <span data-l="en">Free · 10 min · phone &amp; desktop</span>
-      <span data-l="fr">Gratuit · 10 min · téléphone et ordinateur</span>
-      <span data-l="es">Gratis · 10 min · móvil y ordenador</span>
+      <span data-l="en">Free · 50 cities · phone &amp; desktop</span>
+      <span data-l="fr">Gratuit · 50 villes · téléphone et ordinateur</span>
+      <span data-l="es">Gratis · 50 ciudades · móvil y ordenador</span>
     </p>
   </div>
 </section>
@@ -2639,19 +2640,19 @@ footer {
 
         <div class="dzo-body">
           <div class="bl en" lang="en">
-            <p><strong>DZÔ Survivors</strong> is the free browser game of 987NES. DZÔ stands alone in the streets of Fribourg against hordes of recycled memecoins: frogs, dogs, clowns. Hold on for ten minutes.</p>
-            <p>Your weapons come from here: fondue moitié-moitié, meringue with Gruyère double cream, and the full Bénichon menu to finish the job.</p>
-            <p>Sign in with Telegram to enter the <strong>daily leaderboard</strong>. Everybody can see the podium. Only one of you is on top of it.</p>
+            <p><strong>DZÔ Survivors</strong> is the free game of 987NES, in your browser or in Telegram. DZÔ stands alone against hordes of memecoins.</p>
+            <p><strong>50 cities to clear</strong>, from Fribourg to San Salvador. In each one: take the flags, fill your purse, move on to the next.</p>
+            <p>You start with what we have here: a raised fist, fondue pots, an alphorn. The rest you unlock with poletzes, the currency you earn by playing. <a href="https://dzo.987nes.com/regles/">The rules →</a></p>
           </div>
           <div class="bl fr" lang="fr" style="display:none">
-            <p><strong>DZÔ Survivors</strong> est le jeu gratuit de 987NES, à jouer dans le navigateur. DZÔ est seul dans les rues de Fribourg face à des hordes de memecoins recyclés : grenouilles, chiens, clowns. Tiens dix minutes.</p>
-            <p>Tes armes viennent d'ici : fondue moitié-moitié, meringue à la crème double de la Gruyère, et le menu de Bénichon complet pour finir le travail.</p>
-            <p>Connecte-toi avec Telegram pour entrer au <strong>classement du jour</strong>. Tout le monde voit le podium. Un seul d'entre vous est tout en haut.</p>
+            <p><strong>DZÔ Survivors</strong> est le jeu gratuit de 987NES, dans ton navigateur ou sur Telegram. DZÔ est seul face à des hordes de memecoins.</p>
+            <p><strong>50 villes à passer</strong>, de Fribourg à San Salvador. Dans chacune : prends les drapeaux, remplis ta bourse, passe à la suivante.</p>
+            <p>Tu pars avec ce qu'on a ici : un poing levé, des caquelons, un cor des Alpes. Le reste se débloque avec les poletzes, la monnaie que tu gagnes en jouant. <a href="https://dzo.987nes.com/regles/fr/">Les règles →</a></p>
           </div>
           <div class="bl es" lang="es" style="display:none">
-            <p><strong>DZÔ Survivors</strong> es el juego gratuito de 987NES, para jugar en el navegador. DZÔ está solo en las calles de Friburgo contra hordas de memecoins reciclados: ranas, perros, payasos. Aguanta diez minutos.</p>
-            <p>Tus armas son de aquí: fondue moitié-moitié, merengue con crema doble de Gruyère y el menú completo de la Bénichon para rematar.</p>
-            <p>Conéctate con Telegram para entrar en la <strong>clasificación del día</strong>. Todos ven el podio. Solo uno está arriba del todo.</p>
+            <p><strong>DZÔ Survivors</strong> es el juego gratuito de 987NES, en tu navegador o en Telegram. DZÔ está solo contra hordas de memecoins.</p>
+            <p><strong>50 ciudades por superar</strong>, de Friburgo a San Salvador. En cada una: coge las banderas, llena tu bolsa y pasa a la siguiente.</p>
+            <p>Empiezas con lo que tenemos aquí: un puño en alto, ollas de fondue, una trompa alpina. El resto se desbloquea con poletzes, la moneda que ganas jugando. <a href="https://dzo.987nes.com/regles/es/">Las reglas →</a></p>
           </div>
         </div>
 
