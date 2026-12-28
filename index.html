@@ -1,7 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Page produite par _src/build.js depuis _src/index.html : ne pas la modifier ici. -->
 <head>
 <meta charset="UTF-8">
+<script>
+(function () {
+  var pages = {"en":"/","fr":"/fr/","es":"/es/"}, ici = 'en', q = new URLSearchParams(location.search), l = q.get('lang'), memo = null;
+  if (l && pages[l]) { try { localStorage.setItem('nes_lang', l); } catch (e) {} q.delete('lang'); }
+  else { l = ici; if (ici === 'en') { try { memo = localStorage.getItem('nes_lang'); } catch (e) {} l = pages[memo] ? memo : 'en'; } }
+  var s = q.toString(); s = s ? '?' + s : '';
+  if (l !== ici) location.replace(pages[l] + s + location.hash);
+  else if (s !== location.search && s.length < location.search.length) history.replaceState(null, '', pages[ici] + s + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- PRIMARY SEO -->
@@ -12,8 +23,8 @@
 <link rel="canonical" href="https://987nes.com/">
 
 <!-- FAVICON -->
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 
 <!-- OPEN GRAPH (Facebook, Telegram, Discord, LinkedIn...) -->
 <meta property="og:type" content="website">
@@ -25,11 +36,11 @@
 <meta property="og:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+
+<!-- TWITTER / X CARD -->
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="es_ES">
-
-<!-- TWITTER / X CARD -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@987_nes">
 <meta name="twitter:creator" content="@987_nes">
@@ -38,7 +49,9 @@
 <meta name="twitter:image" content="https://987nes.com/og-image.jpg">
 <meta name="twitter:image:alt" content="DZÔ, the blue monster mascot of 987NES, the Swiss memecoin on Solana">
 
-<!-- HREFLANG: one URL for all languages, so only x-default -->
+<link rel="alternate" hreflang="en" href="https://987nes.com/">
+<link rel="alternate" hreflang="fr" href="https://987nes.com/fr/">
+<link rel="alternate" hreflang="es" href="https://987nes.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://987nes.com/">
 
 <!-- ROBOTS -->
@@ -48,28 +61,28 @@
 <meta name="theme-color" content="#07080a">
 
 <!-- Fonts are self-hosted (OFL: Bebas Neue, Syne, Space Mono) — same origin, no external CSS, no render blocking -->
-<link rel="preload" as="font" type="font/woff2" href="fonts/bebas-neue-400-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/syne-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/syne-400-latin.woff2" crossorigin>
 <!-- LCP: preload the hero artwork for the current breakpoint -->
-<link rel="preload" as="image" type="image/webp" href="dzo-market.webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="dzo-closeup-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/dzo-market.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/dzo-closeup-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
 
 <style>
 /* ===== SELF-HOSTED FONTS (latin + latin-ext subsets) ===== */
-@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/bebas-neue-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/bebas-neue-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/space-mono-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/space-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/space-mono-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/space-mono-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/syne-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/syne-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/syne-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/syne-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/syne-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/syne-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/syne-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/syne-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
 :root {
   /* Logo-extracted colors */
@@ -256,10 +269,8 @@ nav {
 }
 
 /* LANG */
-[data-l] { display: none; }
-[data-l="en"] { display: inline; }
-.bl { display: none; }
-.bl.en { display: block; }
+
+
 
 /* ===== HERO ===== */
 .hero {
@@ -271,8 +282,8 @@ nav {
   position: relative;
   overflow: hidden;
   background: 58% center / cover no-repeat;
-  background-image: url('dzo-market.jpg');
-  background-image: image-set(url('dzo-market.webp') type('image/webp'), url('dzo-market.jpg') type('image/jpeg'));
+  background-image: url('/dzo-market.jpg');
+  background-image: image-set(url('/dzo-market.webp') type('image/webp'), url('/dzo-market.jpg') type('image/jpeg'));
 }
 
 .hero .hero-bg-overlay {
@@ -1429,8 +1440,8 @@ footer {
     min-height: 84vh;
     justify-content: flex-end;
     background: 50% 35% / cover no-repeat;
-    background-image: url('dzo-closeup-mobile.jpg');
-    background-image: image-set(url('dzo-closeup-mobile.webp') type('image/webp'), url('dzo-closeup-mobile.jpg') type('image/jpeg'));
+    background-image: url('/dzo-closeup-mobile.jpg');
+    background-image: image-set(url('/dzo-closeup-mobile.webp') type('image/webp'), url('/dzo-closeup-mobile.jpg') type('image/jpeg'));
     text-align: left;
   }
   .hero .hero-bg-overlay {
@@ -2106,6 +2117,7 @@ footer {
   .team-linkedin { width: 36px; height: 36px; }
   .f-col a, .comm-handle { display: inline-block; padding: 5px 0; }
 }
+.lang-btn { display: inline-block; text-decoration: none; }
 </style>
 
 <!-- STRUCTURED DATA / JSON-LD -->
@@ -2132,17 +2144,32 @@ footer {
       "foundingLocation": {
         "@type": "Place",
         "name": "Fribourg, Switzerland",
-        "sameAs": ["https://www.wikidata.org/wiki/Q36378", "https://en.wikipedia.org/wiki/Fribourg"]
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q36378",
+          "https://en.wikipedia.org/wiki/Fribourg"
+        ]
       },
       "founder": [
-        { "@id": "https://987nes.com/#dom" },
-        { "@id": "https://987nes.com/#paco" }
+        {
+          "@id": "https://987nes.com/#dom"
+        },
+        {
+          "@id": "https://987nes.com/#paco"
+        }
       ],
       "member": [
-        { "@id": "https://987nes.com/#dom" },
-        { "@id": "https://987nes.com/#paco" },
-        { "@id": "https://987nes.com/#flavien" },
-        { "@id": "https://987nes.com/#luis" }
+        {
+          "@id": "https://987nes.com/#dom"
+        },
+        {
+          "@id": "https://987nes.com/#paco"
+        },
+        {
+          "@id": "https://987nes.com/#flavien"
+        },
+        {
+          "@id": "https://987nes.com/#luis"
+        }
       ],
       "sameAs": [
         "https://x.com/987_nes",
@@ -2158,41 +2185,67 @@ footer {
       "@id": "https://987nes.com/#dom",
       "name": "Dom",
       "jobTitle": "Co-founder, Tech Lead & Developer",
-      "worksFor": { "@id": "https://987nes.com/#organization" },
-      "sameAs": ["https://www.linkedin.com/in/dominique-schaerli-5a4806bb/"]
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/dominique-schaerli-5a4806bb/"
+      ]
     },
     {
       "@type": "Person",
       "@id": "https://987nes.com/#paco",
       "name": "Paco",
       "jobTitle": "Co-founder, Head of Marketing",
-      "worksFor": { "@id": "https://987nes.com/#organization" }
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://987nes.com/#flavien",
       "name": "Flavien",
       "jobTitle": "Head of Business Development",
-      "worksFor": { "@id": "https://987nes.com/#organization" },
-      "sameAs": ["https://www.linkedin.com/in/flavien-nivelle-351a42a2/"]
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/flavien-nivelle-351a42a2/"
+      ]
     },
     {
       "@type": "Person",
       "@id": "https://987nes.com/#luis",
       "name": "Luis",
       "jobTitle": "Technical Advisor",
-      "worksFor": { "@id": "https://987nes.com/#organization" }
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      }
     },
     {
       "@type": "Thing",
       "@id": "https://987nes.com/#nes",
       "name": "NineEightSeven",
-      "alternateName": ["NES", "$NES"],
-      "additionalType": ["https://www.wikidata.org/wiki/Q109536316", "https://www.wikidata.org/wiki/Q13479982"],
+      "alternateName": [
+        "NES",
+        "$NES"
+      ],
+      "additionalType": [
+        "https://www.wikidata.org/wiki/Q109536316",
+        "https://www.wikidata.org/wiki/Q13479982"
+      ],
       "description": "NineEightSeven (acronym and ticker NES, written $NES) is the memecoin token of the 987NES project: an SPL token on the Solana blockchain launched on October 16, 2025, with a fixed supply of 987,654,321, 0% tax, 100% of the liquidity permanently locked via Raydium Burn & Earn and the founders' 20% allocation locked until October 16, 2027 via Streamflow. Official contract address: DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t. Mascot: DZÔ (DZO), the blue monster.",
       "identifier": [
-        { "@type": "PropertyValue", "propertyID": "ticker symbol", "value": "NES" },
-        { "@type": "PropertyValue", "propertyID": "Solana token mint address", "value": "DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" }
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ticker symbol",
+          "value": "NES"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Solana token mint address",
+          "value": "DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t"
+        }
       ],
       "url": "https://987nes.com/#token",
       "sameAs": [
@@ -2204,7 +2257,11 @@ footer {
       "@type": "Thing",
       "@id": "https://987nes.com/dzo/#dzo",
       "name": "DZÔ",
-      "alternateName": ["DZO", "Dzô", "DZÔ the blue monster"],
+      "alternateName": [
+        "DZO",
+        "Dzô",
+        "DZÔ the blue monster"
+      ],
       "additionalType": "https://www.wikidata.org/wiki/Q386208",
       "description": "DZÔ (also written DZO) is the blue monster mascot of 987NES, a Swiss memecoin project whose token is NineEightSeven ($NES) on Solana. DZÔ is a character, not a token: 987NES has no DZO coin, and DZÔ is unrelated to Degen Zoo (DZOO) and Dizocoin (DZO), which are other projects. The name comes from the old Fribourg patois, where it is a playful nickname for the people of Fribourg.",
       "url": "https://987nes.com/dzo/",
@@ -2214,24 +2271,43 @@ footer {
       "@type": "WebSite",
       "@id": "https://987nes.com/#website",
       "name": "987NES",
-      "alternateName": ["987 NES", "987nes.com"],
+      "alternateName": [
+        "987 NES",
+        "987nes.com"
+      ],
       "url": "https://987nes.com/",
-      "inLanguage": ["en", "fr", "es"],
+      "inLanguage": [
+        "en",
+        "fr",
+        "es"
+      ],
       "description": "Official website of 987NES, the Swiss memecoin project behind the NineEightSeven ($NES) token on Solana, and of its mascot DZÔ (DZO), the blue monster.",
-      "publisher": { "@id": "https://987nes.com/#organization" }
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://987nes.com/#webpage",
       "url": "https://987nes.com/",
       "name": "987NES ($NES) · Swiss Memecoin on Solana",
-      "isPartOf": { "@id": "https://987nes.com/#website" },
+      "isPartOf": {
+        "@id": "https://987nes.com/#website"
+      },
       "about": [
-        { "@id": "https://987nes.com/#organization" },
-        { "@id": "https://987nes.com/#nes" },
-        { "@id": "https://dzo.987nes.com/#game" }
+        {
+          "@id": "https://987nes.com/#organization"
+        },
+        {
+          "@id": "https://987nes.com/#nes"
+        },
+        {
+          "@id": "https://dzo.987nes.com/#game"
+        }
       ],
-      "mentions": { "@id": "https://987nes.com/dzo/#dzo" },
+      "mentions": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://987nes.com/og-image.jpg",
@@ -2242,7 +2318,14 @@ footer {
       "dateModified": "2026-12-28",
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": [".hero-tagline", ".hero-sub", "#news .news-card", "#story .container", "#token .container", "#faq .container"]
+        "cssSelector": [
+          ".hero-tagline",
+          ".hero-sub",
+          "#news .news-card",
+          "#story .container",
+          "#token .container",
+          "#faq .container"
+        ]
       }
     },
     {
@@ -2254,17 +2337,36 @@ footer {
       "description": "Free survivor-like arcade game: DZÔ, the blue monster mascot of 987NES, survives hordes of memecoins and clears 50 maps, one city at a time, from Fribourg to San Salvador. Played in the browser or in Telegram.",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Any (web browser)",
-      "gamePlatform": ["Web browser", "Telegram"],
+      "gamePlatform": [
+        "Web browser",
+        "Telegram"
+      ],
       "genre": "Survivor-like arcade",
       "playMode": "https://schema.org/SinglePlayer",
-      "character": { "@id": "https://987nes.com/dzo/#dzo" },
-      "inLanguage": ["fr", "de", "it", "es", "en"],
+      "character": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "inLanguage": [
+        "fr",
+        "de",
+        "it",
+        "es",
+        "en"
+      ],
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CHF"
+      },
       "image": "https://987nes.com/survivors-home-1200.jpg",
       "datePublished": "2026-11-21",
-      "publisher": { "@id": "https://987nes.com/#organization" },
-      "sameAs": ["https://987nes.itch.io/dzo-survivors"]
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://987nes.itch.io/dzo-survivors"
+      ]
     },
     {
       "@type": "NewsArticle",
@@ -2273,11 +2375,23 @@ footer {
       "description": "On October 18, 2026, the 987NES team permanently locked 100% of the $NES/USDC liquidity on Raydium with Burn & Earn. It can never be withdrawn, by anyone.",
       "datePublished": "2026-10-18",
       "dateModified": "2026-10-18",
-      "inLanguage": ["en", "fr", "es"],
-      "about": { "@id": "https://987nes.com/#nes" },
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "inLanguage": [
+        "en",
+        "fr",
+        "es"
+      ],
+      "about": {
+        "@id": "https://987nes.com/#nes"
+      },
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
+      "author": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
       "image": "https://987nes.com/og-image.jpg",
       "mainEntityOfPage": "https://987nes.com/#news",
       "articleBody": "On October 18, 2026, the 987NES team permanently locked 100% of the $NES/USDC liquidity pool on Raydium using Burn & Earn. The LP tokens sit in Raydium's lock program and can never be withdrawn, not even by the team. There is no unlock date. Bitget Wallet and RugCheck show 100% of the LP as locked. On-chain proof: https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM",
@@ -2290,11 +2404,23 @@ footer {
       "description": "A September 2026 parody meme series in which DZÔ (DZO), the blue monster mascot of the Swiss memecoin project 987NES, spoofs famous names. Same monster, different identity: if the name fits, DZO becomes it. These are memes, not tokens, and they are not affiliated with the people or works they reference; the only 987NES token is NineEightSeven ($NES) on Solana.",
       "datePublished": "2026-09-07",
       "dateModified": "2026-09-15",
-      "inLanguage": ["en", "fr", "es"],
-      "about": { "@id": "https://987nes.com/dzo/#dzo" },
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "inLanguage": [
+        "en",
+        "fr",
+        "es"
+      ],
+      "about": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
+      "author": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
       "image": "https://987nes.com/og-image.jpg",
       "mainEntityOfPage": "https://987nes.com/#news"
     },
@@ -2305,10 +2431,20 @@ footer {
       "description": "The 987NES website has been fully refreshed: new DZÔ artworks, cleaner layout, lighter and faster page. Nothing changes on-chain: same contract, locked liquidity and locked team allocation.",
       "datePublished": "2026-09-07",
       "dateModified": "2026-09-07",
-      "inLanguage": ["en", "fr", "es"],
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "inLanguage": [
+        "en",
+        "fr",
+        "es"
+      ],
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
+      "author": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
       "image": "https://987nes.com/og-image.jpg",
       "mainEntityOfPage": "https://987nes.com/#news"
     },
@@ -2319,10 +2455,18 @@ footer {
       "datePublished": "2026-06-09",
       "dateModified": "2026-06-09",
       "inLanguage": "en",
-      "about": { "@id": "https://987nes.com/#flavien" },
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "about": {
+        "@id": "https://987nes.com/#flavien"
+      },
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
+      "author": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
       "image": "https://987nes.com/og-image.jpg",
       "mainEntityOfPage": "https://987nes.com/#news",
       "articleBody": "Flavien has officially joined the 987NES team. He will be in charge of prospecting new partners and investors for the project. This addition reinforces 987NES growing organization and its long-term commitment to building a Swiss memecoin ecosystem on Solana.",
@@ -2335,10 +2479,18 @@ footer {
       "datePublished": "2026-06-07",
       "dateModified": "2026-06-07",
       "inLanguage": "en",
-      "about": { "@id": "https://987nes.com/#nes" },
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
-      "author": { "@id": "https://987nes.com/#organization" },
-      "publisher": { "@id": "https://987nes.com/#organization" },
+      "about": {
+        "@id": "https://987nes.com/#nes"
+      },
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
+      "author": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
       "image": "https://987nes.com/og-image.jpg",
       "mainEntityOfPage": "https://987nes.com/#news",
       "articleBody": "The 987NES team has decided to lock its 20% $NES allocation until October 16, 2027. As a result, no team sales will be possible before this date. This decision was made to once again reassure the community about our intentions and to send a strong signal: 987NES is here for the long term. On-chain proof is verifiable via Streamflow Finance contracts on Solana mainnet.",
@@ -2356,13 +2508,28 @@ footer {
         "value": "20"
       },
       "tool": [
-        {"@type": "HowToTool", "name": "Phantom Wallet"},
-        {"@type": "HowToTool", "name": "Credit or debit card"},
-        {"@type": "HowToTool", "name": "Raydium or Jupiter DEX"}
+        {
+          "@type": "HowToTool",
+          "name": "Phantom Wallet"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Credit or debit card"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Raydium or Jupiter DEX"
+        }
       ],
       "supply": [
-        {"@type": "HowToSupply", "name": "Government-issued ID for KYC"},
-        {"@type": "HowToSupply", "name": "USD 20-50 minimum"}
+        {
+          "@type": "HowToSupply",
+          "name": "Government-issued ID for KYC"
+        },
+        {
+          "@type": "HowToSupply",
+          "name": "USD 20-50 minimum"
+        }
       ],
       "step": [
         {
@@ -2398,7 +2565,9 @@ footer {
     {
       "@type": "FAQPage",
       "@id": "https://987nes.com/#faq",
-      "isPartOf": { "@id": "https://987nes.com/#webpage" },
+      "isPartOf": {
+        "@id": "https://987nes.com/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
@@ -2469,35 +2638,31 @@ footer {
 <!-- NAV -->
 <nav id="nav">
   <a href="#" class="nav-brand" aria-label="987NES">
-    <img src="favicon.png" alt="" width="40" height="40">
+    <img src="/favicon.png" alt="" width="40" height="40">
     <span class="nav-brand-text">987<span class="y">NES</span></span>
   </a>
 
   <ul class="nav-links">
     <li><a href="#story">NineEightSeven</a></li>
     <li><a href="#token">$NES</a></li>
-    <li><a href="#team"><span data-l="en">Team</span><span data-l="fr">Équipe</span><span data-l="es">Equipo</span></a></li>
-    <li><a href="#how-to-buy"><span data-l="en">How to Buy</span><span data-l="fr">Comment Acheter</span><span data-l="es">Cómo Comprar</span></a></li>
+    <li><a href="#team"><span>Team</span></a></li>
+    <li><a href="#how-to-buy"><span>How to Buy</span></a></li>
     <li><a href="#dzo">DZÔ</a></li>
     <li><a href="#whitepaper">White Paper</a></li>
-    <li><a href="#community"><span data-l="en">Community</span><span data-l="fr">Communauté</span><span data-l="es">Comunidad</span></a></li>
+    <li><a href="#community"><span>Community</span></a></li>
   </ul>
 
   <div class="nav-right">
     <div>
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
-      <button class="lang-btn" onclick="setLang('es')">ES</button>
+      <a class="lang-btn active" aria-current="page" href="/" hreflang="en">EN</a>
+      <a class="lang-btn" href="/fr/" hreflang="fr">FR</a>
+      <a class="lang-btn" href="/es/" hreflang="es">ES</a>
     </div>
     <a href="https://dzo.987nes.com/#de=menu" class="btn-nav-play" data-st="jouer-menu">
-      <span data-l="en">🎮 Play</span>
-      <span data-l="fr">🎮 Jouer</span>
-      <span data-l="es">🎮 Jugar</span>
+      <span>🎮 Play</span>
     </a>
     <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-nav-buy" target="_blank" rel="noopener" data-st="acheter-menu">
-      <span data-l="en">⚡ Buy $NES</span>
-      <span data-l="fr">⚡ Acheter</span>
-      <span data-l="es">⚡ Comprar</span>
+      <span>⚡ Buy $NES</span>
     </a>
   </div>
 </nav>
@@ -2507,9 +2672,7 @@ footer {
 <a href="https://dzo.987nes.com/#de=bandeau" class="hype-banner" data-st="jouer-bandeau">
   <div class="hype-track" id="hype-track">
     <span class="hype-item">
-      <span data-l="en">🎮 DZÔ Survivors is live. Free. 50 cities to clear&nbsp;→</span>
-      <span data-l="fr">🎮 DZÔ Survivors est en ligne. Gratuit. 50 villes à passer&nbsp;→</span>
-      <span data-l="es">🎮 DZÔ Survivors ya está en línea. Gratis. 50 ciudades por superar&nbsp;→</span>
+      <span>🎮 DZÔ Survivors is live. Free. 50 cities to clear&nbsp;→</span>
       <span class="hype-sep" aria-hidden="true">◆</span>
     </span>
   </div>
@@ -2536,9 +2699,7 @@ footer {
     <div class="hero-flag">
       <div class="swiss-flag"></div>
       <span class="hero-eyebrow">
-        <span data-l="en">Fribourg, Switzerland · Solana · Born October 16, 2025</span>
-        <span data-l="fr">Fribourg, Suisse · Solana · Né le 16 octobre 2025</span>
-        <span data-l="es">Friburgo, Suiza · Solana · Nacido el 16 de octubre 2025</span>
+        <span>Fribourg, Switzerland · Solana · Born October 16, 2025</span>
       </span>
     </div>
 
@@ -2548,47 +2709,33 @@ footer {
     </div>
 
     <h1 class="hero-tagline">
-      <span data-l="en">The Swiss Memecoin. A crypto token on <span class="accent">Solana.</span></span>
-      <span data-l="fr">Le Memecoin Suisse. Un token crypto sur <span class="accent">Solana.</span></span>
-      <span data-l="es">El Memecoin Suizo. Un token crypto en <span class="accent">Solana.</span></span>
+      <span>The Swiss Memecoin. A crypto token on <span class="accent">Solana.</span></span>
     </h1>
 
     <p class="hero-sub">
-      <span data-l="en"><strong>DZÔ Survivors.</strong> 50 cities to clear, starting in Fribourg. Free, in your browser.</span>
-      <span data-l="fr"><strong>DZÔ Survivors.</strong> 50 villes à passer, en partant de Fribourg. Gratuit, dans ton navigateur.</span>
-      <span data-l="es"><strong>DZÔ Survivors.</strong> 50 ciudades por superar, empezando por Friburgo. Gratis, en tu navegador.</span>
+      <span><strong>DZÔ Survivors.</strong> 50 cities to clear, starting in Fribourg. Free, in your browser.</span>
     </p>
 
     <div class="hero-ctas">
       <a href="https://dzo.987nes.com/#de=hero" class="btn-primary" data-st="jouer-hero">
-        <span data-l="en">🎮 Play free</span>
-        <span data-l="fr">🎮 Jouer gratuitement</span>
-        <span data-l="es">🎮 Jugar gratis</span>
+        <span>🎮 Play free</span>
       </a>
       <a href="https://t.me/NES_987" class="btn-secondary" target="_blank" rel="noopener" data-st="telegram-hero">Telegram ↗</a>
       <a href="#how-to-buy" class="btn-secondary" data-st="guide-achat-hero">
-        <span data-l="en">How to buy $NES →</span>
-        <span data-l="fr">Comment acheter $NES →</span>
-        <span data-l="es">Cómo comprar $NES →</span>
+        <span>How to buy $NES →</span>
       </a>
     </div>
 
     <div class="hero-trust">
       <span class="trust-item"><span class="trust-dot"></span>LP Locked</span>
       <span class="trust-item"><span class="trust-dot"></span>
-        <span data-l="en">Team: Dom, Paco, Luis &amp; Flavien / Wallets public</span>
-        <span data-l="fr">Team: Dom, Paco, Luis &amp; Flavien / Wallets publics</span>
-        <span data-l="es">Equipo: Dom, Paco, Luis &amp; Flavien / Wallets públicas</span>
+        <span>Team: Dom, Paco, Luis &amp; Flavien / Wallets public</span>
       </span>
       <span class="trust-item"><span class="trust-dot"></span>
-        <span data-l="en">Team tokens locked</span>
-        <span data-l="fr">Tokens team verrouillés</span>
-        <span data-l="es">Tokens del equipo bloqueados</span>
+        <span>Team tokens locked</span>
       </span>
       <span class="trust-item"><span class="trust-dot"></span>
-        <span data-l="en">0% Tax</span>
-        <span data-l="fr">0 % de taxe</span>
-        <span data-l="es">0% de impuestos</span>
+        <span>0% Tax</span>
       </span>
     </div>
   </div>
@@ -2596,14 +2743,12 @@ footer {
   <!-- Game card: desktop only (hidden and never loaded at 1024px and below) -->
   <div class="hero-clip">
     <a class="game-card" href="https://dzo.987nes.com/#de=hero-clip" aria-label="Play DZÔ Survivors" data-st="jouer-hero-clip">
-      <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
-        <source src="survivors-clip.mp4" type="video/mp4">
+      <video muted loop playsinline preload="none" poster="/survivors-clip-poster.jpg?v=2" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="/survivors-clip.mp4?v=2" type="video/mp4">
       </video>
     </a>
     <p class="hero-clip-cap">
-      <span data-l="en">Free · 50 cities · phone &amp; desktop</span>
-      <span data-l="fr">Gratuit · 50 villes · téléphone et ordinateur</span>
-      <span data-l="es">Gratis · 50 ciudades · móvil y ordenador</span>
+      <span>Free · 50 cities · phone &amp; desktop</span>
     </p>
   </div>
 </section>
@@ -2630,9 +2775,7 @@ footer {
     <div class="dzo-layout">
       <div class="dzo-text">
         <p class="lbl">
-          <span data-l="en">The Game</span>
-          <span data-l="fr">Le Jeu</span>
-          <span data-l="es">El Juego</span>
+          <span>The Game</span>
         </p>
         <h2 class="ttl">
           DZÔ <span class="y">Survivors.</span>
@@ -2644,46 +2787,30 @@ footer {
             <p><strong>50 cities to clear</strong>, from Fribourg to San Salvador. In each one: take the flags, fill your purse, move on to the next.</p>
             <p>You start with what we have here: a raised fist, fondue pots, an alphorn. The rest you unlock with poletzes, the currency you earn by playing. <a href="https://dzo.987nes.com/regles/">The rules →</a></p>
           </div>
-          <div class="bl fr" lang="fr" style="display:none">
-            <p><strong>DZÔ Survivors</strong> est le jeu gratuit de 987NES, dans ton navigateur ou sur Telegram. DZÔ est seul face à des hordes de memecoins.</p>
-            <p><strong>50 villes à passer</strong>, de Fribourg à San Salvador. Dans chacune : prends les drapeaux, remplis ta bourse, passe à la suivante.</p>
-            <p>Tu pars avec ce qu'on a ici : un poing levé, des caquelons, un cor des Alpes. Le reste se débloque avec les poletzes, la monnaie que tu gagnes en jouant. <a href="https://dzo.987nes.com/regles/fr/">Les règles →</a></p>
-          </div>
-          <div class="bl es" lang="es" style="display:none">
-            <p><strong>DZÔ Survivors</strong> es el juego gratuito de 987NES, en tu navegador o en Telegram. DZÔ está solo contra hordas de memecoins.</p>
-            <p><strong>50 ciudades por superar</strong>, de Friburgo a San Salvador. En cada una: coge las banderas, llena tu bolsa y pasa a la siguiente.</p>
-            <p>Empiezas con lo que tenemos aquí: un puño en alto, ollas de fondue, una trompa alpina. El resto se desbloquea con poletzes, la moneda que ganas jugando. <a href="https://dzo.987nes.com/regles/es/">Las reglas →</a></p>
-          </div>
         </div>
 
         <a href="https://dzo.987nes.com/#de=section" class="btn-primary" data-st="jouer-section">
-          <span data-l="en">🎮 Play now</span>
-          <span data-l="fr">🎮 Jouer maintenant</span>
-          <span data-l="es">🎮 Jugar ahora</span>
+          <span>🎮 Play now</span>
         </a>
         <p class="game-note">
-          <span data-l="en">Free · Phone and computer · Nothing to install · 5 languages</span>
-          <span data-l="fr">Gratuit · Téléphone et ordinateur · Rien à installer · 5 langues</span>
-          <span data-l="es">Gratis · Móvil y ordenador · Nada que instalar · 5 idiomas</span>
+          <span>Free · Phone and computer · Nothing to install · 5 languages</span>
         </p>
         <p class="game-bridge">
-          <span data-l="en">Play first. Then join the people playing: <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
-          <span data-l="fr">Joue d'abord. Rejoins ensuite ceux qui jouent : <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
-          <span data-l="es">Juega primero. Luego únete a los que juegan: <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
+          <span>Play first. Then join the people playing: <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
         </p>
       </div>
       <!-- Real gameplay for phones and tablets (the hero card covers desktop) -->
       <div class="game-clip-mobile">
         <a class="game-card" href="https://dzo.987nes.com/#de=section-clip" aria-label="Play DZÔ Survivors" data-st="jouer-section-clip">
-      <video muted loop playsinline preload="none" poster="survivors-clip-poster.jpg" width="360" height="780" aria-hidden="true" tabindex="-1">
-        <source src="survivors-clip.mp4" type="video/mp4">
+      <video muted loop playsinline preload="none" poster="/survivors-clip-poster.jpg?v=2" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="/survivors-clip.mp4?v=2" type="video/mp4">
       </video>
     </a>
       </div>
       <a class="dzo-img game-img" href="https://dzo.987nes.com/#de=section-image" aria-label="DZÔ Survivors" data-st="jouer-section-image">
         <picture>
-          <source type="image/webp" srcset="survivors-home-800.webp?v=2 800w, survivors-home-1200.webp?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px">
-          <img src="survivors-home-1200.jpg?v=2" srcset="survivors-home-800.jpg?v=2 800w, survivors-home-1200.jpg?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px" width="1200" height="800" alt="DZÔ Survivors: DZÔ, the 987NES blue monster, spinning fondue pots around him and sending a frog flying, in a Fribourg street at night with the cathedral behind" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="/survivors-home-800.webp?v=2 800w, /survivors-home-1200.webp?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px">
+          <img src="/survivors-home-1200.jpg?v=2" srcset="/survivors-home-800.jpg?v=2 800w, /survivors-home-1200.jpg?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px" width="1200" height="800" alt="DZÔ Survivors: DZÔ, the 987NES blue monster, spinning fondue pots around him and sending a frog flying, in a Fribourg street at night with the cathedral behind" loading="lazy" decoding="async">
         </picture>
       </a>
     </div>
@@ -2694,8 +2821,8 @@ footer {
 <!-- CINE BAND · Execution over promise -->
 <div class="cine cine-execution">
   <picture>
-          <source type="image/webp" srcset="dzo-execution-800.webp 800w, dzo-execution-1200.webp 1200w, dzo-execution.webp 2056w" sizes="100vw">
-          <img src="dzo-execution.jpg" srcset="dzo-execution-800.jpg 800w, dzo-execution-1200.jpg 1200w, dzo-execution.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, the 987NES blue monster, at work in a Fribourg workshop: Execution over promise. 0% tax, LP locked, public wallets, public team, on-chain." loading="lazy" decoding="async">
+          <source type="image/webp" srcset="/dzo-execution-800.webp 800w, /dzo-execution-1200.webp 1200w, /dzo-execution.webp 2056w" sizes="100vw">
+          <img src="/dzo-execution.jpg" srcset="/dzo-execution-800.jpg 800w, /dzo-execution-1200.jpg 1200w, /dzo-execution.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, the 987NES blue monster, at work in a Fribourg workshop: Execution over promise. 0% tax, LP locked, public wallets, public team, on-chain." loading="lazy" decoding="async">
         </picture>
 </div>
 
@@ -2706,14 +2833,10 @@ footer {
     <div class="story-grid">
       <div>
         <p class="lbl">
-          <span data-l="en">The Origin Story</span>
-          <span data-l="fr">L'Histoire</span>
-          <span data-l="es">La Historia</span>
+          <span>The Origin Story</span>
         </p>
         <h2 class="ttl">
-          <span data-l="en">Nine. Eight. <span class="y">Seven.</span></span>
-          <span data-l="fr">Neuf. Huit. <span class="y">Sept.</span></span>
-          <span data-l="es">Nueve. Ocho. <span class="y">Siete.</span></span>
+          <span>Nine. Eight. <span class="y">Seven.</span></span>
         </h2>
 
         <div class="story-body">
@@ -2723,53 +2846,31 @@ footer {
             <p>Started as pure speculation and nothing else. In a few months, the project has built what most memecoins never do: a strong identity, an active community, liquidity locked forever and a team that shows its face.</p>
             <p>987NES promises. 987NES delivers. In an ecosystem obsessed with surface-level innovation, that's rare enough to be worth saying twice.</p>
           </div>
-          <div class="bl fr" style="display:none">
-            <p>Le nom dit tout. <strong>NineEightSeven</strong> : une séquence volontairement incomplète. Un compte à rebours permanent. Pas vers quelque chose de promis. Vers quelque chose de décidé.</p>
-            <p>987NES, le <strong>memecoin crypto suisse</strong>, est né le 16 octobre 2025, en Suisse, <strong>en réaction</strong> : aux arnaques, aux faux récits d'utility et au vernis technologique qui masque souvent une réalité simple. La spéculation.</p>
-            <p>Parti d'une spéculation pure et assumée. En quelques mois, le projet a construit ce que la plupart des memecoins n'ont jamais : une identité forte, une communauté active, une liquidité verrouillée pour toujours et une équipe à visage découvert.</p>
-            <p>987NES promet. 987NES délivre. Dans un écosystème obsédé par la façade, c'est suffisamment rare pour mériter d'être dit.</p>
-          </div>
-          <div class="bl es" style="display:none">
-            <p>El nombre lo dice todo. <strong>NineEightSeven</strong>: una secuencia deliberadamente incompleta. Una cuenta regresiva permanente.</p>
-            <p>987NES, el <strong>memecoin cripto suizo</strong>, nació el 16 de octubre de 2025 en Suiza, <strong>como reacción</strong>: a las estafas, los falsos relatos de utilidad y el barniz tecnológico.</p>
-            <p>Empezó como especulación pura. En pocos meses, el proyecto ha construido lo que la mayoría de los memecoins nunca tienen: una identidad fuerte, una comunidad activa, liquidez bloqueada para siempre y un equipo que da la cara.</p>
-            <p>987NES promete. 987NES entrega.</p>
-          </div>
         </div>
 
         <div class="story-pull">
-          <span data-l="en">"Execution over promise."</span>
-          <span data-l="fr">"L'exécution plutôt que la promesse."</span>
-          <span data-l="es">"Ejecución antes que promesa."</span>
+          <span>"Execution over promise."</span>
         </div>
       </div>
 
       <div class="story-right">
         <div class="countdown-block">
           <div class="countdown-label">
-            <span data-l="en">The Name · The Sequence</span>
-            <span data-l="fr">Le Nom · La Séquence</span>
-            <span data-l="es">El Nombre · La Secuencia</span>
+            <span>The Name · The Sequence</span>
           </div>
           <div class="countdown-number">9 · 8 · 7</div>
           <div class="countdown-sub">
-            <span data-l="en">NineEightSeven. Deliberately incomplete.</span>
-            <span data-l="fr">NineEightSeven. Volontairement incomplète.</span>
-            <span data-l="es">NineEightSeven. Deliberadamente incompleta.</span>
+            <span>NineEightSeven. Deliberately incomplete.</span>
           </div>
         </div>
 
         <div class="supply-block">
           <div class="supply-label">
-            <span data-l="en">Total Supply · Logic extended</span>
-            <span data-l="fr">Supply totale · La logique prolongée</span>
-            <span data-l="es">Supply total · La lógica extendida</span>
+            <span>Total Supply · Logic extended</span>
           </div>
           <div class="supply-number">987 654 321</div>
           <div class="supply-sub">
-            <span data-l="en">Tokens · Pressure. Timing. Psychology.</span>
-            <span data-l="fr">Tokens · Pression. Timing. Psychologie.</span>
-            <span data-l="es">Tokens · Presión. Timing. Psicología.</span>
+            <span>Tokens · Pressure. Timing. Psychology.</span>
           </div>
         </div>
 
@@ -2783,39 +2884,29 @@ footer {
   <div class="container sec">
     <p class="lbl">$NES · Solana</p>
     <h2 class="ttl">
-      <span data-l="en">$NES Token on Solana.<br><span class="y">No bullshit.</span></span>
-      <span data-l="fr">$NES Token sur Solana.<br><span class="y">Sans blabla.</span></span>
-      <span data-l="es">$NES Token en Solana.<br><span class="y">Sin tonterías.</span></span>
+      <span>$NES Token on Solana.<br><span class="y">No bullshit.</span></span>
     </h2>
 
     <div class="token-top">
       <p class="token-body">
-        <span data-l="en">No fake promises. No hidden mechanism. No tax. No blacklist. The contract is readable and verifiable on-chain.<br><br>All wallets are public and fully trackable on Solscan. 100% of the liquidity is permanently locked via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: it can never be withdrawn, and anyone can check it on Solscan and RugCheck.<br><br>The team's tokens are <strong>locked on Streamflow until October 16, 2027</strong>, in a contract that cannot be cancelled.</span>
-        <span data-l="fr">Pas de fausses promesses. Pas de mécanisme caché. Pas de taxe. Pas de blacklist. Le contrat est lisible et vérifiable on-chain.<br><br>Tous les wallets sont publics et traçables sur Solscan. 100 % de la liquidité est verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: elle ne peut jamais être retirée, et chacun peut le vérifier sur Solscan et RugCheck.<br><br>Les tokens de la team sont <strong>verrouillés sur Streamflow jusqu'au 16 octobre 2027</strong>, dans un contrat qui ne peut pas être annulé.</span>
-        <span data-l="es">Sin falsas promesas. Sin mecanismo oculto. Sin impuesto. Sin lista negra. El contrato es legible y verificable on-chain.<br><br>Todas las wallets son públicas y rastreables en Solscan. El 100 % de la liquidez está bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: nunca se puede retirar, y cualquiera puede comprobarlo en Solscan y RugCheck.<br><br>Los tokens del equipo están <strong>bloqueados en Streamflow hasta el 16 de octubre de 2027</strong>, en un contrato que no se puede cancelar.</span>
+        <span>No fake promises. No hidden mechanism. No tax. No blacklist. The contract is readable and verifiable on-chain.<br><br>All wallets are public and fully trackable on Solscan. 100% of the liquidity is permanently locked via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: it can never be withdrawn, and anyone can check it on Solscan and RugCheck.<br><br>The team's tokens are <strong>locked on Streamflow until October 16, 2027</strong>, in a contract that cannot be cancelled.</span>
       </p>
 
       <div class="tokenomics-grid">
         <div class="toko-item">
           <div class="toko-label">
-            <span data-l="en">Total Supply</span>
-            <span data-l="fr">Supply totale</span>
-            <span data-l="es">Supply total</span>
+            <span>Total Supply</span>
           </div>
           <div class="toko-val y" style="font-size:1.3rem">987 654 321</div>
           <div class="toko-sub">NES tokens</div>
         </div>
         <div class="toko-item">
           <div class="toko-label">
-            <span data-l="en">Distribution</span>
-            <span data-l="fr">Répartition</span>
-            <span data-l="es">Distribución</span>
+            <span>Distribution</span>
           </div>
           <div class="toko-val" style="font-size:1.1rem">70/20/10</div>
           <div class="toko-sub">
-            <span data-l="en">Market / Founders / Marketing</span>
-            <span data-l="fr">Marché / Fondateurs / Marketing</span>
-            <span data-l="es">Mercado / Fundadores / Marketing</span>
+            <span>Market / Founders / Marketing</span>
           </div>
         </div>
         <div class="toko-item">
@@ -2830,15 +2921,11 @@ footer {
         </div>
         <div class="toko-item">
           <div class="toko-label">
-            <span data-l="en">Team Tokens</span>
-            <span data-l="fr">Tokens Team</span>
-            <span data-l="es">Tokens Equipo</span>
+            <span>Team Tokens</span>
           </div>
           <div class="toko-val g">Locked ✓</div>
           <div class="toko-sub">
-            <span data-l="en">Streamflow, until Oct 16, 2027. Cannot be cancelled.</span>
-            <span data-l="fr">Streamflow, jusqu'au 16.10.2027. Non annulable.</span>
-            <span data-l="es">Streamflow, hasta el 16.10.2027. No cancelable.</span>
+            <span>Streamflow, until Oct 16, 2027. Cannot be cancelled.</span>
           </div>
         </div>
         <div class="toko-item">
@@ -2855,9 +2942,7 @@ footer {
         <div class="ca-addr">DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</div>
       </div>
       <button class="copy-btn" onclick="copyCA()">
-        <span data-l="en">Copy CA</span>
-        <span data-l="fr">Copier</span>
-        <span data-l="es">Copiar</span>
+        <span>Copy CA</span>
       </button>
     </div>
 
@@ -2884,47 +2969,43 @@ footer {
       <div class="wallets-header">
         <div class="wallets-header-title">🔍 Team Wallets</div>
         <div class="wallets-header-sub">
-          <span data-l="en">Public · Fully traceable on Solscan</span>
-          <span data-l="fr">Publics · Traçables sur Solscan</span>
-          <span data-l="es">Públicas · Rastreables en Solscan</span>
+          <span>Public · Fully traceable on Solscan</span>
         </div>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
-          <strong><span data-l="en">Origin Wallet</span><span data-l="fr">Wallet Origine</span><span data-l="es">Wallet Origen</span></strong>
-          <span data-l="en">Token creation</span><span data-l="fr">Création du token</span><span data-l="es">Creación del token</span>
+          <strong><span>Origin Wallet</span></strong>
+          <span>Token creation</span>
         </div>
         <div class="wallet-addr">F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP</div>
         <a href="https://solscan.io/account/F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
-          <strong><span data-l="en">Marketing Wallet</span><span data-l="fr">Wallet Marketing</span><span data-l="es">Wallet Marketing</span></strong>
-          <span data-l="en">60M tokens / giveaways &amp; promos</span><span data-l="fr">60M tokens, concours &amp; promos</span><span data-l="es">60M tokens, sorteos &amp; promos</span>
+          <strong><span>Marketing Wallet</span></strong>
+          <span>60M tokens / giveaways &amp; promos</span>
         </div>
         <div class="wallet-addr">HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV</div>
         <a href="https://solscan.io/account/HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
-          <strong><span data-l="en">Team Wallet 1</span><span data-l="fr">Wallet Team 1</span><span data-l="es">Wallet Equipo 1</span></strong>
-          <span data-l="en">Zero sales since listing</span><span data-l="fr">Zéro vente depuis le listing</span><span data-l="es">Cero ventas desde el listing</span>
+          <strong><span>Team Wallet 1</span></strong>
+          <span>Zero sales since listing</span>
         </div>
         <div class="wallet-addr">9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm</div>
         <a href="https://solscan.io/account/9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-row">
         <div class="wallet-type">
-          <strong><span data-l="en">Team Wallet 2</span><span data-l="fr">Wallet Team 2</span><span data-l="es">Wallet Equipo 2</span></strong>
-          <span data-l="en">Zero sales since listing</span><span data-l="fr">Zéro vente depuis le listing</span><span data-l="es">Cero ventas desde el listing</span>
+          <strong><span>Team Wallet 2</span></strong>
+          <span>Zero sales since listing</span>
         </div>
         <div class="wallet-addr">8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg</div>
         <a href="https://solscan.io/account/8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
       </div>
       <div class="wallet-note">
-        <span data-l="en">💧 100% of the LP locked forever via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: it can never be withdrawn. Check it yourself.</span>
-        <span data-l="fr">💧 100 % de la LP verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: elle ne peut jamais être retirée. Vérifiez vous-mêmes.</span>
-        <span data-l="es">💧 100 % de la LP bloqueada para siempre vía <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: nunca se puede retirar. Compruébalo tú mismo.</span>
+        <span>💧 100% of the LP locked forever via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: it can never be withdrawn. Check it yourself.</span>
       </div>
     </div>
   </div>
@@ -2934,14 +3015,10 @@ footer {
 <section id="team" class="reveal">
   <div class="container sec">
     <p class="lbl">
-      <span data-l="en">Public Team</span>
-      <span data-l="fr">Équipe publique</span>
-      <span data-l="es">Equipo público</span>
+      <span>Public Team</span>
     </p>
     <h2 class="ttl">
-      <span data-l="en">The <span class="y">Team.</span></span>
-      <span data-l="fr">L'<span class="y">Équipe.</span></span>
-      <span data-l="es">El <span class="y">Equipo.</span></span>
+      <span>The <span class="y">Team.</span></span>
     </h2>
 
     <div class="team-grid">
@@ -2949,9 +3026,7 @@ footer {
         <div class="team-avatar">D</div>
         <div class="team-name">Dom</div>
         <div class="team-role">
-          <span data-l="en">Co-founder<br>Tech Lead &amp; Developer</span>
-          <span data-l="fr">Co-fondateur<br>Responsable technique &amp; Dev</span>
-          <span data-l="es">Co-fundador<br>Responsable técnico &amp; Dev</span>
+          <span>Co-founder<br>Tech Lead &amp; Developer</span>
         </div>
         <a class="team-linkedin" href="https://www.linkedin.com/in/dominique-schaerli-5a4806bb/" target="_blank" rel="noopener" aria-label="Dom on LinkedIn">
           <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -2961,18 +3036,14 @@ footer {
         <div class="team-avatar">P</div>
         <div class="team-name">Paco</div>
         <div class="team-role">
-          <span data-l="en">Co-founder<br>Head of Marketing</span>
-          <span data-l="fr">Co-fondateur<br>Responsable Marketing</span>
-          <span data-l="es">Co-fundador<br>Responsable de Marketing</span>
+          <span>Co-founder<br>Head of Marketing</span>
         </div>
       </div>
       <div class="team-card">
         <div class="team-avatar">F</div>
         <div class="team-name">Flavien</div>
         <div class="team-role">
-          <span data-l="en">Head of Business Development<br>Partners &amp; Investors</span>
-          <span data-l="fr">Head of Business Development<br>Partenaires &amp; Investisseurs</span>
-          <span data-l="es">Head of Business Development<br>Socios e Inversores</span>
+          <span>Head of Business Development<br>Partners &amp; Investors</span>
         </div>
         <a class="team-linkedin" href="https://www.linkedin.com/in/flavien-nivelle-351a42a2/" target="_blank" rel="noopener" aria-label="Flavien on LinkedIn">
           <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -2982,18 +3053,14 @@ footer {
         <div class="team-avatar">L</div>
         <div class="team-name">Luis</div>
         <div class="team-role">
-          <span data-l="en">Technical Advisor</span>
-          <span data-l="fr">Conseiller technique</span>
-          <span data-l="es">Asesor técnico</span>
+          <span>Technical Advisor</span>
         </div>
       </div>
     </div>
 
     <div class="team-mottos">
       <p class="team-mottos-label">
-        <span data-l="en">Our Mottos</span>
-        <span data-l="fr">Nos Devises</span>
-        <span data-l="es">Nuestros Lemas</span>
+        <span>Our Mottos</span>
       </p>
       <div class="team-motto">Swiss Precision. <span class="y">Memecoin Revolution.</span></div>
       <div class="team-motto">Swiss Precision. <span class="y">Degen Domination.</span></div>
@@ -3013,41 +3080,29 @@ footer {
             <div class="news-card">
               <div class="news-meta">
                 <span class="news-date">
-                  <span data-l="en">Liquidity &middot; October 2026</span>
-                  <span data-l="fr">Liquidité &middot; Octobre 2026</span>
-                  <span data-l="es">Liquidez &middot; Octubre 2026</span>
+                  <span>Liquidity &middot; October 2026</span>
                 </span>
               </div>
 
               <h2 class="news-title">
-                <span data-l="en">Liquidity Locked <span class="y">Forever</span></span>
-                <span data-l="fr">Liquidité verrouillée <span class="y">à vie</span></span>
-                <span data-l="es">Liquidez bloqueada <span class="y">para siempre</span></span>
+                <span>Liquidity Locked <span class="y">Forever</span></span>
               </h2>
 
               <div class="news-body">
                 <p>
-                  <span data-l="en">On October 18, 2026, we permanently locked 100% of the $NES/USDC liquidity on Raydium with Burn &amp; Earn. It can never be withdrawn, by anyone, not even by us.</span>
-                  <span data-l="fr">Le 18 octobre 2026, nous avons verrouillé définitivement 100 % de la liquidité $NES/USDC sur Raydium avec Burn &amp; Earn. Elle ne pourra jamais être retirée, par personne, pas même par nous.</span>
-                  <span data-l="es">El 18 de octubre de 2026 bloqueamos de forma permanente el 100 % de la liquidez $NES/USDC en Raydium con Burn &amp; Earn. Nunca podrá retirarse, por nadie, ni siquiera por nosotros.</span>
+                  <span>On October 18, 2026, we permanently locked 100% of the $NES/USDC liquidity on Raydium with Burn &amp; Earn. It can never be withdrawn, by anyone, not even by us.</span>
                 </p>
                 <p>
-                  <span data-l="en">No unlock date, no way back: the liquidity stays in the pool for good. Bitget Wallet and RugCheck now show 100% of the LP as locked.</span>
-                  <span data-l="fr">Pas de date de déblocage, pas de retour en arrière : la liquidité reste dans le pool pour toujours. Bitget Wallet et RugCheck affichent désormais 100 % de la LP verrouillée.</span>
-                  <span data-l="es">Sin fecha de desbloqueo, sin vuelta atrás: la liquidez se queda en el pool para siempre. Bitget Wallet y RugCheck ya muestran el 100 % de la LP bloqueada.</span>
+                  <span>No unlock date, no way back: the liquidity stays in the pool for good. Bitget Wallet and RugCheck now show 100% of the LP as locked.</span>
                 </p>
               </div>
 
               <p class="news-tagline">
-                <span data-l="en">No Unlock Date &middot; Cannot Be Withdrawn</span>
-                <span data-l="fr">Aucune date de déblocage &middot; Retrait impossible</span>
-                <span data-l="es">Sin fecha de desbloqueo &middot; Retiro imposible</span>
+                <span>No Unlock Date &middot; Cannot Be Withdrawn</span>
               </p>
 
               <p class="news-proof-label">
-                <span data-l="en">&#128274; On-chain Proof</span>
-                <span data-l="fr">&#128274; Preuve On-chain</span>
-                <span data-l="es">&#128274; Prueba On-chain</span>
+                <span>&#128274; On-chain Proof</span>
               </p>
               <ul class="news-proof-list">
                 <li><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">solscan.io / tx 4E1nXx...PaXaM &#8594;</a></li>
@@ -3061,16 +3116,12 @@ footer {
             <div class="news-card">
               <div class="news-meta">
                 <span class="news-date">
-                  <span data-l="en">DZÔ, the $NES mascot &middot; September 2026</span>
-                  <span data-l="fr">DZÔ, mascotte de $NES &middot; Septembre 2026</span>
-                  <span data-l="es">DZÔ, mascota de $NES &middot; Septiembre 2026</span>
+                  <span>DZÔ, the $NES mascot &middot; September 2026</span>
                 </span>
               </div>
 
               <h2 class="news-title">
-                <span data-l="en">DZO-isation has <span class="y">begun.</span></span>
-                <span data-l="fr">La DZO-isation a <span class="y">commencé.</span></span>
-                <span data-l="es">La DZO-ización ha <span class="y">comenzado.</span></span>
+                <span>DZO-isation has <span class="y">begun.</span></span>
               </h2>
 
               <div class="dzo-names" role="list" aria-label="DZÔ parody names (memes, not tokens)">
@@ -3084,21 +3135,15 @@ footer {
 
               <div class="news-body">
                 <p>
-                  <span data-l="en">You know the original. Now meet the DZO version.</span>
-                  <span data-l="fr">Tu connais l'original. Voici la version DZO.</span>
-                  <span data-l="es">Conoces el original. Ahora conoce la versión DZO.</span>
+                  <span>You know the original. Now meet the DZO version.</span>
                 </p>
                 <p>
-                  <span data-l="en">Same monster. Different identity.</span>
-                  <span data-l="fr">Même monstre. Identité différente.</span>
-                  <span data-l="es">Mismo monstruo. Distinta identidad.</span>
+                  <span>Same monster. Different identity.</span>
                 </p>
               </div>
 
               <p class="news-tagline">
-                <span data-l="en">If the name fits, DZO becomes it.</span>
-                <span data-l="fr">Si le nom colle, DZO le devient.</span>
-                <span data-l="es">Si el nombre encaja, DZO se convierte en él.</span>
+                <span>If the name fits, DZO becomes it.</span>
               </p>
             </div>
           </div>
@@ -3108,35 +3153,25 @@ footer {
             <div class="news-card">
               <div class="news-meta">
                 <span class="news-date">
-                  <span data-l="en">Website &middot; September 2026</span>
-                  <span data-l="fr">Site Web &middot; Septembre 2026</span>
-                  <span data-l="es">Sitio Web &middot; Septiembre 2026</span>
+                  <span>Website &middot; September 2026</span>
                 </span>
               </div>
 
               <h2 class="news-title">
-                <span data-l="en">987nes.com Gets a <span class="y">New Look</span></span>
-                <span data-l="fr">987nes.com fait <span class="y">peau neuve</span></span>
-                <span data-l="es">987nes.com se <span class="y">renueva</span></span>
+                <span>987nes.com Gets a <span class="y">New Look</span></span>
               </h2>
 
               <div class="news-body">
                 <p>
-                  <span data-l="en">The website has been fully refreshed: new DZÔ artworks from top to bottom, a cleaner layout and a lighter, faster page. Same team, same values, sharper look.</span>
-                  <span data-l="fr">Le site a été entièrement rafraîchi : nouveaux visuels de DZÔ de haut en bas, mise en page épurée, page plus légère et plus rapide. Même équipe, mêmes valeurs, un look plus tranchant.</span>
-                  <span data-l="es">El sitio ha sido renovado por completo: nuevas ilustraciones de DZÔ de arriba abajo, un diseño más limpio y una página más ligera y rápida. Mismo equipo, mismos valores, un look más afilado.</span>
+                  <span>The website has been fully refreshed: new DZÔ artworks from top to bottom, a cleaner layout and a lighter, faster page. Same team, same values, sharper look.</span>
                 </p>
                 <p>
-                  <span data-l="en">Nothing changes on-chain: same contract, same locked liquidity, same locked team allocation.</span>
-                  <span data-l="fr">Rien ne change on-chain : même contrat, même liquidité verrouillée, même allocation d'équipe bloquée.</span>
-                  <span data-l="es">Nada cambia on-chain: mismo contrato, misma liquidez bloqueada, misma asignación del equipo bloqueada.</span>
+                  <span>Nothing changes on-chain: same contract, same locked liquidity, same locked team allocation.</span>
                 </p>
               </div>
 
               <p class="news-tagline">
-                <span data-l="en">Not Recycled &middot; Execution over Promise</span>
-                <span data-l="fr">Pas Recyclé &middot; L'Exécution plutôt que la Promesse</span>
-                <span data-l="es">No Reciclado &middot; Ejecución antes que Promesa</span>
+                <span>Not Recycled &middot; Execution over Promise</span>
               </p>
             </div>
           </div>
@@ -3146,35 +3181,25 @@ footer {
             <div class="news-card">
               <div class="news-meta">
                 <span class="news-date">
-                  <span data-l="en">Team Update &middot; June 2026</span>
-                  <span data-l="fr">Update Equipe &middot; Juin 2026</span>
-                  <span data-l="es">Update Equipo &middot; Junio 2026</span>
+                  <span>Team Update &middot; June 2026</span>
                 </span>
               </div>
 
               <h2 class="news-title">
-                <span data-l="en">987NES is Growing &middot; Welcome <span class="y">Flavien</span></span>
-                <span data-l="fr">987NES Grandit &middot; Bienvenue <span class="y">Flavien</span></span>
-                <span data-l="es">987NES Crece &middot; Bienvenido <span class="y">Flavien</span></span>
+                <span>987NES is Growing &middot; Welcome <span class="y">Flavien</span></span>
               </h2>
 
               <div class="news-body">
                 <p>
-                  <span data-l="en">We are excited to announce that Flavien has officially joined the 987NES team.</span>
-                  <span data-l="fr">Nous sommes ravis d'annoncer que Flavien a officiellement rejoint l'equipe 987NES.</span>
-                  <span data-l="es">Nos complace anunciar que Flavien se ha unido oficialmente al equipo 987NES.</span>
+                  <span>We are excited to announce that Flavien has officially joined the 987NES team.</span>
                 </p>
                 <p>
-                  <span data-l="en">He will be in charge of prospecting new partners and investors. Welcome aboard, Flavien!</span>
-                  <span data-l="fr">Il sera en charge de la prospection de nouveaux partenaires et investisseurs. Bienvenue a bord, Flavien !</span>
-                  <span data-l="es">Estara a cargo de la prospeccion de nuevos socios e inversores. Bienvenido a bordo, Flavien!</span>
+                  <span>He will be in charge of prospecting new partners and investors. Welcome aboard, Flavien!</span>
                 </p>
               </div>
 
               <p class="news-tagline">
-                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
-                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
-                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
+                <span>Swiss Precision &middot; Long-Term Conviction</span>
               </p>
             </div>
           </div>
@@ -3184,41 +3209,29 @@ footer {
             <div class="news-card">
               <div class="news-meta">
                 <span class="news-date">
-                  <span data-l="en">Token Allocation &middot; June 2026</span>
-                  <span data-l="fr">Allocation Token &middot; Juin 2026</span>
-                  <span data-l="es">Asignacion Token &middot; Junio 2026</span>
+                  <span>Token Allocation &middot; June 2026</span>
                 </span>
               </div>
 
               <h2 class="news-title">
-                <span data-l="en">Team Tokens Locked Until <span class="y">October 2027</span></span>
-                <span data-l="fr">Tokens de l'Equipe Verrouilles Jusqu'en <span class="y">Octobre 2027</span></span>
-                <span data-l="es">Tokens del Equipo Bloqueados Hasta <span class="y">Octubre 2027</span></span>
+                <span>Team Tokens Locked Until <span class="y">October 2027</span></span>
               </h2>
 
               <div class="news-body">
                 <p>
-                  <span data-l="en">The 987NES team has decided to lock its 20% $NES allocation until October 16, 2027. As a result, no team sales will be possible before this date.</span>
-                  <span data-l="fr">L'equipe 987NES a decide de verrouiller ses 20% d'allocation $NES jusqu'au 16 octobre 2027. Aucune vente de la part de l'equipe ne sera possible avant cette date.</span>
-                  <span data-l="es">El equipo 987NES ha decidido bloquear su 20% de asignacion $NES hasta el 16 de octubre de 2027. Ninguna venta del equipo sera posible antes de esa fecha.</span>
+                  <span>The 987NES team has decided to lock its 20% $NES allocation until October 16, 2027. As a result, no team sales will be possible before this date.</span>
                 </p>
                 <p>
-                  <span data-l="en">This decision was made to once again reassure the community about our intentions and to send a strong signal: 987NES is here for the long term.</span>
-                  <span data-l="fr">Cette decision a ete prise pour rassurer une fois de plus la communaute sur nos intentions et envoyer un signal fort : 987NES est la pour le long terme.</span>
-                  <span data-l="es">Esta decision se ha tomado para tranquilizar una vez mas a la comunidad sobre nuestras intenciones y enviar una senal fuerte: 987NES esta aqui a largo plazo.</span>
+                  <span>This decision was made to once again reassure the community about our intentions and to send a strong signal: 987NES is here for the long term.</span>
                 </p>
               </div>
 
               <p class="news-tagline">
-                <span data-l="en">Swiss Precision &middot; Long-Term Conviction</span>
-                <span data-l="fr">Precision Suisse &middot; Conviction Long Terme</span>
-                <span data-l="es">Precision Suiza &middot; Conviccion a Largo Plazo</span>
+                <span>Swiss Precision &middot; Long-Term Conviction</span>
               </p>
 
               <p class="news-proof-label">
-                <span data-l="en">&#128274; On-chain Proof</span>
-                <span data-l="fr">&#128274; Preuve On-chain</span>
-                <span data-l="es">&#128274; Prueba On-chain</span>
+                <span>&#128274; On-chain Proof</span>
               </p>
               <ul class="news-proof-list">
                 <li><a href="https://app.streamflow.finance/contract/solana/mainnet/89dRjHvp5NehJ8MQ4CeznsZBdX8fmLXfgXyVo34L3Zsa?new" target="_blank" rel="noopener">streamflow.finance / contract 89dRjH...3Zsa &#8594;</a></li>
@@ -3249,19 +3262,13 @@ footer {
   <div class="container sec">
     <div class="htb-header">
       <p class="lbl">
-        <span data-l="en">Beginner Buying Guide</span>
-        <span data-l="fr">Guide d'achat débutant</span>
-        <span data-l="es">Guía de compra para principiantes</span>
+        <span>Beginner Buying Guide</span>
       </p>
       <h2 class="ttl">
-        <span data-l="en">How to Buy <span class="y">$NES</span></span>
-        <span data-l="fr">Comment Acheter <span class="y">$NES</span></span>
-        <span data-l="es">Como Comprar <span class="y">$NES</span></span>
+        <span>How to Buy <span class="y">$NES</span></span>
       </h2>
       <p class="htb-subtitle">
-        <span data-l="en">From zero to $NES in 5 minutes. No prior crypto knowledge required.</span>
-        <span data-l="fr">De zero a $NES en 5 minutes. Aucune connaissance crypto requise.</span>
-        <span data-l="es">De cero a $NES en 5 minutos. Sin conocimientos previos requeridos.</span>
+        <span>From zero to $NES in 5 minutes. No prior crypto knowledge required.</span>
       </p>
     </div>
 
@@ -3270,19 +3277,13 @@ footer {
         <div class="htb-num">01</div>
         <div class="htb-icon">&#128123;</div>
         <div class="htb-title">
-          <span data-l="en">Install Phantom Wallet</span>
-          <span data-l="fr">Installer Phantom Wallet</span>
-          <span data-l="es">Instalar Phantom Wallet</span>
+          <span>Install Phantom Wallet</span>
         </div>
         <p class="htb-desc">
-          <span data-l="en">Download Phantom from phantom.com (browser extension or mobile app). Create a new wallet and write down your 12-word seed phrase on paper. Never share it. Never type it online.</span>
-          <span data-l="fr">Telecharge Phantom depuis phantom.com (extension navigateur ou app mobile). Cree un nouveau wallet et note ta seed phrase de 12 mots sur papier. Ne la partage jamais. Ne la tape jamais en ligne.</span>
-          <span data-l="es">Descarga Phantom desde phantom.com (extension de navegador o app movil). Crea una nueva wallet y anota tu frase de 12 palabras en papel. Nunca la compartas. Nunca la escribas online.</span>
+          <span>Download Phantom from phantom.com (browser extension or mobile app). Create a new wallet and write down your 12-word seed phrase on paper. Never share it. Never type it online.</span>
         </p>
         <p class="htb-warn">
-          <span data-l="en">Important: Phantom now supports multiple chains (Solana, Ethereum, Bitcoin, Base...). For $NES, only Solana matters. Always check the network is set to Solana before any action.</span>
-          <span data-l="fr">Important : Phantom supporte desormais plusieurs chains (Solana, Ethereum, Bitcoin, Base...). Pour le $NES, seule Solana compte. Verifie toujours que le reseau selectionne est bien Solana avant toute action.</span>
-          <span data-l="es">Importante: Phantom ahora soporta multiples chains (Solana, Ethereum, Bitcoin, Base...). Para $NES, solo Solana importa. Siempre verifica que la red seleccionada sea Solana antes de cualquier accion.</span>
+          <span>Important: Phantom now supports multiple chains (Solana, Ethereum, Bitcoin, Base...). For $NES, only Solana matters. Always check the network is set to Solana before any action.</span>
         </p>
         <a href="https://phantom.com" target="_blank" rel="noopener" class="htb-link">phantom.com &#8594;</a>
       </div>
@@ -3291,19 +3292,13 @@ footer {
         <div class="htb-num">02</div>
         <div class="htb-icon">&#128179;</div>
         <div class="htb-title">
-          <span data-l="en">Buy SOL with Credit Card</span>
-          <span data-l="fr">Acheter du SOL par Carte</span>
-          <span data-l="es">Comprar SOL con Tarjeta</span>
+          <span>Buy SOL with Credit Card</span>
         </div>
         <p class="htb-desc">
-          <span data-l="en">Open Phantom, tap "Buy" and choose Solana (SOL) - not wrapped SOL on Ethereum. Pay with credit/debit card via MoonPay or Coinbase Pay. Start small ($20-50) to test the flow. Wait 2-5 minutes for SOL to land in your wallet.</span>
-          <span data-l="fr">Ouvre Phantom, tape "Acheter" et choisis Solana (SOL) - pas du wrapped SOL sur Ethereum. Paie par carte de credit/debit via MoonPay ou Coinbase Pay. Commence petit (20-50 CHF) pour tester. Attends 2-5 minutes que le SOL arrive dans ton wallet.</span>
-          <span data-l="es">Abre Phantom, toca "Comprar" y elige Solana (SOL) - no wrapped SOL en Ethereum. Paga con tarjeta via MoonPay o Coinbase Pay. Empieza con poco (20-50 USD) para probar. Espera 2-5 minutos a que llegue el SOL.</span>
+          <span>Open Phantom, tap "Buy" and choose Solana (SOL) - not wrapped SOL on Ethereum. Pay with credit/debit card via MoonPay or Coinbase Pay. Start small ($20-50) to test the flow. Wait 2-5 minutes for SOL to land in your wallet.</span>
         </p>
         <p class="htb-warn">
-          <span data-l="en">KYC required: MoonPay/Coinbase Pay will ask for ID verification (passport or ID card, sometimes selfie) before allowing card payment. 5-10 minutes the first time. Done once for life.</span>
-          <span data-l="fr">KYC requis : MoonPay/Coinbase Pay demandent une verification d'identite (passeport ou carte d'identite, parfois selfie) avant d'autoriser le paiement carte. 5-10 minutes la premiere fois. A faire une seule fois.</span>
-          <span data-l="es">KYC requerido: MoonPay/Coinbase Pay piden verificacion de identidad (pasaporte o DNI, a veces selfie) antes de autorizar el pago con tarjeta. 5-10 minutos la primera vez. Solo se hace una vez.</span>
+          <span>KYC required: MoonPay/Coinbase Pay will ask for ID verification (passport or ID card, sometimes selfie) before allowing card payment. 5-10 minutes the first time. Done once for life.</span>
         </p>
       </div>
 
@@ -3311,14 +3306,10 @@ footer {
         <div class="htb-num">03</div>
         <div class="htb-icon">&#128260;</div>
         <div class="htb-title">
-          <span data-l="en">Swap SOL for $NES</span>
-          <span data-l="fr">Swap SOL contre $NES</span>
-          <span data-l="es">Swap SOL por $NES</span>
+          <span>Swap SOL for $NES</span>
         </div>
         <p class="htb-desc">
-          <span data-l="en">Go to Raydium or use Phantom's built-in Swap. Paste the $NES contract address (verify it matches below). Set the SOL amount and confirm. Keep a small SOL reserve (~0.01) for future transaction fees.</span>
-          <span data-l="fr">Va sur Raydium ou utilise le Swap integre de Phantom. Colle l'adresse contrat $NES (verifie qu'elle correspond ci-dessous). Choisis le montant de SOL et confirme. Garde un peu de SOL (~0.01) pour les frais de transaction futurs.</span>
-          <span data-l="es">Ve a Raydium o usa el Swap integrado de Phantom. Pega la direccion del contrato $NES (verifica que coincida abajo). Elige el monto de SOL y confirma. Manten un poco de SOL (~0.01) para futuras tarifas.</span>
+          <span>Go to Raydium or use Phantom's built-in Swap. Paste the $NES contract address (verify it matches below). Set the SOL amount and confirm. Keep a small SOL reserve (~0.01) for future transaction fees.</span>
         </p>
         <code class="htb-ca">DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>
       </div>
@@ -3327,55 +3318,39 @@ footer {
         <div class="htb-num">04</div>
         <div class="htb-icon">&#127881;</div>
         <div class="htb-title">
-          <span data-l="en">You hold $NES</span>
-          <span data-l="fr">Tu detiens du $NES</span>
-          <span data-l="es">Ya tienes $NES</span>
+          <span>You hold $NES</span>
         </div>
         <p class="htb-desc">
-          <span data-l="en">$NES appears in your Phantom tokens list. Welcome to the Swiss memecoin. HODL, trade, or stick around. Join the community on Telegram and X for updates.</span>
-          <span data-l="fr">Le $NES apparait dans tes tokens Phantom. Bienvenue dans le Swiss memecoin. HODL, trade, ou reste dans le coin. Rejoins la communaute sur Telegram et X pour les updates.</span>
-          <span data-l="es">$NES aparece en tu lista de tokens Phantom. Bienvenido al Swiss memecoin. HODL, trade, o quedate por aqui. Unete a la comunidad en Telegram y X.</span>
+          <span>$NES appears in your Phantom tokens list. Welcome to the Swiss memecoin. HODL, trade, or stick around. Join the community on Telegram and X for updates.</span>
         </p>
       </div>
     </div>
 
     <div class="htb-safety">
       <p class="htb-safety-title">
-        <span data-l="en">Safety Tips</span>
-        <span data-l="fr">Conseils de Securite</span>
-        <span data-l="es">Consejos de Seguridad</span>
+        <span>Safety Tips</span>
       </p>
       <ul class="htb-safety-list">
         <li>
-          <span data-l="en">Never share your 12-word seed phrase with anyone, not even "support"</span>
-          <span data-l="fr">Ne partage jamais ta seed phrase de 12 mots, meme avec un "support"</span>
-          <span data-l="es">Nunca compartas tu frase de 12 palabras, ni siquiera con un "soporte"</span>
+          <span>Never share your 12-word seed phrase with anyone, not even "support"</span>
         </li>
         <li>
-          <span data-l="en">Always verify the $NES contract address before swapping. Beware of fakes.</span>
-          <span data-l="fr">Verifie toujours l'adresse contrat $NES avant de swap. Attention aux faux.</span>
-          <span data-l="es">Siempre verifica la direccion del contrato $NES antes de cambiar. Cuidado con falsificaciones.</span>
+          <span>Always verify the $NES contract address before swapping. Beware of fakes.</span>
         </li>
         <li>
-          <span data-l="en">Only buy what you can afford to lose.</span>
-          <span data-l="fr">N'achète que ce que tu peux te permettre de perdre.</span>
-          <span data-l="es">Solo compra lo que puedas permitirte perder.</span>
+          <span>Only buy what you can afford to lose.</span>
         </li>
       </ul>
     </div>
 
     <div style="text-align:center; margin-top:40px;">
       <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-primary" data-st="acheter-guide" target="_blank" rel="noopener">
-        <span data-l="en">⚡ Buy $NES on Raydium</span>
-        <span data-l="fr">⚡ Acheter $NES sur Raydium</span>
-        <span data-l="es">⚡ Comprar $NES en Raydium</span>
+        <span>⚡ Buy $NES on Raydium</span>
       </a>
     </div>
 
     <p class="htb-more">
-      <span data-l="en">Want to go deeper? Read the official Solana memecoins guide by Phantom: </span>
-      <span data-l="fr">Pour aller plus loin ? Lis le guide officiel Solana memecoins de Phantom : </span>
-      <span data-l="es">Para profundizar? Lee la guia oficial de Solana memecoins por Phantom: </span>
+      <span>Want to go deeper? Read the official Solana memecoins guide by Phantom: </span>
       <a href="https://phantom.com/learn/crypto-101/solana-memecoins-tokens" target="_blank" rel="noopener" class="htb-link">phantom.com/learn &#8594;</a>
     </p>
   </div>
@@ -3387,20 +3362,16 @@ footer {
     <div class="dzo-layout">
       <div class="dzo-img">
         <picture>
-          <source type="image/webp" srcset="dzo-flag-800.webp 800w, dzo-flag-1200.webp 1200w, dzo-flag.webp 1448w" sizes="(max-width: 1024px) 100vw, 610px">
-          <img src="dzo-flag.jpg" srcset="dzo-flag-800.jpg 800w, dzo-flag-1200.jpg 1200w, dzo-flag.jpg 1448w" sizes="(max-width: 1024px) 100vw, 610px" width="1448" height="1086" alt="DZÔ, the 987NES blue monster, planting the Swiss flag on a pile of recycled memecoins above Fribourg: not recycled, not a frog, not a dog, not a clown" loading="lazy" decoding="async">
+          <source type="image/webp" srcset="/dzo-flag-800.webp 800w, /dzo-flag-1200.webp 1200w, /dzo-flag.webp 1448w" sizes="(max-width: 1024px) 100vw, 610px">
+          <img src="/dzo-flag.jpg" srcset="/dzo-flag-800.jpg 800w, /dzo-flag-1200.jpg 1200w, /dzo-flag.jpg 1448w" sizes="(max-width: 1024px) 100vw, 610px" width="1448" height="1086" alt="DZÔ, the 987NES blue monster, planting the Swiss flag on a pile of recycled memecoins above Fribourg: not recycled, not a frog, not a dog, not a clown" loading="lazy" decoding="async">
         </picture>
       </div>
       <div class="dzo-text">
         <p class="lbl">
-          <span data-l="en">The Mascot</span>
-          <span data-l="fr">La Mascotte</span>
-          <span data-l="es">La Mascota</span>
+          <span>The Mascot</span>
         </p>
         <h2 class="ttl">
-          <span data-l="en">Meet <span class="y">DZÔ.</span></span>
-          <span data-l="fr">Rencontrez <span class="y">DZÔ.</span></span>
-          <span data-l="es">Conoce a <span class="y">DZÔ.</span></span>
+          <span>Meet <span class="y">DZÔ.</span></span>
         </h2>
 
         <div class="dzo-body">
@@ -3411,26 +3382,13 @@ footer {
             <p>He doesn't smile. He shows teeth. Not out of anger. Out of knowledge.</p>
             <p>DZÔ has no token of his own: the monster's coin is $NES.</p>
           </div>
-          <div class="bl fr" lang="fr" style="display:none">
-            <p><strong>DZÔ</strong> (souvent écrit DZO) est le monstre bleu, mascotte de 987NES, le memecoin suisse <strong>$NES</strong> sur Solana. Son nom vient du <strong>vieux patois fribourgeois</strong>, le dialecte francoprovençal des vallées de la Gruyère, où c'est le surnom familier des Fribourgeois.</p>
-            <p>Pas un animal déjà vu. Pas un mème recyclé. Le monstre bleu est devenu un marqueur fort et différenciant. Immédiatement identifiable. Impossible à confondre.</p>
-            <p>Il ne sourit pas. Il montre les dents. Pas par colère. Par connaissance.</p>
-            <p>DZÔ n'a pas de token à lui : la crypto du monstre, c'est $NES.</p>
-          </div>
-          <div class="bl es" lang="es" style="display:none">
-            <p><strong>DZÔ</strong> (a menudo escrito DZO) es el monstruo azul, mascota de 987NES, el memecoin suizo <strong>$NES</strong> en Solana. Su nombre viene del <strong>viejo patois friburgués</strong>, donde es el apodo popular de los friburgueses.</p>
-            <p>No un animal ya visto. No un meme reciclado. Inmediatamente identificable. Imposible de confundir.</p>
-            <p>DZÔ no tiene token propio: la cripto del monstruo es $NES.</p>
-          </div>
         </div>
 
         <div class="dzo-quote">
-          <span data-l="en">"The market fed the monster.<br>Fribourg gave it teeth."</span>
-          <span data-l="fr">"Le marché a nourri le monstre.<br>Fribourg lui a donné des dents."</span>
-          <span data-l="es">"El mercado alimentó al monstruo.<br>Fribourg le dio sus dientes."</span>
+          <span>"The market fed the monster.<br>Fribourg gave it teeth."</span>
         </div>
         <div class="dzo-patois">Patois Gruérien · Fribourg · Suisse</div>
-        <a href="dzo/" class="htb-link dzo-more" data-lang-link="dzo/"><span data-l="en">Everything about DZÔ &#8594;</span><span data-l="fr">Tout sur DZÔ &#8594;</span><span data-l="es">Todo sobre DZÔ &#8594;</span></a>
+        <a href="/dzo/" class="htb-link dzo-more"><span>Everything about DZÔ &#8594;</span></a>
       </div>
     </div>
   </div>
@@ -3440,8 +3398,8 @@ footer {
 <!-- CINE BAND · No bullshit -->
 <div class="cine cine-nobullshit">
   <picture>
-          <source type="image/webp" srcset="dzo-nobullshit-800.webp 800w, dzo-nobullshit-1200.webp 1200w, dzo-nobullshit.webp 2056w" sizes="100vw">
-          <img src="dzo-nobullshit.jpg" srcset="dzo-nobullshit-800.jpg 800w, dzo-nobullshit-1200.jpg 1200w, dzo-nobullshit.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, the 987NES blue monster, tearing up memecoin bullshit: no bullshit, Swiss memecoin, real values. Fribourg builds different." loading="lazy" decoding="async">
+          <source type="image/webp" srcset="/dzo-nobullshit-800.webp 800w, /dzo-nobullshit-1200.webp 1200w, /dzo-nobullshit.webp 2056w" sizes="100vw">
+          <img src="/dzo-nobullshit.jpg" srcset="/dzo-nobullshit-800.jpg 800w, /dzo-nobullshit-1200.jpg 1200w, /dzo-nobullshit.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, the 987NES blue monster, tearing up memecoin bullshit: no bullshit, Swiss memecoin, real values. Fribourg builds different." loading="lazy" decoding="async">
         </picture>
 </div>
 
@@ -3451,29 +3409,21 @@ footer {
     <div class="wp-layout">
       <div>
         <p class="lbl">
-          <span data-l="en">Documentation</span>
-          <span data-l="fr">Documentation</span>
-          <span data-l="es">Documentación</span>
+          <span>Documentation</span>
         </p>
         <h2 class="ttl">
-          <span data-l="en">Read the <span class="y">Whitepaper.</span></span>
-          <span data-l="fr">Lire le <span class="y">Whitepaper.</span></span>
-          <span data-l="es">Leer el <span class="y">Whitepaper.</span></span>
+          <span>Read the <span class="y">Whitepaper.</span></span>
         </h2>
         <p class="wp-body">
-          <span data-l="en">Everything you need to know about $NES. No inflation, no padding. Just the facts, from a <strong>public team</strong> whose tokens are locked until October 16, 2027.</span>
-          <span data-l="fr">Tout ce que vous devez savoir sur $NES. Sans inflation, sans rembourrage. Juste les faits, d'une <strong>équipe publique</strong> dont les tokens sont verrouillés jusqu'au 16 octobre 2027.</span>
-          <span data-l="es">Todo lo que necesitas saber sobre $NES. Sin inflación, sin relleno. Solo los hechos, de un <strong>equipo público</strong> cuyos tokens están bloqueados hasta el 16 de octubre de 2027.</span>
+          <span>Everything you need to know about $NES. No inflation, no padding. Just the facts, from a <strong>public team</strong> whose tokens are locked until October 16, 2027.</span>
         </p>
       </div>
       <div class="wp-btns">
-        <a href="whitepaper/" class="wp-btn" data-lang-link="whitepaper/">
-          <span><span data-l="en">📄 Read the Whitepaper</span><span data-l="fr">📄 Lire le Whitepaper</span><span data-l="es">📄 Leer el Whitepaper</span></span><span>→</span>
+        <a href="/whitepaper/" class="wp-btn">
+          <span><span>📄 Read the Whitepaper</span></span><span>→</span>
         </a>
         <p class="wp-note">
-          <span data-l="en">Web version · EN, FR, ES · printable as PDF from the page</span>
-          <span data-l="fr">Version web · EN, FR, ES · imprimable en PDF depuis la page</span>
-          <span data-l="es">Versión web · EN, FR, ES · imprimible en PDF desde la página</span>
+          <span>Web version · EN, FR, ES · printable as PDF from the page</span>
         </p>
       </div>
     </div>
@@ -3485,14 +3435,10 @@ footer {
 <section id="faq" class="reveal">
   <div class="container sec">
     <p class="lbl">
-      <span data-l="en">Straight answers</span>
-      <span data-l="fr">Réponses directes</span>
-      <span data-l="es">Respuestas directas</span>
+      <span>Straight answers</span>
     </p>
     <h2 class="ttl">
-      <span data-l="en">Questions. <span class="y">Answers.</span></span>
-      <span data-l="fr">Questions. <span class="y">Réponses.</span></span>
-      <span data-l="es">Preguntas. <span class="y">Respuestas.</span></span>
+      <span>Questions. <span class="y">Answers.</span></span>
     </h2>
 
     <div class="bl en" lang="en">
@@ -3528,71 +3474,7 @@ footer {
       </div>
     </div>
 
-    <div class="bl fr" lang="fr" style="display:none">
-      <div class="faq-grid">
-        <div class="faq-item">
-          <h3>Qu'est-ce que 987NES ($NES) ?</h3>
-          <p>987NES est un projet de memecoin suisse sur la blockchain Solana, lancé le 16 octobre 2025 à Fribourg, en Suisse. Son token, NineEightSeven ($NES), a une offre fixe de 987 654 321 tokens, aucune taxe de transaction, 100 % de la liquidité verrouillée à vie via Raydium Burn &amp; Earn et une équipe publique (rôles et wallets affichés sur le site) : Dom, Paco, Luis et Flavien.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Qu'est-ce que le memecoin DZO ? 987NES a-t-il un token DZO ?</h3>
-          <p>987NES n'a pas de token DZO. DZÔ, souvent écrit DZO, est le monstre bleu, mascotte de 987NES, et le memecoin qui l'accompagne est $NES sur Solana. Les tokens aux tickers DZO ou DZOO, comme Dizocoin (DZO) ou Degen Zoo (DZOO), n'ont aucun lien avec 987NES.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Que signifie DZÔ ?</h3>
-          <p>DZÔ vient du vieux patois fribourgeois, le dialecte francoprovençal des vallées de la Gruyère, où c'est le surnom familier des Fribourgeois. Le monstre bleu est un personnage original de 987NES : pas recyclé, pas une grenouille, pas un chien, pas un clown.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Quelle est l'adresse officielle du contrat $NES ?</h3>
-          <p>L'adresse officielle du contrat $NES sur Solana est <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Il faut toujours la vérifier avant un swap : les faux tokens copient les noms et les tickers.</p>
-        </div>
-        <div class="faq-item">
-          <h3>La liquidité est-elle verrouillée ? Les tokens de l'équipe sont-ils bloqués ?</h3>
-          <p>100 % de la liquidité $NES est verrouillée à vie via Raydium Burn &amp; Earn (impossible à retirer), et la transaction de verrouillage est publique sur <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">Solscan</a>. L'allocation des fondateurs (20 %) est bloquée jusqu'au 16 octobre 2027 via Streamflow, dans un contrat qui ne peut pas être annulé.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Comment acheter du $NES ?</h3>
-          <p>Installer le wallet Phantom, y acheter du SOL par carte, puis échanger le SOL contre du $NES sur Raydium ou Jupiter avec l'adresse officielle du contrat <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Environ 5 minutes : suivre le <a href="#how-to-buy">guide débutant</a> pas à pas sur 987nes.com.</p>
-        </div>
-        <div class="faq-item">
-          <h3>987NES, NineEightSeven, NES, DZÔ : qui est qui ?</h3>
-          <p>987NES est le projet : son nom, son site 987nes.com et le nom de ses comptes X et Instagram. NineEightSeven est le nom complet de son token, et NES, écrit $NES, en est l'acronyme et le ticker. DZÔ, souvent écrit DZO, est la mascotte. Le nom joue sur un compte à rebours volontairement incomplet : 9, 8, 7. $NES n'a aucun lien avec le token Nesa (NES).</p>
-        </div>
-      </div>
-    </div>
 
-    <div class="bl es" lang="es" style="display:none">
-      <div class="faq-grid">
-        <div class="faq-item">
-          <h3>¿Qué es 987NES ($NES)?</h3>
-          <p>987NES es un proyecto de memecoin suizo en la blockchain Solana, lanzado el 16 de octubre de 2025 en Friburgo (Fribourg), Suiza. Su token, NineEightSeven ($NES), tiene un suministro fijo de 987 654 321 tokens, 0 % de impuesto por transacción, el 100 % de la liquidez bloqueada para siempre vía Raydium Burn &amp; Earn y un equipo público (roles y wallets visibles en el sitio): Dom, Paco, Luis y Flavien.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Qué es el memecoin DZO? ¿Tiene 987NES un token DZO?</h3>
-          <p>987NES no tiene token DZO. DZÔ, a menudo escrito DZO, es el monstruo azul, mascota de 987NES, y el memecoin que lo acompaña es $NES en Solana. Los tokens con los tickers DZO o DZOO, como Dizocoin (DZO) o Degen Zoo (DZOO), no tienen relación con 987NES.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Qué significa DZÔ?</h3>
-          <p>DZÔ viene del viejo patois friburgués, el dialecto francoprovenzal de los valles de la Gruyère, donde es el apodo popular de los friburgueses. El monstruo azul es un personaje original de 987NES: no reciclado, ni rana, ni perro, ni payaso.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Cuál es la dirección oficial del contrato $NES?</h3>
-          <p>La dirección oficial del contrato $NES en Solana es <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Verifícala siempre antes de un swap: los tokens falsos copian nombres y tickers.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿La liquidez está bloqueada? ¿Están bloqueados los tokens del equipo?</h3>
-          <p>El 100 % de la liquidez de $NES está bloqueada para siempre vía Raydium Burn &amp; Earn (no se puede retirar), con la transacción de bloqueo pública en <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">Solscan</a>. La asignación de los fundadores (20 %) está bloqueada hasta el 16 de octubre de 2027 vía Streamflow, en un contrato que no se puede cancelar.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Cómo comprar $NES?</h3>
-          <p>Instala la wallet Phantom, compra SOL dentro de Phantom con tarjeta y luego cambia SOL por $NES en Raydium o Jupiter con la dirección oficial del contrato <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Unos 5 minutos: sigue la <a href="#how-to-buy">guía para principiantes</a> paso a paso en 987nes.com.</p>
-        </div>
-        <div class="faq-item">
-          <h3>987NES, NineEightSeven, NES, DZÔ: ¿quién es quién?</h3>
-          <p>987NES es el proyecto: su nombre, su sitio 987nes.com y el nombre de sus cuentas de X e Instagram. NineEightSeven es el nombre completo de su token, y NES, escrito $NES, es su acrónimo y ticker. DZÔ, a menudo escrito DZO, es la mascota. El nombre juega con una cuenta regresiva deliberadamente incompleta: 9, 8, 7. $NES no tiene relación con el token Nesa (NES).</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -3600,14 +3482,10 @@ footer {
 <section id="community" class="reveal">
   <div class="container sec">
     <p class="lbl">
-      <span data-l="en">Join the Community</span>
-      <span data-l="fr">Rejoins la Communauté</span>
-      <span data-l="es">Únete a la Comunidad</span>
+      <span>Join the Community</span>
     </p>
     <h2 class="ttl">
-      <span data-l="en">$NES doesn't wait to be <span class="y">found.</span></span>
-      <span data-l="fr">$NES n'attend pas d'être <span class="y">trouvé.</span></span>
-      <span data-l="es">$NES no espera a ser <span class="y">encontrado.</span></span>
+      <span>$NES doesn't wait to be <span class="y">found.</span></span>
     </h2>
 
     <div class="comm-grid" style="grid-template-columns:repeat(3,1fr)">
@@ -3616,9 +3494,7 @@ footer {
         <div class="comm-name">X / Twitter</div>
         <div class="comm-handle">@987_nes</div>
         <div class="comm-desc">
-          <span data-l="en">Daily content · DZÔ army</span>
-          <span data-l="fr">Contenu quotidien · Armée DZÔ</span>
-          <span data-l="es">Contenido diario · Ejército DZÔ</span>
+          <span>Daily content · DZÔ army</span>
         </div>
       </a>
       <a href="https://www.instagram.com/987_nes/" class="comm-card" target="_blank" rel="noopener">
@@ -3626,9 +3502,7 @@ footer {
         <div class="comm-name">Instagram</div>
         <div class="comm-handle">@987_nes</div>
         <div class="comm-desc">
-          <span data-l="en">Visuals · Community</span>
-          <span data-l="fr">Visuels · Communauté</span>
-          <span data-l="es">Visuales · Comunidad</span>
+          <span>Visuals · Community</span>
         </div>
       </a>
       <a href="https://t.me/NES_987" class="comm-card" target="_blank" rel="noopener">
@@ -3636,9 +3510,7 @@ footer {
         <div class="comm-name">Telegram Channel</div>
         <div class="comm-handle">t.me/NES_987</div>
         <div class="comm-desc">
-          <span data-l="en">Announcements · Alpha</span>
-          <span data-l="fr">Annonces · Alpha</span>
-          <span data-l="es">Anuncios · Alpha</span>
+          <span>Announcements · Alpha</span>
         </div>
       </a>
       <a href="https://t.me/NES_987_Chat" class="comm-card" target="_blank" rel="noopener">
@@ -3646,9 +3518,7 @@ footer {
         <div class="comm-name">Telegram Chat</div>
         <div class="comm-handle">t.me/NES_987_Chat</div>
         <div class="comm-desc">
-          <span data-l="en">Community · Talk · Share</span>
-          <span data-l="fr">Communauté · Discussion</span>
-          <span data-l="es">Comunidad · Chat</span>
+          <span>Community · Talk · Share</span>
         </div>
       </a>
       <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="comm-card" target="_blank" rel="noopener">
@@ -3656,9 +3526,7 @@ footer {
         <div class="comm-name">Chart</div>
         <div class="comm-handle">DEX Screener</div>
         <div class="comm-desc">
-          <span data-l="en">Live price · Real data</span>
-          <span data-l="fr">Prix live · Données réelles</span>
-          <span data-l="es">Precio en vivo · Datos reales</span>
+          <span>Live price · Real data</span>
         </div>
       </a>
       <a href="https://github.com/987nes" class="comm-card" target="_blank" rel="noopener">
@@ -3666,9 +3534,7 @@ footer {
         <div class="comm-name">GitHub</div>
         <div class="comm-handle">github.com/987nes</div>
         <div class="comm-desc">
-          <span data-l="en">Open source · Verify everything</span>
-          <span data-l="fr">Open source · Tout vérifier</span>
-          <span data-l="es">Open source · Verifica todo</span>
+          <span>Open source · Verify everything</span>
         </div>
       </a>
       <a href="https://www.linkedin.com/company/987nes" class="comm-card" target="_blank" rel="noopener">
@@ -3676,9 +3542,7 @@ footer {
         <div class="comm-name">LinkedIn</div>
         <div class="comm-handle">linkedin.com/company/987nes</div>
         <div class="comm-desc">
-          <span data-l="en">The company · Official</span>
-          <span data-l="fr">L'entreprise · Officiel</span>
-          <span data-l="es">La empresa · Oficial</span>
+          <span>The company · Official</span>
         </div>
       </a>
       <a href="mailto:info@987nes.com" class="comm-card">
@@ -3686,23 +3550,17 @@ footer {
         <div class="comm-name">Email</div>
         <div class="comm-handle">info@987nes.com</div>
         <div class="comm-desc">
-          <span data-l="en">987NES inquiries · Press · Contact</span>
-          <span data-l="fr">987NES · Presse · Contact</span>
-          <span data-l="es">987NES · Prensa · Contacto</span>
+          <span>987NES inquiries · Press · Contact</span>
         </div>
       </a>
     </div>
 
     <div class="closing">
       <div class="closing-big">
-        <span data-l="en">Nine. Eight. <span class="y">Seven.</span></span>
-        <span data-l="fr">Neuf. Huit. <span class="y">Sept.</span></span>
-        <span data-l="es">Nueve. Ocho. <span class="y">Siete.</span></span>
+        <span>Nine. Eight. <span class="y">Seven.</span></span>
       </div>
       <div class="closing-sub">
-        <span data-l="en">The countdown never stops. Neither do we.</span>
-        <span data-l="fr">Le compte à rebours ne s'arrête jamais. Nous non plus.</span>
-        <span data-l="es">La cuenta regresiva nunca se detiene. Nosotros tampoco.</span>
+        <span>The countdown never stops. Neither do we.</span>
       </div>
     </div>
   </div>
@@ -3710,9 +3568,7 @@ footer {
 
 <!-- STICKY PLAY BAR (phones only; shown once the hero is out of view, hidden over #how-to-buy) -->
 <a href="https://dzo.987nes.com/#de=barre" class="btn-primary sticky-play" id="sticky-play" data-st="jouer-barre">
-  <span data-l="en">🎮 Play DZÔ Survivors</span>
-  <span data-l="fr">🎮 Jouer à DZÔ Survivors</span>
-  <span data-l="es">🎮 Jugar a DZÔ Survivors</span>
+  <span>🎮 Play DZÔ Survivors</span>
 </a>
 
 <!-- FOOTER -->
@@ -3722,7 +3578,7 @@ footer {
     <div class="footer-layout">
       <div class="f-brand">
         <a href="#" class="f-logo">
-          <img src="favicon.png" alt="" width="38" height="38">
+          <img src="/favicon.png" alt="" width="38" height="38">
           <span class="f-logo-text">987<span>NES</span></span>
         </a>
         <div class="f-tagline">
@@ -3751,11 +3607,11 @@ footer {
       <div class="f-col">
         <h3>Docs</h3>
         <ul>
-          <li><a href="whitepaper/" data-lang-link="whitepaper/">Whitepaper</a></li>
-          <li><a href="dzo/" data-lang-link="dzo/"><span data-l="en">DZÔ (DZO), the mascot</span><span data-l="fr">DZÔ (DZO), la mascotte</span><span data-l="es">DZÔ (DZO), la mascota</span></a></li>
+          <li><a href="/whitepaper/">Whitepaper</a></li>
+          <li><a href="/dzo/"><span>DZÔ (DZO), the mascot</span></a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="https://dzo.987nes.com/regles/"><span data-l="en">Game rules</span><span data-l="fr">Règles du jeu</span><span data-l="es">Reglas del juego</span></a></li>
-          <li><a href="https://dzo.987nes.com/confidentialite/"><span data-l="en">Privacy</span><span data-l="fr">Confidentialité</span><span data-l="es">Privacidad</span></a></li>
+          <li><a href="https://dzo.987nes.com/regles/"><span>Game rules</span></a></li>
+          <li><a href="https://dzo.987nes.com/confidentialite/"><span>Privacy</span></a></li>
           <li><a href="mailto:info@987nes.com">info@987nes.com</a></li>
         </ul>
       </div>
@@ -3764,44 +3620,19 @@ footer {
     <div class="footer-bottom">
       <div class="f-copy">
         © 2026 987NES ·
-        <span data-l="en">Swiss Precision. Long-Term Conviction.</span>
-        <span data-l="fr">Précision Suisse. Conviction Long Terme.</span>
-        <span data-l="es">Precisión Suiza. Convicción a Largo Plazo.</span>
+        <span>Swiss Precision. Long-Term Conviction.</span>
       </div>
       <div class="f-disc">
-        <span data-l="en">Cryptocurrency investments involve significant risk. Not financial advice. DYOR.</span>
-        <span data-l="fr">Les investissements crypto comportent des risques significatifs. Pas un conseil financier. DYOR.</span>
-        <span data-l="es">Las criptomonedas conllevan riesgos significativos. No es asesoramiento financiero. DYOR.</span>
+        <span>Cryptocurrency investments involve significant risk. Not financial advice. DYOR.</span>
       </div>
     </div>
   </div>
 </footer>
 
 <script>
-function setLang(l) {
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.trim().toLowerCase() === l);
-  });
-  document.querySelectorAll('[data-l]').forEach(el => {
-    el.style.display = el.getAttribute('data-l') === l ? 'inline' : 'none';
-  });
-  document.querySelectorAll('.bl').forEach(el => {
-    el.style.display = el.classList.contains(l) ? 'block' : 'none';
-  });
-  document.documentElement.lang = l;
-  // sub-pages open in the chosen language; English keeps the clean URL that search engines index
-  document.querySelectorAll('a[data-lang-link]').forEach(a => {
-    a.href = a.getAttribute('data-lang-link') + (l === 'en' ? '' : '?lang=' + l);
-  });
-  try { localStorage.setItem('nes_lang', l); } catch (e) {}
-}
-(function () {
-  var ok = ['en', 'fr', 'es'], asked = null, saved = null;
-  // ?lang=fr / ?lang=es in the address wins over the saved choice (links from the sub-pages and llms.txt use it)
-  try { asked = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  try { saved = localStorage.getItem('nes_lang'); } catch (e) {}
-  setLang(ok.indexOf(asked) >= 0 ? asked : ok.indexOf(saved) >= 0 ? saved : 'en');
-})();
+document.querySelectorAll('a.lang-btn').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('nes_lang', a.hreflang); } catch (e) { a.search = '?lang=' + a.hreflang; } });
+});
 
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
@@ -3909,6 +3740,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   new IntersectionObserver(function (es) { buySeen = es[es.length - 1].isIntersecting; update(); }).observe(buy);
 })();
 </script>
-<script defer src="stats.js"></script>
+<script defer src="/stats.js"></script>
 </body>
 </html>

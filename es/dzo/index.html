@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- Page produite par _src/build.js depuis _src/dzo.html : ne pas la modifier ici. -->
+<head>
+<meta charset="UTF-8">
+<script>
+(function () {
+  var pages = {"en":"/dzo/","fr":"/fr/dzo/","es":"/es/dzo/"}, ici = 'es', q = new URLSearchParams(location.search), l = q.get('lang'), memo = null;
+  if (l && pages[l]) { try { localStorage.setItem('nes_lang', l); } catch (e) {} q.delete('lang'); }
+  else { l = ici; if (ici === 'en') { try { memo = localStorage.getItem('nes_lang'); } catch (e) {} l = pages[memo] ? memo : pages[(navigator.language || 'en').slice(0, 2)] ? navigator.language.slice(0, 2) : 'en'; } }
+  var s = q.toString(); s = s ? '?' + s : '';
+  if (l !== ici) location.replace(pages[l] + s + location.hash);
+  else if (s !== location.search && s.length < location.search.length) history.replaceState(null, '', pages[ici] + s + location.hash);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memecoin DZO: DZÔ, el monstruo azul de $NES | 987NES</title>
+<meta name="description" content="DZÔ (DZO) es el monstruo azul, mascota de 987NES, el memecoin suizo en Solana. No hay token DZO: el memecoin de DZÔ es $NES. Nombre, juego, imágenes, preguntas.">
+<meta name="author" content="987NES Team">
+<link rel="canonical" href="https://987nes.com/es/dzo/">
+<link rel="alternate" hreflang="en" href="https://987nes.com/dzo/">
+<link rel="alternate" hreflang="fr" href="https://987nes.com/fr/dzo/">
+<link rel="alternate" hreflang="es" href="https://987nes.com/es/dzo/">
+<link rel="alternate" hreflang="x-default" href="https://987nes.com/dzo/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://987nes.com/es/dzo/">
+<meta property="og:site_name" content="987NES">
+<meta property="og:title" content="DZÔ (DZO), el monstruo azul de $NES">
+<meta property="og:description" content="DZÔ es la mascota de 987NES, el memecoin suizo en Solana. No hay token DZO: el memecoin de DZÔ es $NES. No reciclado. Ni rana. Ni perro. Ni payaso.">
+<meta property="og:image" content="https://987nes.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DZÔ, el monstruo azul mascota de 987NES">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@987_nes">
+<meta name="twitter:title" content="DZÔ (DZO), el monstruo azul de $NES">
+<meta name="twitter:description" content="DZÔ es la mascota de 987NES, el memecoin suizo en Solana. No hay token DZO: el memecoin de DZÔ es $NES. No reciclado. Ni rana. Ni perro. Ni payaso.">
+<meta name="twitter:image" content="https://987nes.com/og-image.jpg">
+
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/syne-400-latin.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/dzo-closeup-1200.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/dzo-closeup-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://987nes.com/es/dzo/#webpage",
+      "url": "https://987nes.com/es/dzo/",
+      "name": "Memecoin DZO: DZÔ, el monstruo azul de $NES | 987NES",
+      "description": "DZÔ (DZO) es el monstruo azul, mascota de 987NES, el memecoin suizo en Solana. No hay token DZO: el memecoin de DZÔ es $NES. Nombre, juego, imágenes, preguntas.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://987nes.com/#website"
+      },
+      "about": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "mentions": [
+        {
+          "@id": "https://987nes.com/#nes"
+        },
+        {
+          "@id": "https://987nes.com/#organization"
+        },
+        {
+          "@id": "https://dzo.987nes.com/#game"
+        }
+      ],
+      "primaryImageOfPage": {
+        "@id": "https://987nes.com/dzo/#img-flag"
+      },
+      "breadcrumb": {
+        "@id": "https://987nes.com/es/dzo/#breadcrumb"
+      },
+      "datePublished": "2026-09-15",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "Thing",
+      "@id": "https://987nes.com/dzo/#dzo",
+      "name": "DZÔ",
+      "alternateName": [
+        "DZO",
+        "Dzô",
+        "DZÔ the blue monster"
+      ],
+      "additionalType": "https://www.wikidata.org/wiki/Q386208",
+      "description": "DZÔ (also written DZO) is the blue monster mascot of 987NES, a Swiss memecoin project whose token is NineEightSeven ($NES) on Solana. DZÔ is a character, not a token: 987NES has no DZO coin, and DZÔ is unrelated to Degen Zoo (DZOO) and Dizocoin (DZO), which are other projects. The name comes from the old Fribourg patois, the Franco-Provençal dialect of the Gruyère valleys, where it is a playful nickname for the people of Fribourg.",
+      "url": "https://987nes.com/dzo/",
+      "image": [
+        {
+          "@id": "https://987nes.com/dzo/#img-flag"
+        },
+        {
+          "@id": "https://987nes.com/dzo/#img-closeup"
+        },
+        {
+          "@id": "https://987nes.com/dzo/#img-market"
+        },
+        {
+          "@id": "https://987nes.com/dzo/#img-execution"
+        },
+        {
+          "@id": "https://987nes.com/dzo/#img-nobullshit"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "https://987nes.com/dzo/#webpage"
+        },
+        {
+          "@id": "https://dzo.987nes.com/#game"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://987nes.com/#organization",
+      "name": "987NES",
+      "url": "https://987nes.com/",
+      "logo": "https://987nes.com/favicon.png",
+      "sameAs": [
+        "https://x.com/987_nes",
+        "https://www.instagram.com/987_nes/",
+        "https://t.me/NES_987",
+        "https://www.linkedin.com/company/987nes",
+        "https://github.com/987nes"
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "https://987nes.com/#nes",
+      "name": "NineEightSeven",
+      "alternateName": [
+        "NES",
+        "$NES"
+      ],
+      "additionalType": "https://www.wikidata.org/wiki/Q109536316",
+      "description": "NineEightSeven (acronym and ticker NES, written $NES) is the memecoin token of the 987NES project, an SPL token on Solana. Official contract address: DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ticker symbol",
+          "value": "NES"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Solana token mint address",
+          "value": "DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t"
+        }
+      ],
+      "url": "https://987nes.com/#token"
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://dzo.987nes.com/#game",
+      "name": "DZÔ Survivors",
+      "alternateName": "DZO Survivors",
+      "url": "https://dzo.987nes.com/",
+      "description": "Juego arcade gratuito: DZÔ, el monstruo azul mascota de 987NES, sobrevive a hordas de memecoins y supera 50 mapas, una ciudad cada vez, de Friburgo a San Salvador. En el navegador o en Telegram.",
+      "gamePlatform": [
+        "Web browser",
+        "Telegram"
+      ],
+      "isAccessibleForFree": true,
+      "character": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://987nes.com/#website",
+      "name": "987NES",
+      "url": "https://987nes.com/"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://987nes.com/dzo/#img-flag",
+      "contentUrl": "https://987nes.com/dzo-flag.jpg",
+      "width": 1448,
+      "height": 1086,
+      "creditText": "987NES",
+      "creator": {
+        "@type": "Organization",
+        "name": "987NES"
+      },
+      "copyrightNotice": "© 987NES"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://987nes.com/dzo/#img-closeup",
+      "contentUrl": "https://987nes.com/dzo-closeup.jpg",
+      "width": 1448,
+      "height": 1086,
+      "creditText": "987NES",
+      "creator": {
+        "@type": "Organization",
+        "name": "987NES"
+      },
+      "copyrightNotice": "© 987NES"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://987nes.com/dzo/#img-market",
+      "contentUrl": "https://987nes.com/dzo-market.jpg",
+      "width": 2056,
+      "height": 765,
+      "creditText": "987NES",
+      "creator": {
+        "@type": "Organization",
+        "name": "987NES"
+      },
+      "copyrightNotice": "© 987NES"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://987nes.com/dzo/#img-execution",
+      "contentUrl": "https://987nes.com/dzo-execution.jpg",
+      "width": 2056,
+      "height": 765,
+      "creditText": "987NES",
+      "creator": {
+        "@type": "Organization",
+        "name": "987NES"
+      },
+      "copyrightNotice": "© 987NES"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://987nes.com/dzo/#img-nobullshit",
+      "contentUrl": "https://987nes.com/dzo-nobullshit.jpg",
+      "width": 2056,
+      "height": 765,
+      "creditText": "987NES",
+      "creator": {
+        "@type": "Organization",
+        "name": "987NES"
+      },
+      "copyrightNotice": "© 987NES"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://987nes.com/es/dzo/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "987NES",
+          "item": "https://987nes.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DZÔ, la mascota",
+          "item": "https://987nes.com/es/dzo/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://987nes.com/es/dzo/#faq",
+      "isPartOf": {
+        "@id": "https://987nes.com/es/dzo/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo comprar el memecoin DZO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comprando $NES, el token de 987NES, el proyecto de DZÔ: instala Phantom, compra SOL y luego cambia SOL por $NES en Raydium o Jupiter con la dirección oficial del contrato DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t. La guía paso a paso está en 987nes.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿DZÔ tiene relación con Degen Zoo (DZOO) o Dizocoin (DZO)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Degen Zoo (DZOO) y Dizocoin (DZO) son proyectos cripto distintos, en otras blockchains. DZÔ es la mascota de 987NES, un memecoin suizo en Solana, y no tiene ticker propio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el precio de la moneda DZO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DZÔ no tiene moneda ni precio propio. El token de su proyecto es $NES: su precio en vivo está en DEX Screener."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es la DZO-ización?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una serie de memes paródicos iniciada en septiembre de 2026 en la que DZÔ parodia nombres famosos. Son memes protagonizados por la mascota, no tokens, sin relación con las personas u obras a las que aluden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde seguir a DZÔ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En los canales oficiales de 987NES: X e Instagram @987_nes, el canal de Telegram t.me/NES_987 y el sitio 987nes.com."
+          }
+        }
+      ],
+      "inLanguage": "es"
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+/* metric-matched fallback so the layout barely moves when Syne arrives (same as the whitepaper) */
+@font-face { font-family: 'Syne Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 111%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  --nes-blue: #0e5fa0;
+  --nes-yellow: #f0d020; --nes-yellow-dim: #b89a18;
+  --black: #07080a; --dark: #0d1117; --slate: #1c2535;
+  --white: #f4f6fa; --offwhite: #d8dce8; --gray: #7a8499; --gray-mid: #a0a8be;
+  --display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Syne', 'Syne Fallback', 'Segoe UI', Arial, sans-serif;
+  --code: 'Space Mono', Consolas, monospace;
+  --radius: 10px; --radius-sm: 7px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: var(--body); font-size: 17px; line-height: 1.7; overflow-x: hidden; }
+a { color: var(--nes-yellow); }
+img { max-width: 100%; }
+
+
+
+/* NAV (same as home and whitepaper) */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; background: rgba(7,8,10,0.97); border-bottom: 1px solid rgba(14,95,160,0.25); padding: 0 56px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-brand img { width: 40px; height: 40px; border-radius: 50%; }
+.nav-brand-text { font-family: var(--display); font-size: 1.6rem; letter-spacing: 3px; color: var(--white); }
+.nav-brand-text .y { color: var(--nes-yellow); }
+.nav-back { font-family: var(--body); font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); text-decoration: none; }
+.nav-back:hover { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 18px; }
+.nav-right > div { display: flex; gap: 4px; }
+.lang-btn { font-family: var(--body); font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; color: var(--gray); background: none; border: 1px solid var(--slate); padding: 5px 10px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.lang-btn.active, .lang-btn:hover { color: var(--nes-yellow); border-color: var(--nes-yellow-dim); }
+.btn-nav-buy { font-family: var(--body); font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: var(--black); background: var(--nes-yellow); padding: 10px 22px; text-decoration: none; border-radius: var(--radius-sm); font-weight: 800; white-space: nowrap; transition: all 0.2s; }
+.btn-nav-buy:hover { background: var(--white); }
+
+/* HEADER: the answer comes first, above the fold */
+.dz-hero { position: relative; padding: 140px 56px 56px; overflow: hidden; background: var(--black); min-height: 560px; }
+.dz-hero::before { content: ''; position: absolute; inset: 0; background: 72% 30% / cover no-repeat; background-image: url('/dzo-closeup-1200.jpg'); background-image: image-set(url('/dzo-closeup-1200.webp') type('image/webp'), url('/dzo-closeup-1200.jpg') type('image/jpeg')); opacity: 0.34; }
+.dz-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--black) 18%, rgba(7,8,10,0.7) 55%, rgba(7,8,10,0.35) 100%), linear-gradient(to bottom, rgba(7,8,10,0.4) 0%, transparent 40%, var(--black) 100%); }
+.dz-hero .inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+.lbl { font-family: var(--body); font-size: 0.62rem; letter-spacing: 6px; text-transform: uppercase; color: var(--nes-yellow); margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+.lbl::before { content: ''; width: 28px; height: 1px; background: var(--nes-yellow); flex-shrink: 0; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.6rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -1px; color: var(--white); }
+h1 .alt { color: var(--gray-mid); font-size: 0.55em; letter-spacing: 1px; }
+h1 .y { color: var(--nes-yellow); }
+.lead { font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.6; color: var(--offwhite); margin-top: 24px; max-width: 36em; }
+.lead strong { color: var(--white); }
+.ca { font-family: var(--code); font-size: 0.78rem; letter-spacing: 0.5px; color: var(--nes-yellow); word-break: break-all; padding: 14px 16px; border: 1px solid rgba(240,208,32,0.25); background: rgba(7,8,10,0.6); border-radius: var(--radius-sm); margin-top: 26px; max-width: 34em; }
+.ca span { display: block; font-family: var(--body); font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 6px; }
+
+/* CONTENT */
+.dz-wrap { max-width: 1100px; margin: 0 auto; padding: 16px 56px 40px; }
+article { max-width: 72ch; }
+article section { padding: 38px 0; border-top: 1px solid rgba(14,95,160,0.15); }
+article section:first-of-type { border-top: 0; padding-top: 12px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 4vw, 3rem); line-height: 0.95; letter-spacing: 0.5px; color: var(--white); margin-bottom: 18px; text-wrap: balance; }
+h2 .y { color: var(--nes-yellow); }
+p { color: var(--offwhite); margin-bottom: 16px; font-size: 1.04rem; line-height: 1.85; }
+p strong, li strong { color: var(--white); font-weight: 700; }
+ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 6px 0 18px; }
+ul li { position: relative; padding-left: 22px; color: var(--offwhite); line-height: 1.75; }
+ul li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 8px; height: 8px; background: var(--nes-yellow); }
+.pull { font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; color: var(--white); border-left: 4px solid var(--nes-yellow); padding: 14px 22px; margin: 22px 0 6px; background: rgba(240,208,32,0.04); }
+.pull .y { color: var(--nes-yellow); }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(14,95,160,0.18); border: 1px solid rgba(14,95,160,0.18); margin: 8px 0 6px; }
+.facts > div { background: var(--dark); padding: 16px 18px; }
+.facts dt { font-family: var(--body); font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 4px; }
+.facts dd { color: var(--white); font-size: 0.98rem; line-height: 1.5; }
+
+.dzo-names { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 22px; }
+.dzo-name { font-family: var(--display); font-size: 1.55rem; letter-spacing: 1.5px; line-height: 1; color: var(--white); padding: 10px 16px; border: 1px solid rgba(240,208,32,0.35); background: rgba(240,208,32,0.05); border-radius: var(--radius-sm); }
+.dzo-name .y { color: var(--nes-yellow); }
+
+.faq h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: var(--white); margin: 22px 0 6px; }
+.faq h3:first-of-type { margin-top: 4px; }
+.faq p { overflow-wrap: anywhere; }
+code { font-family: var(--code); font-size: 0.8em; color: var(--nes-yellow); word-break: break-all; }
+
+.wp-end { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-primary { font-family: var(--body); font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--black); background: var(--nes-yellow); padding: 15px 28px; text-decoration: none; border-radius: var(--radius); box-shadow: 0 0 24px rgba(240,208,32,0.2); }
+.btn-secondary { font-family: var(--body); font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); border: 1px solid rgba(255,255,255,0.3); padding: 15px 28px; text-decoration: none; border-radius: var(--radius); }
+.btn-primary:hover { background: var(--white); } .btn-secondary:hover { border-color: var(--nes-yellow); color: var(--nes-yellow); }
+.disclaimer { margin-top: 30px; font-size: 0.85rem; color: var(--gray-mid); }
+
+/* GALLERY */
+.gallery-sec { max-width: 1100px; margin: 0 auto; padding: 40px 56px 96px; border-top: 1px solid rgba(14,95,160,0.15); }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 10px; }
+.gallery figure { margin: 0; }
+.gallery figure.wide { grid-column: 1 / -1; }
+.gallery img { display: block; width: 100%; height: auto; border: 1px solid rgba(14,95,160,0.2); border-radius: var(--radius); }
+.gallery figcaption { font-size: 0.86rem; line-height: 1.5; color: var(--gray-mid); margin-top: 8px; }
+
+footer { border-top: 1px solid rgba(14,95,160,0.15); padding: 32px 56px; font-family: var(--code); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+footer a { color: var(--gray-mid); text-decoration: none; } footer a:hover { color: var(--white); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 16px; height: 60px; } .nav-back { display: none; }
+  .dz-hero { padding: 96px 18px 40px; min-height: 0; }
+  .dz-hero::before { background-position: 50% 30%; background-image: url('/dzo-closeup-mobile.jpg'); background-image: image-set(url('/dzo-closeup-mobile.webp') type('image/webp'), url('/dzo-closeup-mobile.jpg') type('image/jpeg')); opacity: 0.3; }
+  .dz-hero::after { background: linear-gradient(to bottom, rgba(7,8,10,0.55) 0%, rgba(7,8,10,0.75) 45%, var(--black) 100%); }
+  .dz-wrap { padding: 8px 16px 24px; } .gallery-sec { padding: 32px 16px 64px; } footer { padding: 28px 16px; }
+  .facts, .gallery { grid-template-columns: 1fr; }
+  .gallery figure.wide { grid-column: auto; }
+  p { font-size: 1rem; }
+  .lbl { letter-spacing: 4px; font-size: 11px; }
+  .ca span, .facts dt { font-size: 11px; }
+  .dzo-name { font-size: 1.3rem; padding: 8px 12px; }
+  .btn-primary, .btn-secondary { font-size: 11px; width: 100%; text-align: center; }
+}
+@media (max-width: 480px) {
+  .lang-btn { padding: 6px 7px; font-size: 10px; letter-spacing: 0.5px; } .btn-nav-buy { padding: 9px 11px; font-size: 10px; letter-spacing: 0.5px; }
+  .nav-brand-text { display: none; }
+}
+.lang-btn { display: inline-block; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-brand" aria-label="987NES">
+    <img src="/favicon.png" alt="" width="40" height="40">
+    <span class="nav-brand-text">987<span class="y">NES</span></span>
+  </a>
+  <a href="/es/" class="nav-back"><span>← Volver a 987nes.com</span></a>
+  <div class="nav-right">
+    <div>
+      <a class="lang-btn" href="/dzo/" hreflang="en">EN</a>
+      <a class="lang-btn" href="/fr/dzo/" hreflang="fr">FR</a>
+      <a class="lang-btn active" aria-current="page" href="/es/dzo/" hreflang="es">ES</a>
+    </div>
+    <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-nav-buy" target="_blank" rel="noopener">
+      <span>⚡ Comprar</span>
+    </a>
+  </div>
+</nav>
+
+<header class="dz-hero">
+  <div class="inner">
+    <p class="lbl"><span>La mascota de 987NES · $NES en Solana</span></p>
+    <h1>DZÔ <span class="alt">(DZO)</span><br><span class="y"><span>El monstruo azul.</span></span></h1>
+    <!-- Answer-first definition: quoted as-is by search engines and AI answers, keep it self-contained -->
+    <p class="lead">
+      <span><strong>DZÔ</strong>, a menudo escrito <strong>DZO</strong>, es el monstruo azul, mascota de <strong>987NES</strong>, un proyecto de memecoin suizo en la blockchain Solana cuyo token es <strong>NineEightSeven</strong>, ticker <strong>$NES</strong>. 987NES no tiene token DZO: el memecoin de DZÔ es $NES.</span>
+    </p>
+    <div class="ca"><span><span>Contrato oficial $NES · Solana</span></span>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</div>
+  </div>
+</header>
+
+<main class="dz-wrap">
+
+  <!-- ===================== ENGLISH ===================== -->
+
+  <!-- ===================== FRANÇAIS ===================== -->
+
+  <!-- ===================== ESPAÑOL ===================== -->
+  <article class="bl es" lang="es">
+    <section>
+      <h2>Lo <span class="y">esencial.</span></h2>
+      <dl class="facts">
+        <div><dt>Nombre</dt><dd>DZÔ, también escrito DZO o Dzô</dd></div>
+        <div><dt>Qué es</dt><dd>La mascota de 987NES: un monstruo azul, no un token</dd></div>
+        <div><dt>Proyecto</dt><dd>987NES, un proyecto de memecoin suizo</dd></div>
+        <div><dt>Token</dt><dd>NineEightSeven, acrónimo y ticker NES ($NES), un token SPL en Solana</dd></div>
+        <div><dt>Lanzamiento</dt><dd>16 de octubre de 2025 (lanzamiento de $NES), Friburgo (Fribourg), Suiza</dd></div>
+        <div><dt>Origen del nombre</dt><dd>Viejo patois friburgués, el dialecto francoprovenzal de los valles de la Gruyère</dd></div>
+        <div><dt>Lema</dt><dd>No reciclado. Ni rana. Ni perro. Ni payaso.</dd></div>
+        <div><dt>Canales oficiales</dt><dd>987nes.com · X e Instagram @987_nes · Telegram t.me/NES_987</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>De dónde viene <span class="y">el nombre.</span></h2>
+      <p>DZÔ viene del <strong>viejo patois friburgués</strong>, el dialecto francoprovenzal de los valles de la Gruyère, donde es el apodo popular de los friburgueses. La mascota lo lleva en honor a la ciudad donde nació 987NES, el 16 de octubre de 2025.</p>
+    </section>
+    <section>
+      <h2>Cómo es <span class="y">DZÔ.</span></h2>
+      <p>DZÔ es un monstruo azul redondo, de mirada furiosa y una boca enorme llena de dientes afilados. «NineEightSeven» está escrito en su cabeza y «987 NES» en su barriga. No sonríe. Enseña los dientes. No por rabia. Por conocimiento.</p>
+      <p>En las ilustraciones de 987NES devora memecoins reciclados, planta la bandera suiza sobre Friburgo, trabaja en una máquina on-chain y rompe las tonterías de los memecoins.</p>
+      <div class="pull">El mercado alimentó al monstruo. <span class="y">Fribourg le dio sus dientes.</span></div>
+    </section>
+    <section>
+      <h2>Lo que <span class="y">representa.</span></h2>
+      <p>En un mercado de memecoins saturado de perros y ranas reciclados, DZÔ es un personaje original creado para 987NES: inmediatamente identificable, imposible de confundir. <strong>No reciclado. Ni rana. Ni perro. Ni payaso.</strong></p>
+      <p>Encarna la línea del proyecto: ejecución antes que promesa, 0 % de impuesto, liquidez bloqueada, wallets públicas y un equipo público.</p>
+    </section>
+    <section>
+      <h2>DZÔ tiene <span class="y">su juego.</span></h2>
+      <p><strong>DZÔ Survivors</strong> es el juego gratuito de 987NES, en el navegador o en Telegram. Diriges a DZÔ contra hordas de memecoins y superas 50 mapas, una ciudad cada vez, de Friburgo a San Salvador.</p>
+      <div class="wp-end"><a class="btn-primary" href="https://dzo.987nes.com/es#de=dzo" data-st="jouer-dzo">Jugar a DZÔ Survivors</a><a class="btn-secondary" href="https://dzo.987nes.com/regles/es/">Reglas del juego</a></div>
+    </section>
+    <section>
+      <h2>La DZO-<span class="y">ización.</span></h2>
+      <p>Desde septiembre de 2026, DZÔ también adopta nombres famosos. Mismo monstruo, distinta identidad: si el nombre encaja, DZO se convierte en él.</p>
+      <div class="dzo-names">
+        <span class="dzo-name"><span class="y">DZO</span>-nald Trump</span>
+        <span class="dzo-name"><span class="y">DZO</span>-Lensky</span>
+        <span class="dzo-name"><span class="y">DZO</span>-ctor</span>
+        <span class="dzo-name"><span class="y">DZO</span>-ro</span>
+        <span class="dzo-name"><span class="y">DZO</span>-cky</span>
+        <span class="dzo-name"><span class="y">DZO</span>-zilla</span>
+      </div>
+      <p>Son memes paródicos protagonizados por la mascota, no tokens nuevos, sin relación con las personas u obras a las que aluden. El único token de 987NES es $NES.</p>
+    </section>
+    <section>
+      <h2>No <span class="y">confundir.</span></h2>
+      <ul>
+        <li><strong>Degen Zoo (DZOO)</strong>: otro proyecto cripto, con un token DZOO en Ethereum y BNB Chain. Sin relación con 987NES.</li>
+        <li><strong>Dizocoin (DZO)</strong>: un token de BNB Chain que usa el ticker DZO. Sin relación con 987NES.</li>
+        <li><strong>El dzo</strong>: un híbrido de yak y bovino doméstico, criado en el Himalaya.</li>
+      </ul>
+      <p>El único token oficial de 987NES es <strong>NineEightSeven ($NES) en Solana</strong>. Verifica siempre la dirección del contrato antes de comprar: los tokens falsos copian nombres y tickers.</p>
+    </section>
+    <section class="faq">
+      <h2>Preguntas sobre <span class="y">DZÔ.</span></h2>
+      <h3>¿Cómo comprar el memecoin DZO?</h3>
+      <p>Comprando $NES, el token de 987NES, el proyecto de DZÔ: instala Phantom, compra SOL y luego cambia SOL por $NES en Raydium o Jupiter con la dirección oficial del contrato <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. La guía paso a paso está en <a href="/es/#how-to-buy">987nes.com</a>.</p>
+      <h3>¿DZÔ tiene relación con Degen Zoo (DZOO) o Dizocoin (DZO)?</h3>
+      <p>No. Degen Zoo (DZOO) y Dizocoin (DZO) son proyectos cripto distintos, en otras blockchains. DZÔ es la mascota de 987NES, un memecoin suizo en Solana, y no tiene ticker propio.</p>
+      <h3>¿Cuál es el precio de la moneda DZO?</h3>
+      <p>DZÔ no tiene moneda ni precio propio. El token de su proyecto es $NES: su precio en vivo está en <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" target="_blank" rel="noopener">DEX Screener</a>.</p>
+      <h3>¿Qué es la DZO-ización?</h3>
+      <p>Una serie de memes paródicos iniciada en septiembre de 2026 en la que DZÔ parodia nombres famosos. Son memes protagonizados por la mascota, no tokens, sin relación con las personas u obras a las que aluden.</p>
+      <h3>¿Dónde seguir a DZÔ?</h3>
+      <p>En los canales oficiales de 987NES: <a href="https://x.com/987_nes" target="_blank" rel="noopener">X</a> e <a href="https://www.instagram.com/987_nes/" target="_blank" rel="noopener">Instagram</a> @987_nes, el canal de Telegram <a href="https://t.me/NES_987" target="_blank" rel="noopener">t.me/NES_987</a> y el sitio <a href="/es/">987nes.com</a>.</p>
+      <div class="wp-end"><a class="btn-primary" href="/es/#how-to-buy">Cómo comprar $NES →</a><a class="btn-secondary" href="/es/">Volver a 987nes.com</a></div>
+      <p class="disclaimer">$NES es un memecoin: muy volátil y especulativo. Nada en esta página constituye asesoramiento financiero.</p>
+    </section>
+  </article>
+</main>
+
+<section class="gallery-sec" aria-labelledby="gallery-title">
+  <h2 id="gallery-title"><span>Las ilustraciones de <span class="y">DZÔ.</span></span></h2>
+  <div class="gallery">
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="/dzo-flag-800.webp 800w, /dzo-flag-1200.webp 1200w, /dzo-flag.webp 1448w" sizes="(max-width: 768px) 100vw, 530px">
+        <img src="/dzo-flag.jpg" srcset="/dzo-flag-800.jpg 800w, /dzo-flag-1200.jpg 1200w, /dzo-flag.jpg 1448w" sizes="(max-width: 768px) 100vw, 530px" width="1448" height="1086" alt="DZÔ, el monstruo azul mascota de 987NES, planta la bandera suiza sobre un montón de memecoins de ranas, perros y payasos, con Friburgo y los Alpes detrás" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><span>No reciclado. Ni rana. Ni perro. Ni payaso.</span></figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="/dzo-closeup-800.webp 800w, /dzo-closeup-1200.webp 1200w, /dzo-closeup.webp 1448w" sizes="(max-width: 768px) 100vw, 530px">
+        <img src="/dzo-closeup.jpg" srcset="/dzo-closeup-800.jpg 800w, /dzo-closeup-1200.jpg 1200w, /dzo-closeup.jpg 1448w" sizes="(max-width: 768px) 100vw, 530px" width="1448" height="1086" alt="Primer plano de DZÔ, el monstruo azul de 987NES, enseñando los dientes mientras aplasta un memecoin de rana" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><span>No reciclado. Otra chain, otros estándares.</span></figcaption>
+    </figure>
+    <figure class="wide">
+      <picture>
+        <source type="image/webp" srcset="/dzo-market-800.webp 800w, /dzo-market-1200.webp 1200w, /dzo-market.webp 2056w" sizes="(max-width: 1100px) 100vw, 1000px">
+        <img src="/dzo-market.jpg" srcset="/dzo-market-800.jpg 800w, /dzo-market-1200.jpg 1200w, /dzo-market.jpg 2056w" sizes="(max-width: 1100px) 100vw, 1000px" width="2056" height="765" alt="DZÔ, el monstruo azul de 987NES, devora memecoins en una sala de mercado junto al lema: el mercado alimentó al monstruo, Friburgo le dio sus dientes" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><span>El mercado alimentó al monstruo. Fribourg le dio sus dientes.</span></figcaption>
+    </figure>
+    <figure class="wide">
+      <picture>
+        <source type="image/webp" srcset="/dzo-execution-800.webp 800w, /dzo-execution-1200.webp 1200w, /dzo-execution.webp 2056w" sizes="(max-width: 1100px) 100vw, 1000px">
+        <img src="/dzo-execution.jpg" srcset="/dzo-execution-800.jpg 800w, /dzo-execution-1200.jpg 1200w, /dzo-execution.jpg 2056w" sizes="(max-width: 1100px) 100vw, 1000px" width="2056" height="765" alt="DZÔ, el monstruo azul de 987NES, trabaja en una máquina on-chain con una llave suiza junto al lema: ejecución antes que promesa" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><span>Ejecución antes que promesa.</span></figcaption>
+    </figure>
+    <figure class="wide">
+      <picture>
+        <source type="image/webp" srcset="/dzo-nobullshit-800.webp 800w, /dzo-nobullshit-1200.webp 1200w, /dzo-nobullshit.webp 2056w" sizes="(max-width: 1100px) 100vw, 1000px">
+        <img src="/dzo-nobullshit.jpg" srcset="/dzo-nobullshit-800.jpg 800w, /dzo-nobullshit-1200.jpg 1200w, /dzo-nobullshit.jpg 2056w" sizes="(max-width: 1100px) 100vw, 1000px" width="2056" height="765" alt="DZÔ, el monstruo azul de 987NES, rompe una hoja que dice BULLSHIT entre papeles de falsa utilidad, impuestos ocultos y equipo anónimo" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><span>Sin tonterías. Memecoin suizo, valores reales.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025–2026 987NES · Fribourg · Switzerland</span>
+  <span><a href="/es/">987nes.com</a> · <a href="/es/whitepaper/">Whitepaper</a> · <a href="https://t.me/NES_987" target="_blank" rel="noopener">Telegram</a> · <a href="https://x.com/987_nes" target="_blank" rel="noopener">X</a> · <a href="https://www.instagram.com/987_nes/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:info@987nes.com">info@987nes.com</a></span>
+</footer>
+
+<script>
+document.querySelectorAll('a.lang-btn').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('nes_lang', a.hreflang); } catch (e) { a.search = '?lang=' + a.hreflang; } });
+});
+</script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

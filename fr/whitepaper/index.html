@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Page produite par _src/build.js depuis _src/whitepaper.html : ne pas la modifier ici. -->
+<head>
+<meta charset="UTF-8">
+<script>
+(function () {
+  var pages = {"en":"/whitepaper/","fr":"/fr/whitepaper/","es":"/es/whitepaper/"}, ici = 'fr', q = new URLSearchParams(location.search), l = q.get('lang'), memo = null;
+  if (l && pages[l]) { try { localStorage.setItem('nes_lang', l); } catch (e) {} q.delete('lang'); }
+  else { l = ici; if (ici === 'en') { try { memo = localStorage.getItem('nes_lang'); } catch (e) {} l = pages[memo] ? memo : pages[(navigator.language || 'en').slice(0, 2)] ? navigator.language.slice(0, 2) : 'en'; } }
+  var s = q.toString(); s = s ? '?' + s : '';
+  if (l !== ici) location.replace(pages[l] + s + location.hash);
+  else if (s !== location.search && s.length < location.search.length) history.replaceState(null, '', pages[ici] + s + location.hash);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper 987NES : spéculation pure et assumée ($NES)</title>
+<meta name="description" content="Whitepaper officiel de 987NES ($NES), le memecoin suisse sur Solana : 987 654 321 tokens, 0 % de taxe, liquidité verrouillée, tokens de l’équipe bloqués, risques.">
+<meta name="author" content="987NES Team">
+<link rel="canonical" href="https://987nes.com/fr/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://987nes.com/whitepaper/">
+<link rel="alternate" hreflang="fr" href="https://987nes.com/fr/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://987nes.com/es/whitepaper/">
+<link rel="alternate" hreflang="x-default" href="https://987nes.com/whitepaper/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://987nes.com/fr/whitepaper/">
+<meta property="og:site_name" content="987NES">
+<meta property="og:title" content="Whitepaper 987NES : spéculation pure et assumée">
+<meta property="og:description" content="100 % spéculatif. 0 % de honte. Le whitepaper officiel de $NES : tokenomics, objectif, risques, avertissement.">
+<meta property="og:image" content="https://987nes.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@987_nes">
+<meta name="twitter:title" content="Whitepaper 987NES : spéculation pure et assumée">
+<meta name="twitter:description" content="100 % spéculatif. 0 % de honte. Le whitepaper officiel de $NES : tokenomics, objectif, risques, avertissement.">
+<meta name="twitter:image" content="https://987nes.com/og-image.jpg">
+
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/syne-400-latin.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/dzo-flag-1200.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/dzo-flag-800.webp" media="(max-width: 768px)" fetchpriority="high">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://987nes.com/fr/whitepaper/#article",
+      "headline": "Whitepaper 987NES : spéculation pure et assumée ($NES)",
+      "description": "Whitepaper officiel de 987NES ($NES), le memecoin suisse sur Solana : 987 654 321 tokens, 0 % de taxe, liquidité verrouillée, tokens de l’équipe bloqués, risques.",
+      "inLanguage": "fr",
+      "datePublished": "2025-10-16",
+      "dateModified": "2026-12-20",
+      "version": "3",
+      "url": "https://987nes.com/fr/whitepaper/",
+      "mainEntityOfPage": "https://987nes.com/fr/whitepaper/",
+      "image": "https://987nes.com/og-image.jpg",
+      "author": {
+        "@type": "Organization",
+        "name": "987NES Team",
+        "url": "https://987nes.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "987NES",
+        "url": "https://987nes.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://987nes.com/favicon.png"
+        }
+      },
+      "about": {
+        "@type": "Thing",
+        "@id": "https://987nes.com/#nes",
+        "name": "NineEightSeven",
+        "alternateName": [
+          "NES",
+          "$NES"
+        ],
+        "description": "Token of the Swiss memecoin project 987NES on Solana (full name NineEightSeven, acronym and ticker NES), contract DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t, fixed supply 987 654 321, 0% tax, LP locked, team allocation locked until 2027-10-16."
+      },
+      "mentions": {
+        "@type": "Thing",
+        "@id": "https://987nes.com/dzo/#dzo",
+        "name": "DZÔ",
+        "alternateName": "DZO",
+        "url": "https://987nes.com/dzo/",
+        "description": "DZÔ (DZO), the blue monster mascot of 987NES. A character, not a token: the only 987NES token is NineEightSeven ($NES)."
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://987nes.com/#website",
+        "name": "987NES",
+        "url": "https://987nes.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "987NES",
+          "item": "https://987nes.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Whitepaper",
+          "item": "https://987nes.com/fr/whitepaper/"
+        }
+      ],
+      "@id": "https://987nes.com/fr/whitepaper/#breadcrumb"
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+/* metric-matched fallback so the layout barely moves when Syne arrives */
+@font-face { font-family: 'Syne Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 111%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  --nes-blue: #0e5fa0; --nes-blue-dark: #0a3d6b;
+  --nes-yellow: #f0d020; --nes-yellow-dim: #b89a18;
+  --black: #07080a; --dark: #0d1117; --dark2: #111722; --slate: #1c2535;
+  --white: #f4f6fa; --offwhite: #d8dce8; --gray: #7a8499; --gray-mid: #a0a8be;
+  --display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Syne', 'Syne Fallback', 'Segoe UI', Arial, sans-serif;
+  --code: 'Space Mono', Consolas, monospace;
+  --radius: 10px; --radius-sm: 7px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: var(--body); font-size: 17px; line-height: 1.7; overflow-x: hidden; }
+a { color: var(--nes-yellow); }
+
+
+
+/* NAV (same as home) */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; background: rgba(7,8,10,0.97); border-bottom: 1px solid rgba(14,95,160,0.25); padding: 0 56px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-brand img { width: 40px; height: 40px; border-radius: 50%; }
+.nav-brand-text { font-family: var(--display); font-size: 1.6rem; letter-spacing: 3px; color: var(--white); }
+.nav-brand-text .y { color: var(--nes-yellow); }
+.nav-back { font-family: var(--body); font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); text-decoration: none; }
+.nav-back:hover { color: var(--white); }
+.nav-right { display: flex; align-items: center; gap: 18px; }
+.nav-right > div { display: flex; gap: 4px; }
+.lang-btn { font-family: var(--body); font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; color: var(--gray); background: none; border: 1px solid var(--slate); padding: 5px 10px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.lang-btn.active, .lang-btn:hover { color: var(--nes-yellow); border-color: var(--nes-yellow-dim); }
+.btn-nav-buy { font-family: var(--body); font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: var(--black); background: var(--nes-yellow); padding: 10px 22px; text-decoration: none; border-radius: var(--radius-sm); font-weight: 800; white-space: nowrap; transition: all 0.2s; }
+.btn-nav-buy:hover { background: var(--white); }
+
+/* HEADER */
+.wp-hero { position: relative; padding: 140px 56px 56px; overflow: hidden; background: var(--black); }
+.wp-hero { min-height: 520px; }
+.wp-hero::before { content: ''; position: absolute; inset: 0; background: 50% 25% / cover no-repeat; background-image: url('/dzo-flag-1200.jpg'); background-image: image-set(url('/dzo-flag-1200.webp') type('image/webp'), url('/dzo-flag-1200.jpg') type('image/jpeg')); opacity: 0.32; }
+@media (max-width: 768px) { .wp-hero { min-height: 0; } .wp-hero::before { background-image: url('/dzo-flag-800.jpg'); background-image: image-set(url('/dzo-flag-800.webp') type('image/webp'), url('/dzo-flag-800.jpg') type('image/jpeg')); } }
+.wp-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(7,8,10,0.55) 0%, rgba(7,8,10,0.35) 45%, var(--black) 100%); }
+.wp-hero .inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; }
+.lbl { font-family: var(--body); font-size: 0.62rem; letter-spacing: 6px; text-transform: uppercase; color: var(--nes-yellow); margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+.lbl::before { content: ''; width: 28px; height: 1px; background: var(--nes-yellow); }
+h1 { font-family: var(--display); font-size: clamp(3.2rem, 8vw, 7.5rem); line-height: 0.9; letter-spacing: -1px; color: var(--white); }
+h1 .y { color: var(--nes-yellow); }
+.wp-slogan { font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--offwhite); margin-top: 22px; max-width: 34em; }
+.wp-slogan strong { color: var(--white); }
+.wp-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.badge { font-family: var(--display); font-size: 1.35rem; letter-spacing: 1.5px; line-height: 1; color: var(--white); padding: 10px 16px; border: 1px solid rgba(240,208,32,0.35); background: rgba(240,208,32,0.05); border-radius: var(--radius-sm); }
+.badge .y { color: var(--nes-yellow); }
+.wp-meta { margin-top: 30px; font-family: var(--code); font-size: 0.66rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.wp-meta-link { color: var(--nes-yellow); text-decoration: none; border-bottom: 1px solid rgba(240,208,32,0.35); }
+.wp-meta-link:hover { color: var(--white); border-bottom-color: var(--white); }
+
+/* LAYOUT */
+.wp-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 56px 96px; display: grid; grid-template-columns: 230px 1fr; gap: 64px; align-items: start; }
+.toc { position: sticky; top: 92px; border-left: 1px solid rgba(14,95,160,0.25); padding-left: 18px; }
+.toc .lbl { margin-bottom: 12px; }
+.toc ol { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.toc a { font-family: var(--body); font-size: 0.78rem; letter-spacing: 0.5px; color: var(--gray-mid); text-decoration: none; display: inline-block; padding: 3px 0; }
+.toc a:hover { color: var(--white); }
+.toc-print { margin-top: 22px; }
+.btn-print { font-family: var(--body); font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); background: transparent; border: 1px solid rgba(14,95,160,0.5); padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; }
+.btn-print:hover { border-color: var(--nes-yellow); color: var(--nes-yellow); }
+
+article { max-width: 68ch; }
+article section { padding: 38px 0; border-top: 1px solid rgba(14,95,160,0.15); scroll-margin-top: 90px; }
+article section:first-of-type { border-top: 0; padding-top: 12px; }
+h2 { font-family: var(--display); font-size: clamp(2.1rem, 4vw, 3rem); line-height: 0.95; letter-spacing: 0.5px; color: var(--white); margin-bottom: 18px; text-wrap: balance; }
+h2 .y { color: var(--nes-yellow); }
+h3 { font-family: var(--body); font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--nes-yellow); margin: 26px 0 10px; }
+p { color: var(--offwhite); margin-bottom: 16px; font-size: 1.04rem; line-height: 1.85; }
+p strong, li strong { color: var(--white); font-weight: 700; }
+em { color: var(--nes-yellow); font-style: normal; font-weight: 600; }
+ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 6px 0 18px; }
+ul li { position: relative; padding-left: 22px; color: var(--offwhite); line-height: 1.75; }
+ul li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 8px; height: 8px; background: var(--nes-yellow); }
+.pull { font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; color: var(--white); border-left: 4px solid var(--nes-yellow); padding: 14px 22px; margin: 22px 0; background: rgba(240,208,32,0.04); }
+.ca { font-family: var(--code); font-size: 0.78rem; letter-spacing: 0.5px; color: var(--nes-yellow); word-break: break-all; padding: 14px 16px; border: 1px solid rgba(240,208,32,0.25); background: rgba(240,208,32,0.03); border-radius: var(--radius-sm); margin: 6px 0 18px; }
+.ca span { display: block; font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+.tokenomics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(14,95,160,0.18); border: 1px solid rgba(14,95,160,0.18); margin: 8px 0 20px; }
+.tk { background: var(--dark); padding: 18px 18px; }
+.tk .n { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--nes-yellow); }
+.tk .t { font-family: var(--body); font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); margin-top: 6px; }
+.tk .s { font-size: 0.86rem; color: var(--offwhite); margin-top: 8px; line-height: 1.5; }
+.disclaimer { border: 1px solid rgba(255,255,255,0.12); background: var(--dark); padding: 22px 24px; border-radius: var(--radius); }
+.disclaimer p { margin: 0; font-size: 0.95rem; color: var(--gray-mid); }
+.mottos { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: 1px; line-height: 1.05; }
+.mottos .y { color: var(--nes-yellow); }
+.wp-end { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-primary { font-family: var(--body); font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--black); background: var(--nes-yellow); padding: 15px 28px; text-decoration: none; border-radius: var(--radius); box-shadow: 0 0 24px rgba(240,208,32,0.2); }
+.btn-secondary { font-family: var(--body); font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); border: 1px solid rgba(255,255,255,0.3); padding: 15px 28px; text-decoration: none; border-radius: var(--radius); }
+.btn-primary:hover { background: var(--white); } .btn-secondary:hover { border-color: var(--nes-yellow); color: var(--nes-yellow); }
+
+footer { border-top: 1px solid rgba(14,95,160,0.15); padding: 32px 56px; font-family: var(--code); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+footer a { color: var(--gray-mid); text-decoration: none; } footer a:hover { color: var(--white); }
+
+@media (max-width: 1024px) { .wp-wrap { grid-template-columns: 1fr; gap: 32px; } .toc { position: static; border-left: 0; padding-left: 0; border-bottom: 1px solid rgba(14,95,160,0.25); padding-bottom: 18px; } .toc ol { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; } .toc-print { margin-top: 14px; } }
+@media (max-width: 768px) {
+  nav { padding: 0 16px; height: 60px; } .nav-back { display: none; }
+  .wp-hero { padding: 96px 18px 40px; } .wp-wrap { padding: 8px 16px 64px; } footer { padding: 28px 16px; }
+  .tokenomics { grid-template-columns: 1fr; }
+  p { font-size: 1rem; } .lbl { letter-spacing: 4px; font-size: 11px; } .toc a { font-size: 0.82rem; padding: 6px 0; }
+  .wp-meta { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .lang-btn { padding: 6px 7px; font-size: 10px; letter-spacing: 0.5px; } .btn-nav-buy { padding: 9px 11px; font-size: 10px; letter-spacing: 0.5px; }
+  .nav-brand-text { display: none; }
+}
+
+/* PRINT: "Print → Save as PDF" gives a clean document */
+@media print {
+  @page { margin: 18mm 16mm; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  nav, .toc, .wp-end, footer, .btn-print { display: none !important; }
+  .wp-hero { padding: 0 0 12mm; background: #fff; } .wp-hero::before, .wp-hero::after { display: none; }
+  h1, h2, .mottos, .pull, .tk .n, .badge { color: #111; } h1 .y, h2 .y, .mottos .y, .badge .y, em { color: #a07f00; }
+  .badge { border-color: #999; background: none; } .wp-slogan, p, ul li, .tk .s { color: #222; }
+  .wp-wrap { display: block; padding: 0; max-width: none; } article { max-width: none; }
+  article section { border-top: 1px solid #ddd; padding: 8mm 0; break-inside: avoid; }
+  .tokenomics { background: #ddd; border-color: #ddd; } .tk { background: #fff; } .tk .t { color: #555; }
+  .ca { color: #111; border-color: #999; background: none; } .ca span { color: #555; }
+  .pull { background: none; border-left-color: #a07f00; } .disclaimer { background: none; border-color: #999; } .disclaimer p { color: #333; }
+  h3, .lbl { color: #a07f00; } .lbl::before { background: #a07f00; } .wp-meta { color: #555; }
+  strong, p strong, li strong, .wp-slogan strong { color: #111; }
+  .wp-hero .inner { max-width: none; }
+  .tk .n { color: #a07f00; }
+  a { color: #111; text-decoration: none; }
+}
+.lang-btn { display: inline-block; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/fr/" class="nav-brand" aria-label="987NES">
+    <img src="/favicon.png" alt="" width="40" height="40">
+    <span class="nav-brand-text">987<span class="y">NES</span></span>
+  </a>
+  <a href="/fr/" class="nav-back"><span>← Retour sur 987nes.com</span></a>
+  <div class="nav-right">
+    <div>
+      <a class="lang-btn" href="/whitepaper/" hreflang="en">EN</a>
+      <a class="lang-btn active" aria-current="page" href="/fr/whitepaper/" hreflang="fr">FR</a>
+      <a class="lang-btn" href="/es/whitepaper/" hreflang="es">ES</a>
+    </div>
+    <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-nav-buy" target="_blank" rel="noopener">
+      <span>⚡ Acheter</span>
+    </a>
+  </div>
+</nav>
+
+<header class="wp-hero">
+  <div class="inner">
+    <p class="lbl"><span>Document officiel · Version 3 · Septembre 2026</span></p>
+    <h1>White Paper<br><span class="y">987NES.</span></h1>
+    <p class="wp-slogan">
+      <span><strong>Spéculation pure et assumée.</strong> Slogan : Pump it. Flip it. Own it.</span>
+    </p>
+    <div class="wp-badges">
+      <span class="badge"><span class="y">100%</span> <span>Spéculatif</span></span>
+      <span class="badge"><span class="y">0%</span> <span>Honte</span></span>
+      <span class="badge"><span class="y">0%</span> <span>Taxe</span></span>
+      <span class="badge">LP <span class="y">Locked</span></span>
+    </div>
+    <div class="wp-meta">
+      <span>$NES · Solana</span><span>Fribourg · Switzerland</span><span><span>Né le</span> 16.10.2025</span><span><span>Mascotte</span>: <a href="/fr/dzo/" class="wp-meta-link">DZÔ (DZO)</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="wp-wrap">
+  <aside class="toc">
+    <p class="lbl"><span>Sommaire</span></p>
+    <ol>
+      <li><a href="#summary-fr"><span>Résumé exécutif</span></a></li>
+      <li><a href="#why-fr"><span>Pourquoi 987NES ?</span></a></li>
+      <li><a href="#switzerland-fr"><span>Pourquoi la Suisse ?</span></a></li>
+      <li><a href="#vision-fr"><span>Vision &amp; mission</span></a></li>
+      <li><a href="#tokenomics-fr">Tokenomics</a></li>
+      <li><a href="#objective-fr"><span>Objectif</span></a></li>
+      <li><a href="#risks-fr"><span>Risques</span></a></li>
+      <li><a href="#legacy-fr"><span>Héritage attendu</span></a></li>
+      <li><a href="#disclaimer-fr"><span>Disclaimer légal</span></a></li>
+      <li><a href="#conclusion-fr">Conclusion</a></li>
+    </ol>
+    <div class="toc-print"><button type="button" class="btn-print" onclick="window.print()"><span>🖨 Imprimer / Enregistrer en PDF</span></button></div>
+  </aside>
+
+  <!-- ===================== ENGLISH ===================== -->
+
+  <!-- ===================== FRANÇAIS ===================== -->
+  <article class="bl fr" lang="fr">
+    <section id="summary-fr">
+      <h2>Résumé <span class="y">exécutif.</span></h2>
+      <p>Les memecoins, c'est du bullshit pur : des chiens, des grenouilles, des bananes qui valent des milliards, portés par l'énergie collective pendant que toi, en 2026, t'es encore broke à scroller des rugs.</p>
+    </section>
+    <section id="why-fr">
+      <h2>Pourquoi <span class="y">987NES ?</span></h2>
+      <p>On pousse le délire au max : zéro utilité (enfin… c'est bientôt plus tout à fait le cas), zéro promesse, zéro pitié. Juste un token avec un monstre bleu qui te roast live pendant que tu flippes et que tu regardes, une fois de plus, le train partir sans toi.</p>
+      <p><strong>Achète, hodl, vends, mais ne passe pas à côté,</strong> sinon tu vas encore le regretter.</p>
+      <p>LP verrouillée au lancement (TeamFinance), puis verrouillée à vie depuis le 18 octobre 2026 (Raydium Burn &amp; Earn). Swiss precision, « mais on s'en fout puissance 987 » : c'est de la pure spéculation degen.</p>
+      <p>C'est une expérience spéculative honnête : on assume le vide et l'honnêteté pour célébrer la folie humaine.</p>
+    </section>
+    <section id="switzerland-fr">
+      <h2>Pourquoi la <span class="y">Suisse ?</span></h2>
+      <p>Pour le style : neutralité, précision, confiance helvétique… même quand c'est 100 % absurde. Comme une montre de luxe qui ne sert à rien, mais qui claque. On met un vernis suisse sur le chaos pour que ce soit honnête et que ça ait l'air presque respectable.</p>
+    </section>
+    <section id="vision-fr">
+      <h2>Vision &amp; <span class="y">mission.</span></h2>
+      <h3>Vision</h3>
+      <p>Devenir le memecoin le plus spéculé au monde, en prouvant que l'inutile peut briller grâce à l'humour et à la communauté.</p>
+      <p>Pas de mensonges, pas de promesses absurdes : juste du bluff suisse « qualité horlogerie » et du hype en mode dérapage contrôlé jusqu'à la lune.</p>
+      <h3>Mission</h3>
+      <p>Offrir une aventure degen transparente, sans narratif trompeur, juste du fun cynique et un gros potentiel.</p>
+    </section>
+    <section id="tokenomics-fr">
+      <h2>Tokenomics <span class="y">assumés.</span></h2>
+      <p><strong>Supply totale : 987 654 321 NES</strong> (le 987654321 c'est cute, avoue).</p>
+      <div class="tokenomics">
+        <div class="tk"><div class="n">70%</div><div class="t">Marché</div><div class="s">Jetés direct dans la fosse aux lions. Battez-vous, y en aura pas pour tout le monde.</div></div>
+        <div class="tk"><div class="n">20%</div><div class="t">Fondateurs</div><div class="s">Verrouillés jusqu'au 16 octobre 2027. On prend notre part, mais on ne peut pas la vendre avant vous.</div></div>
+        <div class="tk"><div class="n">10%</div><div class="t">Marketing</div><div class="s">Buzz sur X, TikTok, Insta pour attirer plus de degen bagholders.</div></div>
+      </div>
+      <p><strong>Burn :</strong> ouais, on brûlera pour plus de rareté et de folie spéculative. Certains débiles ont déjà cramé quelques tokens.</p>
+      <div class="ca"><span>Contract address · Solana</span>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</div>
+      <p><strong>Zéro taxe. Zéro blacklist.</strong> Liberté cynique totale.</p>
+    </section>
+    <section id="objective-fr">
+      <h2>L'<span class="y">objectif.</span></h2>
+      <p>Pump massif parce que <strong>vous</strong> êtes le carburant : les degens créatifs capables de prendre du vide, de le secouer très fort, et d'en faire un trend. Cette génération, on la respecte : elle parie sur l'improbable avec un mélange de cynisme, d'ironie et de foi toxique dans « ça va remonter ».</p>
+      <p>Et non, on n'est pas « durs » avec les degens. On parle leur langue. L'humour noir, c'est juste un gilet pare-balles : derrière, c'est de l'admiration pure. Parce que soyons sérieux deux secondes : qui d'autre aurait l'idée de transformer un simple countdown en délire collectif… puis en révolution spéculative ?</p>
+      <div class="pull">Objectif final : 1 $ / NES.</div>
+      <p>Pas parce que c'est « raisonnable ». Parce que c'est absurde et qu'en crypto, l'absurde est souvent ce qui performe. Pure force de FOMO. Pure folie organisée.</p>
+    </section>
+    <section id="risks-fr">
+      <h2>Risques <span class="y">(on te les dit cash).</span></h2>
+      <ul>
+        <li><strong>Risque 1 :</strong> tu peux tout perdre, mais au moins c'était fun.</li>
+        <li><strong>Risque 2 :</strong> tu peux gagner gros… mais vendre au mauvais moment (classique degen).</li>
+        <li><strong>Risque 3 :</strong> $NES rend tout le monde fou, ça pump to the moon. On doit inventer une utilité vite.</li>
+      </ul>
+    </section>
+    <section id="legacy-fr">
+      <h2>Héritage attendu : de la blague à la <span class="y">légende.</span></h2>
+      <ul>
+        <li>Analyses dans des podcasts crypto sur « la bulle du rien ».</li>
+        <li>Mentions dans des thèses d'économie comportementale.</li>
+        <li>Peut-être un docu : « 987NES : comment l'absurde a conquis les charts ».</li>
+      </ul>
+      <p>On est le memecoin le plus honnête du game : les autres te vendent du rêve, nous on te vend la vérité en HD et on te fait payer l'entrée.</p>
+    </section>
+    <section id="disclaimer-fr">
+      <h2>Disclaimer <span class="y">légal.</span></h2>
+      <div class="disclaimer"><p>Ceci n'est pas un investissement, ni un titre financier, ni une promesse. C'est une expérience spéculative volontaire, inspirée de la confiance helvétique appliquée à l'intangible. Participe si tu oses et que tu kiffes l'ironie.</p></div>
+    </section>
+    <section id="conclusion-fr">
+      <h2>Conclusion : buy it or <span class="y">regret it.</span></h2>
+      <p>987NES n'est pas une promesse : c'est un monstre bleu qui domine le degen game. Unique, jamais tenté : une bombe suisse de spéculation, calibrée pour te détruire ou te rendre très riche.</p>
+      <div class="mottos"><span>Swiss Precision. <span class="y">Memecoin Revolution.</span></span><span>Swiss Precision. <span class="y">Degen Domination.</span></span></div>
+      <div class="wp-end"><a class="btn-primary" href="/fr/#how-to-buy">Comment acheter $NES →</a><a class="btn-secondary" href="/fr/">Retour sur 987nes.com</a></div>
+    </section>
+  </article>
+
+  <!-- ===================== ESPAÑOL ===================== -->
+</div>
+
+<footer>
+  <span>© 2025–2026 987NES · Fribourg · Switzerland</span>
+  <span><a href="/fr/">987nes.com</a> · <a href="/fr/dzo/">DZÔ</a> · <a href="https://t.me/NES_987" target="_blank" rel="noopener">Telegram</a> · <a href="https://x.com/987_nes" target="_blank" rel="noopener">X</a> · <a href="https://www.instagram.com/987_nes/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:info@987nes.com">info@987nes.com</a></span>
+</footer>
+
+<script>
+document.querySelectorAll('a.lang-btn').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('nes_lang', a.hreflang); } catch (e) { a.search = '?lang=' + a.hreflang; } });
+});
+</script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

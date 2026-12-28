@@ -1,18 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://987nes.com/</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/"/>
+    <image:image><image:loc>https://987nes.com/survivors-home-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://987nes.com/fr/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/"/>
+    <image:image><image:loc>https://987nes.com/survivors-home-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://987nes.com/es/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/"/>
     <image:image><image:loc>https://987nes.com/survivors-home-1200.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://987nes.com/dzo/</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/dzo/"/>
+    <image:image><image:loc>https://987nes.com/dzo-flag.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-closeup.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-market.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-execution.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-nobullshit.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://987nes.com/fr/dzo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/dzo/"/>
+    <image:image><image:loc>https://987nes.com/dzo-flag.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-closeup.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-market.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-execution.jpg</image:loc></image:image>
+    <image:image><image:loc>https://987nes.com/dzo-nobullshit.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://987nes.com/es/dzo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/dzo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/dzo/"/>
     <image:image><image:loc>https://987nes.com/dzo-flag.jpg</image:loc></image:image>
     <image:image><image:loc>https://987nes.com/dzo-closeup.jpg</image:loc></image:image>
     <image:image><image:loc>https://987nes.com/dzo-market.jpg</image:loc></image:image>
@@ -21,8 +70,26 @@
   </url>
   <url>
     <loc>https://987nes.com/whitepaper/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/whitepaper/"/>
+  </url>
+  <url>
+    <loc>https://987nes.com/fr/whitepaper/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/whitepaper/"/>
+  </url>
+  <url>
+    <loc>https://987nes.com/es/whitepaper/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://987nes.com/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://987nes.com/fr/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://987nes.com/es/whitepaper/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://987nes.com/whitepaper/"/>
   </url>
 </urlset>

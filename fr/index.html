@@ -1,0 +1,3541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Page produite par _src/build.js depuis _src/index.html : ne pas la modifier ici. -->
+<head>
+<meta charset="UTF-8">
+<script>
+(function () {
+  var pages = {"en":"/","fr":"/fr/","es":"/es/"}, ici = 'fr', q = new URLSearchParams(location.search), l = q.get('lang'), memo = null;
+  if (l && pages[l]) { try { localStorage.setItem('nes_lang', l); } catch (e) {} q.delete('lang'); }
+  else { l = ici; if (ici === 'en') { try { memo = localStorage.getItem('nes_lang'); } catch (e) {} l = pages[memo] ? memo : 'en'; } }
+  var s = q.toString(); s = s ? '?' + s : '';
+  if (l !== ici) location.replace(pages[l] + s + location.hash);
+  else if (s !== location.search && s.length < location.search.length) history.replaceState(null, '', pages[ici] + s + location.hash);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PRIMARY SEO -->
+<title>987NES ($NES) : le memecoin suisse sur Solana</title>
+<meta name="description" content="987NES ($NES) est le memecoin suisse sur Solana, né à Fribourg. Joue à DZÔ Survivors, son jeu gratuit. 987 654 321 tokens, 0 % de taxe, liquidité verrouillée.">
+<meta name="author" content="987NES Team">
+<link rel="canonical" href="https://987nes.com/fr/">
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+
+<!-- OPEN GRAPH (Facebook, Telegram, Discord, LinkedIn...) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://987nes.com/fr/">
+<meta property="og:site_name" content="987NES">
+<meta property="og:title" content="Memecoin suisse sur Solana + jeu gratuit DZÔ Survivors | 987NES ($NES)">
+<meta property="og:description" content="987NES : le memecoin suisse sur Solana, né à Fribourg. Joue à DZÔ Survivors, le jeu gratuit : DZÔ face à des hordes de memecoins, 50 villes à passer, de Fribourg à San Salvador.">
+<meta property="og:image" content="https://987nes.com/og-image.jpg">
+<meta property="og:image:alt" content="DZÔ, le monstre bleu mascotte de 987NES, le memecoin suisse sur Solana">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- TWITTER / X CARD -->
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@987_nes">
+<meta name="twitter:creator" content="@987_nes">
+<meta name="twitter:title" content="Memecoin suisse sur Solana + jeu gratuit DZÔ Survivors | 987NES ($NES)">
+<meta name="twitter:description" content="987NES : le memecoin suisse sur Solana, né à Fribourg. Joue à DZÔ Survivors, le jeu gratuit : DZÔ face à des hordes de memecoins, 50 villes à passer, de Fribourg à San Salvador.">
+<meta name="twitter:image" content="https://987nes.com/og-image.jpg">
+<meta name="twitter:image:alt" content="DZÔ, le monstre bleu mascotte de 987NES, le memecoin suisse sur Solana">
+
+<link rel="alternate" hreflang="en" href="https://987nes.com/">
+<link rel="alternate" hreflang="fr" href="https://987nes.com/fr/">
+<link rel="alternate" hreflang="es" href="https://987nes.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://987nes.com/">
+
+<!-- ROBOTS -->
+<meta name="robots" content="index, follow">
+
+<!-- THEME COLOR (mobile browser bar) -->
+<meta name="theme-color" content="#07080a">
+
+<!-- Fonts are self-hosted (OFL: Bebas Neue, Syne, Space Mono) — same origin, no external CSS, no render blocking -->
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/syne-400-latin.woff2" crossorigin>
+<!-- LCP: preload the hero artwork for the current breakpoint -->
+<link rel="preload" as="image" type="image/webp" href="/dzo-market.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/dzo-closeup-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+
+<style>
+/* ===== SELF-HOSTED FONTS (latin + latin-ext subsets) ===== */
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/space-mono-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/space-mono-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/syne-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/syne-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/syne-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Syne';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/syne-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+:root {
+  /* Logo-extracted colors */
+  --nes-blue: #0e5fa0;
+  --nes-blue-dark: #0a3d6b;
+  --nes-blue-deep: #061f38;
+  --nes-yellow: #f0d020;
+  --nes-yellow-dim: #b89a18;
+  --nes-yellow-glow: rgba(240, 208, 32, 0.15);
+
+  /* Neutrals */
+  --black: #07080a;
+  --dark: #0d1117;
+  --dark2: #111722;
+  --slate: #1c2535;
+  --white: #f4f6fa;
+  --offwhite: #d8dce8;
+  --gray: #7a8499;
+  --gray-mid: #a0a8be;
+
+  /* Fonts */
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'Syne', sans-serif;
+  --mono: 'Space Mono', monospace;   /* legacy alias */
+  --code: 'Space Mono', monospace;   /* technical only: addresses, ticker, code */
+
+  /* Type scale (consistent steps) */
+  --fs-2xs: 0.7rem;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: 1.4rem;
+  --fs-xl: 1.8rem;
+  --fs-2xl: 2.4rem;
+  --fs-3xl: 3.2rem;
+
+  /* Radius */
+  --radius: 10px;
+  --radius-sm: 7px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Subtle grid */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14,95,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,95,160,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  background: rgba(7,8,10,0.97);
+  border-bottom: 1px solid rgba(14,95,160,0.25);
+  padding: 0 56px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.nav-brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.nav-brand-text {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  color: var(--white);
+}
+
+.nav-brand-text .y { color: var(--nes-yellow); }
+
+.nav-links {
+  display: flex;
+  gap: clamp(12px, 1.7vw, 36px);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: clamp(1.5px, 0.2vw, 3px);
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-right {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang-btn {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gray);
+  background: none;
+  border: 1px solid var(--slate);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-btn.active, .lang-btn:hover { color: var(--nes-yellow); border-color: var(--nes-yellow-dim); }
+
+.btn-nav-buy {
+  font-family: var(--body);
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--nes-yellow);
+  padding: 10px 22px;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  font-weight: 800;
+}
+.btn-nav-buy:hover { background: var(--white); }
+
+/* "Play" next to Buy: same shape, NES blue (yellow stays unique to Buy) */
+.btn-nav-play {
+  font-family: var(--body);
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--nes-blue);
+  padding: 10px 18px;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  font-weight: 800;
+}
+.btn-nav-play:hover { background: #1472bd; }
+
+/* keyboard focus on the new game links */
+.btn-nav-play:focus-visible, .btn-nav-buy:focus-visible, .hype-banner:focus-visible,
+.game-card:focus-visible, .sticky-play:focus-visible, .game-bridge a:focus-visible {
+  outline: 2px solid var(--nes-yellow);
+  outline-offset: 3px;
+}
+
+/* LANG */
+
+
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 56px 80px;        /* nav is cleared by the top banner above */
+  position: relative;
+  overflow: hidden;
+  background: 58% center / cover no-repeat;
+  background-image: url('/dzo-market.jpg');
+  background-image: image-set(url('/dzo-market.webp') type('image/webp'), url('/dzo-market.jpg') type('image/jpeg'));
+}
+
+.hero .hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(7,8,10,0.55) 0%, rgba(7,8,10,0) 30%, rgba(7,8,10,0) 70%, var(--black) 100%),
+    linear-gradient(to right, var(--black) 22%, rgba(7,8,10,0.86) 42%, rgba(7,8,10,0.40) 62%, rgba(7,8,10,0.05) 100%);
+  z-index: 1;
+}
+
+/* Blue glow */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(14,95,160,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(240,208,32,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-flag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.swiss-flag {
+  width: 28px;
+  height: 28px;
+  background: #d52b1e;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+/* Horizontal bar of the cross */
+.swiss-flag::before {
+  content: '';
+  position: absolute;
+  background: white;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 4px;
+  border-radius: 1px;
+}
+/* Vertical bar of the cross */
+.swiss-flag::after {
+  content: '';
+  position: absolute;
+  background: white;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+}
+
+.hero-eyebrow {
+  font-family: var(--body);
+  font-size: 0.68rem;
+  letter-spacing: 5px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(5rem, 13vw, 16rem);
+  font-weight: 700;                /* kept from its former <h1> styling */
+  line-height: 0.82;
+  letter-spacing: -3px;
+  color: var(--white);
+  margin: 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.hero-title .nes { color: var(--nes-yellow); }
+.hero-title .num { color: var(--nes-blue); }
+
+.hero-dzo img {
+  height: clamp(5rem, 13vw, 16rem);
+  width: auto;
+  display: block;
+  border: 1px solid rgba(14,95,160,0.2);
+  filter: contrast(1.05);
+}
+
+.hero-tagline {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--offwhite);
+  margin: 28px 0 14px;
+  line-height: 1.5;
+  max-width: 700px;
+}
+
+.hero-tagline .accent { color: var(--nes-yellow); }
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--offwhite);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.hero-sub strong { color: var(--nes-yellow); }
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: var(--body);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  background: var(--nes-yellow);
+  padding: 16px 32px;
+  border-radius: var(--radius);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(240,208,32,0.18);
+}
+.btn-primary:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,208,32,0.28); }
+
+.btn-secondary {
+  font-family: var(--body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 16px 32px;
+  border-radius: var(--radius);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-secondary:hover { border-color: var(--nes-yellow); color: var(--nes-yellow); transform: translateY(-2px); }
+
+.hero-trust {
+  display: flex;
+  gap: 28px;
+  margin-top: 44px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-dot {
+  width: 6px; height: 6px;
+  background: var(--nes-yellow);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ===== GAME CLIP CARD (hero ≥1025px, #game ≤1024px) ===== */
+.game-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 13;
+  border-radius: 28px;
+  border: 1px solid rgba(14,95,160,0.55);
+  background: var(--dark2) center / cover no-repeat;
+  overflow: hidden;
+  box-shadow: 0 0 0 5px rgba(7,8,10,0.85), 0 0 48px rgba(14,95,160,0.40), 0 18px 40px rgba(0,0,0,0.5);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.game-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 5px rgba(7,8,10,0.85), 0 0 60px rgba(14,95,160,0.55), 0 22px 44px rgba(0,0,0,0.5); }
+.game-card video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-clip { display: none; }
+.game-clip-mobile { width: min(260px, 70vw); margin: 0 auto; }
+@media (min-width: 1025px) {
+  .hero-clip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: absolute;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    /* portrait phone that always fits the hero height */
+    width: clamp(200px, calc((100vh - 260px) * 0.4615), 270px);
+  }
+  .hero-clip-cap {
+    font-family: var(--body);
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .hero-inner { max-width: min(900px, calc(100% - 350px)); }
+  .game-clip-mobile { display: none; }
+}
+
+/* ===== TICKER ===== */
+.ticker {
+  background: var(--nes-blue);
+  padding: 13px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.ticker-track {
+  display: flex;
+  animation: tick 22s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  font-family: var(--code);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ticker-dot { width: 4px; height: 4px; background: var(--nes-yellow); border-radius: 50%; }
+
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== TOP HYPE BANNER ===== */
+.hype-banner {
+  display: block;
+  margin-top: 68px;                 /* clears the fixed nav */
+  background: var(--nes-yellow);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(0,0,0,0.28);
+}
+.hype-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 13px 0;
+  animation: tick 26s linear infinite;
+}
+.hype-banner:hover .hype-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hype-track, .ticker-track { animation: none; }
+  .hype-track { justify-content: center; }
+  .hype-clone { display: none; }
+}
+.hype-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 30px;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2.3vw, 1.7rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.hype-sep { color: var(--nes-blue); font-size: 0.75em; }
+
+/* ===== SECTION BASE ===== */
+section { position: relative; z-index: 1; }
+
+.container { max-width: 1300px; margin: 0 auto; padding: 0 56px; }
+.sec { padding: 80px 0; }
+
+.lbl {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--nes-yellow);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lbl::before { content: ''; width: 28px; height: 1px; background: var(--nes-yellow); }
+
+.ttl {
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -1px;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.ttl .y { color: var(--nes-yellow); }
+.ttl .b { color: var(--nes-blue); }
+
+/* ===== STORY SECTION ===== */
+#story {
+  background: var(--dark);
+  position: relative;
+}
+
+#story .story-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 0%, rgba(14,95,160,0.14) 0%, transparent 55%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#story .container {
+  position: relative;
+  z-index: 1;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.story-body {
+  font-size: 1.08rem;
+  color: var(--offwhite);
+  line-height: 1.95;
+}
+
+.story-body p { margin-bottom: 22px; }
+.story-body strong { color: var(--white); font-weight: 700; }
+.story-body em { color: var(--nes-yellow); font-style: normal; font-weight: 600; }
+
+.story-pull {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  line-height: 1.05;
+  color: var(--white);
+  border-left: 4px solid var(--nes-yellow);
+  padding: 20px 28px;
+  margin: 36px 0;
+  background: rgba(240,208,32,0.04);
+}
+
+.story-right {}
+
+.countdown-block {
+  background: var(--dark2);
+  border: 1px solid rgba(14,95,160,0.3);
+  padding: 40px;
+  margin-bottom: 24px;
+}
+
+.countdown-label {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.countdown-number {
+  font-family: var(--display);
+  font-size: 4.5rem;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: var(--white);
+}
+
+.countdown-sub {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+.supply-block {
+  background: var(--dark2);
+  border: 1px solid rgba(14,95,160,0.3);
+  border-left: 4px solid var(--nes-blue);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+}
+
+.supply-label {
+  font-family: var(--body);
+  font-size: 0.58rem;
+  letter-spacing: 4px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.supply-number {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  color: var(--nes-yellow);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.supply-sub {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.manifesto-block {
+  background: var(--nes-blue-dark);
+  border: 1px solid rgba(14,95,160,0.4);
+  padding: 32px;
+}
+
+.manifesto-text {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--offwhite);
+  line-height: 1.8;
+}
+
+/* ===== TOKEN SECTION ===== */
+#token { background: var(--black); }
+
+.token-layout {}
+
+.token-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 60px;
+  align-items: start;
+}
+
+.token-body {
+  font-size: 1.1rem;
+  color: var(--offwhite);
+  line-height: 1.9;
+}
+.token-body strong { color: var(--white); font-weight: 700; }
+
+.tokenomics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(14,95,160,0.1);
+}
+
+.toko-item {
+  background: var(--dark);
+  padding: 24px;
+  transition: background 0.2s;
+}
+.toko-item:hover { background: var(--dark2); }
+
+.toko-label {
+  font-family: var(--body);
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.toko-val {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.toko-val.y { color: var(--nes-yellow); }
+.toko-val.g { color: #5bcc88; }
+.toko-val.b { color: #60a0d8; }
+
+.toko-sub {
+  font-family: var(--body);
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* CA */
+.ca-box {
+  background: var(--dark);
+  border: 1px solid rgba(14,95,160,0.3);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 50px 0;
+}
+
+.ca-lbl {
+  font-family: var(--body);
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.ca-addr {
+  font-family: var(--code);
+  font-size: 0.78rem;
+  color: var(--white);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.copy-btn {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--nes-yellow);
+  background: rgba(240,208,32,0.08);
+  border: 1px solid rgba(240,208,32,0.25);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.copy-btn:hover { background: var(--nes-yellow); color: var(--black); }
+
+/* Buy */
+.buy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(14,95,160,0.08);
+}
+
+.buy-card {
+  background: var(--dark);
+  padding: 36px 32px;
+  text-decoration: none;
+  color: var(--white);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.buy-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--nes-yellow);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.buy-card:hover { background: var(--dark2); }
+.buy-card:hover::after { transform: scaleX(1); }
+
+.buy-name {
+  font-family: var(--display);
+  font-size: 2rem;
+  letter-spacing: 2px;
+}
+
+.buy-desc {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.buy-arr {
+  color: var(--nes-yellow);
+  font-size: 1.4rem;
+  margin-top: auto;
+  transition: transform 0.2s;
+}
+.buy-card:hover .buy-arr { transform: translateX(6px); }
+
+@media (max-width: 1240px) { .nav-links { display: none; } }
+/* 1241-1400px: with the Play button the nav needs tighter spacing to fit in FR/ES */
+@media (min-width: 1241px) and (max-width: 1400px) {
+  nav { padding: 0 28px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { letter-spacing: 1.5px; }
+  .nav-right { gap: 10px; }
+  .btn-nav-play { padding: 10px 14px; }
+  .btn-nav-buy { padding: 10px 16px; }
+}
+
+/* ===== GAME SECTION ===== */
+#game {
+  background: var(--black);
+  border-top: 1px solid rgba(14,95,160,0.15);
+}
+.game-img { display: block; }
+.game-bridge {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--offwhite);
+}
+.game-bridge a, #game .dzo-body a {
+  color: var(--nes-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.game-bridge a:hover { color: var(--white); }
+.game-note {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--gray);
+}
+
+/* ===== DZÔ SECTION ===== */
+#dzo {
+  background: var(--black);
+  border-top: 1px solid rgba(14,95,160,0.15);
+}
+
+.dzo-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.dzo-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(14,95,160,0.2);
+  border-radius: var(--radius);
+  box-shadow: 0 0 60px rgba(14,95,160,0.18);
+  filter: contrast(1.05);
+}
+
+.dzo-text {}
+
+.dzo-body {
+  font-size: 1.08rem;
+  color: var(--offwhite);
+  line-height: 1.9;
+  margin: 24px 0;
+}
+.dzo-body p { margin-bottom: 18px; }
+.dzo-body strong { color: var(--white); }
+
+.dzo-quote {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--white);
+  border-left: 4px solid var(--nes-yellow);
+  padding: 16px 24px;
+  margin: 28px 0;
+  background: rgba(240,208,32,0.04);
+}
+
+.dzo-patois {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ===== WHITEPAPER ===== */
+#whitepaper {
+  background: var(--dark);
+  border-top: 1px solid rgba(14,95,160,0.15);
+  position: relative;
+}
+
+#whitepaper .wp-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 100%, rgba(240,208,32,0.06) 0%, transparent 55%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#whitepaper .container {
+  position: relative;
+  z-index: 1;
+}
+
+.wp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.wp-body {
+  font-size: 1.1rem;
+  color: var(--offwhite);
+  line-height: 1.9;
+}
+.wp-body strong { color: var(--white); }
+
+.wp-btns { display: flex; flex-direction: column; gap: 12px; }
+
+.wp-note {
+  font-family: var(--body);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  color: var(--gray);
+  margin-top: 12px;
+}
+.wp-btn {
+  font-family: var(--body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 18px 28px;
+  border-radius: var(--radius);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.wp-btn:hover { border-color: var(--nes-yellow); color: var(--nes-yellow); transform: translateX(4px); }
+
+/* ===== COMMUNITY ===== */
+#community {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+#community::before {
+  content: '$NES';
+  position: absolute;
+  font-family: var(--display);
+  font-size: 40vw;
+  color: rgba(14,95,160,0.035);
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  letter-spacing: -10px;
+  line-height: 1;
+}
+
+.comm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+  background: rgba(14,95,160,0.08);
+}
+
+.comm-card {
+  background: var(--dark);
+  padding: 36px;
+  text-decoration: none;
+  color: var(--white);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.comm-card:hover { background: var(--dark2); transform: translateY(-3px); }
+
+.comm-icon { font-size: 1.8rem; color: var(--gray-mid); display: flex; align-items: center; width: 28px; height: 28px; }
+
+.comm-name {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.comm-handle {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+}
+
+.comm-desc {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--gray);
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+.closing {
+  text-align: center;
+  margin-top: 100px;
+  position: relative;
+  z-index: 2;
+}
+
+.closing-big {
+  font-family: var(--display);
+  font-size: clamp(4rem, 10vw, 12rem);
+  line-height: 0.88;
+  color: var(--white);
+  letter-spacing: -3px;
+}
+.closing-big .y { color: var(--nes-yellow); }
+
+.closing-sub {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 6px;
+  color: var(--gray-mid);
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(14,95,160,0.2);
+  padding: 60px 0 36px;
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 48px;
+}
+
+.f-brand {}
+
+.f-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.f-logo img { width: 38px; height: 38px; border-radius: 50%; }
+
+.f-logo-text {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+  color: var(--white);
+}
+.f-logo-text span { color: var(--nes-yellow); }
+
+.f-tagline {
+  font-family: var(--body);
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.f-ca {
+  font-family: var(--code);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  color: rgba(240,208,32,0.62);
+  word-break: break-all;
+  line-height: 1.8;
+  padding: 12px 16px;
+  border: 1px solid rgba(240,208,32,0.1);
+  background: rgba(240,208,32,0.02);
+}
+
+.f-col h3 {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.f-col a {
+  font-family: var(--body);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--gray-mid);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.f-col a:hover { color: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.f-copy {
+  font-family: var(--body);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.f-disc {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* Off-screen sections are laid out only when they approach the viewport (big CPU saving on mobile) */
+#story, #token, #team, #how-to-buy, #dzo, #whitepaper, #faq, #community, footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Wallets section */
+.wallets-block {
+  margin-top: 60px;
+  border: 1px solid rgba(14,95,160,0.2);
+  background: var(--dark);
+}
+.wallets-header {
+  background: var(--nes-blue-dark);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wallets-header-title {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--white);
+}
+.wallets-header-sub {
+  font-family: var(--body);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--nes-yellow);
+  text-transform: uppercase;
+  margin-left: auto;
+}
+.wallet-row {
+  padding: 18px 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  transition: background 0.2s;
+}
+.wallet-row:last-child { border-bottom: none; }
+.wallet-row:hover { background: var(--dark2); }
+.wallet-type {
+  font-family: var(--body);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+.wallet-type strong { color: var(--offwhite); font-weight: 600; display: block; margin-bottom: 3px; font-size: 0.65rem; }
+.wallet-addr {
+  font-family: var(--code);
+  font-size: 0.68rem;
+  color: var(--offwhite);
+  word-break: break-all;
+  line-height: 1.5;
+}
+.wallet-link {
+  font-family: var(--body);
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--nes-yellow);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border: 1px solid rgba(240,208,32,0.2);
+  transition: all 0.2s;
+}
+.wallet-link:hover { background: var(--nes-yellow); color: var(--black); }
+.wallet-note {
+  font-family: var(--body);
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  color: var(--gray);
+  padding: 14px 32px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  background: rgba(14,95,160,0.04);
+}
+
+/* Slogans rotating */
+.slogans {
+  display: flex;
+  gap: 2px;
+  margin-top: 40px;
+  background: rgba(14,95,160,0.06);
+}
+.slogan-item {
+  flex: 1;
+  padding: 24px 28px;
+  background: var(--dark);
+  border-left: 3px solid var(--nes-yellow);
+}
+.slogan-text {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--nes-blue); }
+::selection { background: var(--nes-yellow); color: var(--black); }
+
+/* =====================
+   RESPONSIVE / TABLET
+   ===================== */
+@media (max-width: 1024px) {
+  nav { padding: 0 20px; }
+  .hero { padding: 44px 20px 60px; }
+  .container { padding: 0 20px; }
+  .story-grid, .token-top, .dzo-layout, .wp-layout, .footer-layout { grid-template-columns: 1fr; }
+  .comm-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .buy-grid { grid-template-columns: 1fr; }
+  .tokenomics-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .wallet-row { grid-template-columns: 1fr; gap: 10px; }
+  .wallet-link { width: fit-content; }
+  .slogans { flex-direction: column; }
+}
+
+/* =====================
+   RESPONSIVE / MOBILE
+   ===================== */
+@media (max-width: 768px) {
+  /* NAV */
+  nav {
+    padding: 0 16px;
+    height: 60px;
+  }
+  .nav-links { display: none; }
+  .btn-nav-play { display: none; }   /* the sticky bottom bar replaces it */
+  .btn-nav-buy {
+    padding: 8px 14px;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+  }
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 0.52rem;
+  }
+
+  /* Top banner sits under the (shorter) fixed nav on mobile */
+  .hype-banner { margin-top: 60px; }
+  /* one static, centred line: no marquee, no clones, wraps to at most two lines */
+  .hype-track { padding: 9px 0; animation: none; white-space: normal; justify-content: center; }
+  .hype-clone, .hype-sep { display: none; }
+  .hype-item { padding: 0 16px; letter-spacing: 1px; font-size: 1.05rem; line-height: 1.2; text-align: center; justify-content: center; }
+
+  /* HERO — DZÔ close-up ("Not recycled"), 4:3 source that crops cleanly into a portrait viewport */
+  .hero {
+    padding: 40px 18px 54px;
+    min-height: 84vh;
+    justify-content: flex-end;
+    background: 50% 35% / cover no-repeat;
+    background-image: url('/dzo-closeup-mobile.jpg');
+    background-image: image-set(url('/dzo-closeup-mobile.webp') type('image/webp'), url('/dzo-closeup-mobile.jpg') type('image/jpeg'));
+    text-align: left;
+  }
+  .hero .hero-bg-overlay {
+    background: linear-gradient(to bottom, rgba(7,8,10,0.30) 0%, rgba(7,8,10,0.40) 34%, rgba(7,8,10,0.84) 66%, rgba(7,8,10,0.97) 100%);
+  }
+  .hero-title {
+    font-size: clamp(4rem, 22vw, 7rem);
+    letter-spacing: -2px;
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    margin: 20px 0 10px;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .hero-ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .hero-ctas .btn-primary { flex: 1 1 100%; }
+  .hero-ctas .btn-secondary { flex: 1 1 calc(50% - 5px); width: auto; padding: 14px 10px; text-align: center; }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+    font-size: 0.65rem;
+  }
+  .hero-trust {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  /* TICKER */
+  .ticker { padding: 10px 0; }
+  .ticker-item { font-size: 0.58rem; padding: 0 28px; gap: 14px; }
+
+  /* SECTIONS */
+  .sec { padding: 56px 0; }
+  .container { padding: 0 16px; }
+
+  .ttl { font-size: clamp(2.4rem, 10vw, 4rem); }
+  .lbl { font-size: 0.56rem; letter-spacing: 4px; }
+
+  /* STORY */
+  .story-grid { gap: 40px; }
+  .story-body { font-size: 1rem; }
+  .story-pull { font-size: 2rem; padding: 16px 20px; }
+  .countdown-number { font-size: 3.5rem; }
+  .supply-number { font-size: 2.2rem; }
+  .countdown-block, .supply-block { padding: 24px; }
+
+  /* TOKEN */
+  .tokenomics-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .toko-val { font-size: 1.3rem; }
+  .ca-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+  }
+  .ca-addr { font-size: 0.62rem; }
+  .copy-btn { width: 100%; text-align: center; padding: 12px; }
+  .buy-grid { grid-template-columns: 1fr; gap: 2px; }
+  .buy-card { padding: 24px 20px; }
+
+  /* WALLETS */
+  .wallets-block { margin-top: 36px; }
+  .wallets-header { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .wallets-header-sub { margin-left: 0; }
+  .wallet-row { padding: 16px 20px; grid-template-columns: 1fr; gap: 8px; }
+  .wallet-addr { font-size: 0.58rem; word-break: break-all; }
+  .wallet-link { font-size: 0.52rem; padding: 6px 10px; }
+  .wallet-note { padding: 12px 20px; font-size: 0.55rem; }
+
+  /* SLOGANS */
+  .slogans { flex-direction: column; gap: 2px; margin-top: 28px; }
+  .slogan-item { padding: 18px 20px; }
+  .slogan-text { font-size: 1.2rem; }
+
+  /* DZÔ */
+  .dzo-layout { gap: 32px; }
+  .dzo-quote { font-size: 1.7rem; padding: 14px 18px; }
+
+  /* WHITEPAPER */
+  .wp-layout { gap: 32px; }
+  .wp-btn { padding: 14px 18px; font-size: 0.6rem; }
+
+  /* COMMUNITY */
+  .comm-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 2px; }
+  .comm-card { padding: 24px 16px; }
+  .comm-name { font-size: 1.1rem; }
+
+  /* CLOSING */
+  .closing-big {
+    font-size: clamp(3rem, 14vw, 6rem);
+    letter-spacing: -2px;
+  }
+  .closing { margin-top: 60px; }
+
+  /* FOOTER */
+  .footer-layout { gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 16px; }
+  .f-disc { text-align: left; max-width: 100%; }
+  .f-ca { font-size: 0.5rem; }
+}
+
+/* Sticky "Play" pill: phones only */
+.sticky-play { display: none; }
+@media (max-width: 768px) {
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }   /* never covers the last footer lines */
+  .sticky-play {
+    display: inline-flex;
+    position: fixed;
+    left: 14px; right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 850;
+    width: auto;
+    border-radius: 999px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.55), 0 0 0 1px rgba(7,8,10,0.6);
+    transform: translateY(calc(100% + 40px));
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .sticky-play.is-on {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
+  }
+  .sticky-play.is-on:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-play { transition: none !important; } }
+
+/* =====================
+   RESPONSIVE / SMALL MOBILE
+   ===================== */
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(3.5rem, 24vw, 6rem); }
+  .tokenomics-grid { grid-template-columns: 1fr; }
+  .comm-grid { grid-template-columns: 1fr !important; }
+  /* Compact lang switcher to keep it visible on phones */
+  .nav-right { gap: 8px; }
+  .lang-btn { padding: 6px 7px; font-size: 10px; letter-spacing: 0.5px; white-space: nowrap; }
+  .btn-nav-buy { padding: 9px 11px; font-size: 10px; letter-spacing: 0.5px; white-space: nowrap; }
+  .nav-right > div { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .nav-brand-text { display: none; }   /* the round logo already reads "987NES"; frees room for one-row nav */
+  .hero-eyebrow { letter-spacing: 1.5px; }
+}
+
+/* ===== HOW TO BUY (PROTO) ===== */
+#how-to-buy {
+  background: var(--black);
+  padding: 80px 0;
+  border-top: 1px solid rgba(14,95,160,0.15);
+}
+.htb-header { text-align: center; margin-bottom: 60px; }
+.htb-subtitle {
+  font-family: var(--body);
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+.htb-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: rgba(14,95,160,0.15);
+  border: 1px solid rgba(14,95,160,0.2);
+}
+.htb-step {
+  background: var(--black);
+  padding: 40px;
+  position: relative;
+  transition: background 0.2s;
+}
+.htb-step:hover { background: #0b0d10; }
+.htb-num {
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  color: var(--nes-yellow);
+  margin-bottom: 16px;
+}
+.htb-icon { font-size: 2.5rem; margin-bottom: 12px; line-height: 1; }
+.htb-title {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.htb-desc {
+  font-family: var(--body);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 16px;
+}
+.htb-warn {
+  font-family: var(--body);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: rgba(240,208,32,0.9);
+  background: rgba(240,208,32,0.06);
+  border-left: 2px solid var(--nes-yellow);
+  padding: 12px 14px;
+  margin: 0 0 16px 0;
+}
+.htb-link {
+  display: inline-block;
+  font-family: var(--body);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--nes-yellow);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(240,208,32,0.3);
+  padding-bottom: 2px;
+}
+.htb-link:hover { color: var(--white); }
+.htb-ca {
+  display: block;
+  font-family: var(--code);
+  font-size: 0.65rem;
+  color: rgba(240,208,32,0.85);
+  background: rgba(14,95,160,0.1);
+  padding: 10px 12px;
+  border-left: 2px solid var(--nes-yellow);
+  word-break: break-all;
+  margin-top: 12px;
+}
+.htb-safety {
+  margin-top: 50px;
+  padding: 30px;
+  background: rgba(14,95,160,0.08);
+  border: 1px solid rgba(14,95,160,0.2);
+}
+.htb-safety-title {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: var(--nes-yellow);
+  margin-bottom: 14px;
+}
+.htb-safety-list { list-style: none; padding: 0; margin: 0; }
+.htb-safety-list li {
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  padding: 6px 0 6px 22px;
+  position: relative;
+  line-height: 1.6;
+}
+.htb-safety-list li::before {
+  content: ">";
+  position: absolute;
+  left: 6px;
+  color: var(--nes-yellow);
+  font-family: var(--body);
+  font-weight: bold;
+}
+.htb-more {
+  text-align: center;
+  margin-top: 30px;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
+@media (max-width: 768px) {
+  #how-to-buy { padding: 56px 0; }
+  .htb-steps { grid-template-columns: 1fr; }
+  .htb-step { padding: 28px 20px; }
+  .htb-safety { padding: 20px; margin-top: 30px; }
+}
+
+/* ===== NEWS SECTION ===== */
+#news {
+  background: var(--black);
+  padding: 80px 0;
+  border-top: 2px solid rgba(240,208,32,0.35);
+  border-bottom: 2px solid rgba(240,208,32,0.2);
+  position: relative;
+}
+#news::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--nes-yellow) 50%, transparent 100%);
+  opacity: 0.6;
+}
+.news-carousel {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+.news-viewport {
+  overflow: hidden;
+}
+.news-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.news-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.news-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  background: rgba(7,8,10,0.8);
+  border: 1px solid rgba(240,208,32,0.45);
+  color: var(--nes-yellow);
+  font-size: 1.6rem;
+  font-family: var(--body);
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  line-height: 1;
+}
+.news-arrow:hover {
+  background: var(--nes-yellow);
+  color: var(--black);
+  border-color: var(--nes-yellow);
+  transform: translateY(-50%) scale(1.05);
+}
+.news-prev { left: 8px; }
+.news-next { right: 8px; }
+.news-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.news-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  padding: 0;
+  position: relative;
+}
+/* invisible 32px hit area around each dot (touch friendly, visual unchanged) */
+.news-dot::after { content: ''; position: absolute; inset: -11px; }
+.news-dot.active {
+  background: var(--nes-yellow);
+  transform: scale(1.4);
+}
+.news-dot:hover:not(.active) { background: rgba(240,208,32,0.6); }
+.news-card {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 64px;
+  background: linear-gradient(135deg, rgba(240,208,32,0.08) 0%, rgba(14,95,160,0.06) 100%);
+  border-left: 5px solid var(--nes-yellow);
+  position: relative;
+  box-shadow: 0 0 60px rgba(240,208,32,0.05);
+}
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.news-badge {
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  color: var(--black);
+  background: var(--nes-yellow);
+  padding: 7px 16px;
+  font-weight: bold;
+  animation: news-pulse 2.5s ease-in-out infinite;
+}
+@keyframes news-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240,208,32,0.7); }
+  50% { box-shadow: 0 0 0 14px rgba(240,208,32,0); }
+}
+.news-date {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+}
+.news-title {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  letter-spacing: 3px;
+  color: var(--white);
+  margin: 0 0 24px 0;
+  line-height: 1.1;
+}
+.news-title .y { color: var(--nes-yellow); }
+.news-body {
+  font-family: var(--body);
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 24px;
+}
+.news-body p { margin: 0 0 14px 0; }
+.news-tagline {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  color: var(--nes-yellow);
+  margin: 28px 0 24px 0;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+/* DZO-isation: the name chips */
+.dzo-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 22px;
+}
+.dzo-name {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  color: var(--white);
+  padding: 10px 16px;
+  border: 1px solid rgba(240,208,32,0.35);
+  background: rgba(240,208,32,0.05);
+  border-radius: var(--radius-sm);
+}
+.dzo-name .y { color: var(--nes-yellow); }
+@media (max-width: 768px) {
+  .dzo-name { font-size: 1.3rem; padding: 8px 12px; }
+}
+.news-proof-label {
+  font-family: var(--body);
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.news-proof-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.news-proof-list li { margin-bottom: 8px; }
+.news-proof-list a {
+  font-family: var(--code);
+  font-size: 0.8rem;
+  color: rgba(240,208,32,0.9);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  border-bottom: 1px dotted rgba(240,208,32,0.4);
+  padding-bottom: 2px;
+  word-break: break-all;
+}
+.news-proof-list a:hover { color: var(--white); border-bottom-color: var(--white); }
+@media (max-width: 768px) {
+  #news { padding: 52px 0; }
+  .news-carousel { padding: 0 14px; }
+  .news-arrow { width: 36px; height: 36px; font-size: 1.2rem; }
+  .news-prev { left: -2px; }
+  .news-next { right: -2px; }
+  .news-card { padding: 36px 26px; border-left-width: 4px; }
+  .news-meta { flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .news-badge { font-size: 0.75rem; padding: 6px 12px; }
+  .news-title { font-size: 1.8rem; letter-spacing: 2px; }
+  .news-body { font-size: 1rem; }
+  .news-tagline { font-size: 0.85rem; letter-spacing: 3px; }
+}
+
+/* ===== FAQ (visible mirror of the FAQPage JSON-LD: keep both in sync) ===== */
+#faq { background: var(--black); border-top: 1px solid rgba(14,95,160,0.15); }
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+.faq-item {
+  background: var(--dark);
+  border: 1px solid rgba(14,95,160,0.22);
+  border-radius: 14px;
+  padding: 28px 28px 24px;
+}
+.faq-item:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* odd count: last card spans the row */
+.faq-item h3 {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.faq-item p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--offwhite);
+}
+.faq-item a { color: var(--nes-yellow); }
+.faq-item code {
+  font-family: var(--code);
+  font-size: 0.78em;
+  color: var(--nes-yellow);
+  word-break: break-all;
+}
+.dzo-more { margin-top: 22px; }
+@media (max-width: 768px) {
+  .faq-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 32px; }
+  .faq-item { padding: 22px 18px 18px; }
+  .faq-item h3 { font-size: 1rem; }
+}
+
+/* ===== TEAM ===== */
+#team { padding: 80px 0; background: var(--black); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 44px;
+}
+.team-card {
+  background: var(--dark);
+  border: 1px solid rgba(14,95,160,0.22);
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.team-card:hover { transform: translateY(-4px); border-color: rgba(240,208,32,0.4); }
+.team-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--nes-yellow), #ffe97a);
+}
+.team-name {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  letter-spacing: 1.5px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.team-role {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--nes-yellow);
+}
+.team-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--gray-mid);
+  transition: all 0.2s;
+}
+.team-linkedin:hover { color: var(--black); background: var(--nes-yellow); border-color: var(--nes-yellow); }
+.team-linkedin svg { width: 15px; height: 15px; fill: currentColor; }
+.team-mottos {
+  margin-top: 56px;
+  text-align: center;
+  border-top: 1px solid rgba(14,95,160,0.2);
+  padding-top: 40px;
+}
+.team-mottos-label {
+  font-family: var(--body);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 18px;
+}
+.team-motto {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+  color: var(--white);
+}
+.team-motto .y { color: var(--nes-yellow); }
+@media (max-width: 768px) {
+  #team { padding: 56px 0; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .team-card { padding: 22px 14px; }
+  .team-name { font-size: 1.4rem; }
+  .team-motto { font-size: 1.5rem; }
+}
+
+/* ===== CINE BANDS (full-bleed DZÔ artworks, shown uncropped on desktop) ===== */
+.cine {
+  position: relative;
+  background: var(--black);
+  overflow: hidden;
+  line-height: 0;
+}
+.cine img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 2056 / 765;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* soft fade into the dark sections above/below */
+.cine::before,
+.cine::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 18%;
+  pointer-events: none;
+  z-index: 1;
+}
+.cine::before { top: 0;    background: linear-gradient(to bottom, var(--black), transparent); }
+.cine::after  { bottom: 0; background: linear-gradient(to top,   var(--dark),  transparent); }
+@media (max-width: 768px) {
+  /* keep the monster readable: taller crop centred on him, side captions are dropped */
+  .cine img { aspect-ratio: 4 / 3; }
+  .cine-execution img  { object-position: 52% 50%; }
+  .cine-nobullshit img { object-position: 47% 50%; }
+}
+
+/* Mobile legibility floor (no text under 11px) and 32px+ touch targets */
+@media (max-width: 768px) {
+  .lbl, .countdown-label, .countdown-sub, .supply-label, .supply-sub,
+  .toko-label, .toko-sub, .hero-trust, .dzo-patois,
+  .news-date, .wallet-note, .f-ca, .f-disc,
+  .hero-trust span, .ca-lbl, .ca-addr, .copy-btn, .buy-desc, .wallet-addr, .wallet-link,
+  .wallet-label, .wallet-sub, .toko-sub a, .htb-link, .wallet-type, .wallet-row span, .wallets-header-sub,
+  .wp-btn, .wp-btn span, .comm-handle, .comm-desc, .comm-desc span, .htb-ca { font-size: 11px; }
+  .lbl { letter-spacing: 4px; }
+  .toko-sub a, .wallet-note a, .htb-link, .wallet-link { display: inline-block; padding: 6px 0; }
+  .f-col h3, .f-col a, .f-copy, .f-copy span { font-size: 11px; }
+  .btn-primary, .btn-secondary { font-size: 11px; }
+  .team-linkedin { width: 36px; height: 36px; }
+  .f-col a, .comm-handle { display: inline-block; padding: 5px 0; }
+}
+.lang-btn { display: inline-block; text-decoration: none; }
+</style>
+
+<!-- STRUCTURED DATA / JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://987nes.com/#organization",
+      "name": "987NES",
+      "alternateName": "987 NES",
+      "url": "https://987nes.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://987nes.com/favicon.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://987nes.com/og-image.jpg",
+      "description": "987NES is a Swiss memecoin project born in Fribourg, Switzerland, on October 16, 2025; 987NES is also its domain name and its name on X and Instagram. Its token is NineEightSeven (acronym and ticker NES, written $NES) on the Solana blockchain, and its mascot is DZÔ (also written DZO), the blue monster. LP locked for life, public team, 987,654,321 tokens.",
+      "slogan": "Execution over promise.",
+      "foundingDate": "2025-10-16",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Fribourg, Switzerland",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q36378",
+          "https://en.wikipedia.org/wiki/Fribourg"
+        ]
+      },
+      "founder": [
+        {
+          "@id": "https://987nes.com/#dom"
+        },
+        {
+          "@id": "https://987nes.com/#paco"
+        }
+      ],
+      "member": [
+        {
+          "@id": "https://987nes.com/#dom"
+        },
+        {
+          "@id": "https://987nes.com/#paco"
+        },
+        {
+          "@id": "https://987nes.com/#flavien"
+        },
+        {
+          "@id": "https://987nes.com/#luis"
+        }
+      ],
+      "sameAs": [
+        "https://x.com/987_nes",
+        "https://www.instagram.com/987_nes/",
+        "https://t.me/NES_987",
+        "https://t.me/NES_987_Chat",
+        "https://www.linkedin.com/company/987nes",
+        "https://github.com/987nes"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://987nes.com/#dom",
+      "name": "Dom",
+      "jobTitle": "Co-founder, Tech Lead & Developer",
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/dominique-schaerli-5a4806bb/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://987nes.com/#paco",
+      "name": "Paco",
+      "jobTitle": "Co-founder, Head of Marketing",
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://987nes.com/#flavien",
+      "name": "Flavien",
+      "jobTitle": "Head of Business Development",
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/flavien-nivelle-351a42a2/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://987nes.com/#luis",
+      "name": "Luis",
+      "jobTitle": "Technical Advisor",
+      "worksFor": {
+        "@id": "https://987nes.com/#organization"
+      }
+    },
+    {
+      "@type": "Thing",
+      "@id": "https://987nes.com/#nes",
+      "name": "NineEightSeven",
+      "alternateName": [
+        "NES",
+        "$NES"
+      ],
+      "additionalType": [
+        "https://www.wikidata.org/wiki/Q109536316",
+        "https://www.wikidata.org/wiki/Q13479982"
+      ],
+      "description": "NineEightSeven (acronym and ticker NES, written $NES) is the memecoin token of the 987NES project: an SPL token on the Solana blockchain launched on October 16, 2025, with a fixed supply of 987,654,321, 0% tax, 100% of the liquidity permanently locked via Raydium Burn & Earn and the founders' 20% allocation locked until October 16, 2027 via Streamflow. Official contract address: DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t. Mascot: DZÔ (DZO), the blue monster.",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ticker symbol",
+          "value": "NES"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Solana token mint address",
+          "value": "DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t"
+        }
+      ],
+      "url": "https://987nes.com/#token",
+      "sameAs": [
+        "https://solscan.io/token/DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t",
+        "https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v"
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "https://987nes.com/dzo/#dzo",
+      "name": "DZÔ",
+      "alternateName": [
+        "DZO",
+        "Dzô",
+        "DZÔ the blue monster"
+      ],
+      "additionalType": "https://www.wikidata.org/wiki/Q386208",
+      "description": "DZÔ (also written DZO) is the blue monster mascot of 987NES, a Swiss memecoin project whose token is NineEightSeven ($NES) on Solana. DZÔ is a character, not a token: 987NES has no DZO coin, and DZÔ is unrelated to Degen Zoo (DZOO) and Dizocoin (DZO), which are other projects. The name comes from the old Fribourg patois, where it is a playful nickname for the people of Fribourg.",
+      "url": "https://987nes.com/dzo/",
+      "image": "https://987nes.com/dzo-flag.jpg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://987nes.com/#website",
+      "name": "987NES",
+      "alternateName": [
+        "987 NES",
+        "987nes.com"
+      ],
+      "url": "https://987nes.com/",
+      "inLanguage": [
+        "en",
+        "fr",
+        "es"
+      ],
+      "description": "Official website of 987NES, the Swiss memecoin project behind the NineEightSeven ($NES) token on Solana, and of its mascot DZÔ (DZO), the blue monster.",
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://987nes.com/fr/#webpage",
+      "url": "https://987nes.com/fr/",
+      "name": "987NES ($NES) : le memecoin suisse sur Solana",
+      "isPartOf": {
+        "@id": "https://987nes.com/#website"
+      },
+      "about": [
+        {
+          "@id": "https://987nes.com/#organization"
+        },
+        {
+          "@id": "https://987nes.com/#nes"
+        },
+        {
+          "@id": "https://dzo.987nes.com/#game"
+        }
+      ],
+      "mentions": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://987nes.com/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "fr",
+      "dateModified": "2026-12-28",
+      "description": "987NES ($NES) est le memecoin suisse sur Solana, né à Fribourg. Joue à DZÔ Survivors, son jeu gratuit. 987 654 321 tokens, 0 % de taxe, liquidité verrouillée."
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://dzo.987nes.com/#game",
+      "name": "DZÔ Survivors",
+      "alternateName": "DZO Survivors",
+      "url": "https://dzo.987nes.com/",
+      "description": "Jeu d'arcade gratuit : DZÔ, le monstre bleu mascotte de 987NES, survit à des hordes de memecoins et passe 50 cartes, une ville à la fois, de Fribourg à San Salvador. Dans le navigateur ou sur Telegram.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any (web browser)",
+      "gamePlatform": [
+        "Web browser",
+        "Telegram"
+      ],
+      "genre": "Survivor-like arcade",
+      "playMode": "https://schema.org/SinglePlayer",
+      "character": {
+        "@id": "https://987nes.com/dzo/#dzo"
+      },
+      "inLanguage": [
+        "fr",
+        "de",
+        "it",
+        "es",
+        "en"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CHF"
+      },
+      "image": "https://987nes.com/survivors-home-1200.jpg",
+      "datePublished": "2026-11-21",
+      "publisher": {
+        "@id": "https://987nes.com/#organization"
+      },
+      "sameAs": [
+        "https://987nes.itch.io/dzo-survivors"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://987nes.com/fr/#faq",
+      "isPartOf": {
+        "@id": "https://987nes.com/fr/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que 987NES ($NES) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "987NES est un projet de memecoin suisse sur la blockchain Solana, lancé le 16 octobre 2025 à Fribourg, en Suisse. Son token, NineEightSeven ($NES), a une offre fixe de 987 654 321 tokens, aucune taxe de transaction, 100 % de la liquidité verrouillée à vie via Raydium Burn & Earn et une équipe publique (rôles et wallets affichés sur le site) : Dom, Paco, Luis et Flavien."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que le memecoin DZO ? 987NES a-t-il un token DZO ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "987NES n'a pas de token DZO. DZÔ, souvent écrit DZO, est le monstre bleu, mascotte de 987NES, et le memecoin qui l'accompagne est $NES sur Solana. Les tokens aux tickers DZO ou DZOO, comme Dizocoin (DZO) ou Degen Zoo (DZOO), n'ont aucun lien avec 987NES."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifie DZÔ ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DZÔ vient du vieux patois fribourgeois, le dialecte francoprovençal des vallées de la Gruyère, où c'est le surnom familier des Fribourgeois. Le monstre bleu est un personnage original de 987NES : pas recyclé, pas une grenouille, pas un chien, pas un clown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est l'adresse officielle du contrat $NES ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'adresse officielle du contrat $NES sur Solana est DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t. Il faut toujours la vérifier avant un swap : les faux tokens copient les noms et les tickers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La liquidité est-elle verrouillée ? Les tokens de l'équipe sont-ils bloqués ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100 % de la liquidité $NES est verrouillée à vie via Raydium Burn & Earn (impossible à retirer), et la transaction de verrouillage est publique sur Solscan. L'allocation des fondateurs (20 %) est bloquée jusqu'au 16 octobre 2027 via Streamflow, dans un contrat qui ne peut pas être annulé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment acheter du $NES ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Installer le wallet Phantom, y acheter du SOL par carte, puis échanger le SOL contre du $NES sur Raydium ou Jupiter avec l'adresse officielle du contrat DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t. Environ 5 minutes : suivre le guide débutant pas à pas sur 987nes.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "987NES, NineEightSeven, NES, DZÔ : qui est qui ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "987NES est le projet : son nom, son site 987nes.com et le nom de ses comptes X et Instagram. NineEightSeven est le nom complet de son token, et NES, écrit $NES, en est l'acronyme et le ticker. DZÔ, souvent écrit DZO, est la mascotte. Le nom joue sur un compte à rebours volontairement incomplet : 9, 8, 7. $NES n'a aucun lien avec le token Nesa (NES)."
+          }
+        }
+      ],
+      "inLanguage": "fr"
+    }
+  ]
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand" aria-label="987NES">
+    <img src="/favicon.png" alt="" width="40" height="40">
+    <span class="nav-brand-text">987<span class="y">NES</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#story">NineEightSeven</a></li>
+    <li><a href="#token">$NES</a></li>
+    <li><a href="#team"><span>Équipe</span></a></li>
+    <li><a href="#how-to-buy"><span>Comment Acheter</span></a></li>
+    <li><a href="#dzo">DZÔ</a></li>
+    <li><a href="#whitepaper">White Paper</a></li>
+    <li><a href="#community"><span>Communauté</span></a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div>
+      <a class="lang-btn" href="/" hreflang="en">EN</a>
+      <a class="lang-btn active" aria-current="page" href="/fr/" hreflang="fr">FR</a>
+      <a class="lang-btn" href="/es/" hreflang="es">ES</a>
+    </div>
+    <a href="https://dzo.987nes.com/fr#de=menu" class="btn-nav-play" data-st="jouer-menu">
+      <span>🎮 Jouer</span>
+    </a>
+    <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-nav-buy" target="_blank" rel="noopener" data-st="acheter-menu">
+      <span>⚡ Acheter</span>
+    </a>
+  </div>
+</nav>
+
+<!-- TOP HYPE BANNER: one item in the HTML (crawlers and AI readers see it once);
+     the copies the seamless loop needs are cloned right below -->
+<a href="https://dzo.987nes.com/fr#de=bandeau" class="hype-banner" data-st="jouer-bandeau">
+  <div class="hype-track" id="hype-track">
+    <span class="hype-item">
+      <span>🎮 DZÔ Survivors est en ligne. Gratuit. 50 villes à passer&nbsp;→</span>
+      <span class="hype-sep" aria-hidden="true">◆</span>
+    </span>
+  </div>
+</a>
+<script>
+(function () {
+  var track = document.getElementById('hype-track');
+  var item = track && track.querySelector('.hype-item');
+  if (!item) return;
+  for (var i = 0; i < 5; i++) {   /* 6 copies in all: the loop moves by half, so it stays seamless up to wide screens */
+    var copy = item.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.className += ' hype-clone';
+    track.appendChild(copy);
+  }
+})();
+</script>
+
+<main id="contenu">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-flag">
+      <div class="swiss-flag"></div>
+      <span class="hero-eyebrow">
+        <span>Fribourg, Suisse · Solana · Né le 16 octobre 2025</span>
+      </span>
+    </div>
+
+    <!-- The big "$NES" is the visual title; the page's H1 is the descriptive tagline below (same look) -->
+    <div class="hero-title">
+      <span class="nes">$NES</span>
+    </div>
+
+    <h1 class="hero-tagline">
+      <span>Le Memecoin Suisse. Un token crypto sur <span class="accent">Solana.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      <span><strong>DZÔ Survivors.</strong> 50 villes à passer, en partant de Fribourg. Gratuit, dans ton navigateur.</span>
+    </p>
+
+    <div class="hero-ctas">
+      <a href="https://dzo.987nes.com/fr#de=hero" class="btn-primary" data-st="jouer-hero">
+        <span>🎮 Jouer gratuitement</span>
+      </a>
+      <a href="https://t.me/NES_987" class="btn-secondary" target="_blank" rel="noopener" data-st="telegram-hero">Telegram ↗</a>
+      <a href="#how-to-buy" class="btn-secondary" data-st="guide-achat-hero">
+        <span>Comment acheter $NES →</span>
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <span class="trust-item"><span class="trust-dot"></span>LP Locked</span>
+      <span class="trust-item"><span class="trust-dot"></span>
+        <span>Team: Dom, Paco, Luis &amp; Flavien / Wallets publics</span>
+      </span>
+      <span class="trust-item"><span class="trust-dot"></span>
+        <span>Tokens team verrouillés</span>
+      </span>
+      <span class="trust-item"><span class="trust-dot"></span>
+        <span>0 % de taxe</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Game card: desktop only (hidden and never loaded at 1024px and below) -->
+  <div class="hero-clip">
+    <a class="game-card" href="https://dzo.987nes.com/fr#de=hero-clip" aria-label="Jouer à DZÔ Survivors" data-st="jouer-hero-clip">
+      <video muted loop playsinline preload="none" poster="/survivors-clip-poster.jpg?v=2" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="/survivors-clip.mp4?v=2" type="video/mp4">
+      </video>
+    </a>
+    <p class="hero-clip-cap">
+      <span>Gratuit · 50 villes · téléphone et ordinateur</span>
+    </p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">$NES <span class="ticker-dot"></span> NineEightSeven</span>
+    <span class="ticker-item">The Swiss Memecoin <span class="ticker-dot"></span> Solana</span>
+    <span class="ticker-item">987 654 321 Tokens <span class="ticker-dot"></span> Zero Tax</span>
+    <span class="ticker-item">Swiss Precision <span class="ticker-dot"></span> Long-Term Conviction</span>
+    <span class="ticker-item">LP Locked <span class="ticker-dot"></span> Public Team</span>
+    <span class="ticker-item">$NES <span class="ticker-dot"></span> NineEightSeven</span>
+    <span class="ticker-item">The Swiss Memecoin <span class="ticker-dot"></span> Solana</span>
+    <span class="ticker-item">987 654 321 Tokens <span class="ticker-dot"></span> Zero Tax</span>
+    <span class="ticker-item">Swiss Precision <span class="ticker-dot"></span> Long-Term Conviction</span>
+    <span class="ticker-item">LP Locked <span class="ticker-dot"></span> Public Team</span>
+  </div>
+</div>
+
+<!-- GAME -->
+<section id="game" class="reveal">
+  <div class="container sec">
+    <div class="dzo-layout">
+      <div class="dzo-text">
+        <p class="lbl">
+          <span>Le Jeu</span>
+        </p>
+        <h2 class="ttl">
+          DZÔ <span class="y">Survivors.</span>
+        </h2>
+
+        <div class="dzo-body">
+          <div class="bl fr" lang="fr">
+            <p><strong>DZÔ Survivors</strong> est le jeu gratuit de 987NES, dans ton navigateur ou sur Telegram. DZÔ est seul face à des hordes de memecoins.</p>
+            <p><strong>50 villes à passer</strong>, de Fribourg à San Salvador. Dans chacune : prends les drapeaux, remplis ta bourse, passe à la suivante.</p>
+            <p>Tu pars avec ce qu'on a ici : un poing levé, des caquelons, un cor des Alpes. Le reste se débloque avec les poletzes, la monnaie que tu gagnes en jouant. <a href="https://dzo.987nes.com/regles/fr/">Les règles →</a></p>
+          </div>
+        </div>
+
+        <a href="https://dzo.987nes.com/fr#de=section" class="btn-primary" data-st="jouer-section">
+          <span>🎮 Jouer maintenant</span>
+        </a>
+        <p class="game-note">
+          <span>Gratuit · Téléphone et ordinateur · Rien à installer · 5 langues</span>
+        </p>
+        <p class="game-bridge">
+          <span>Joue d'abord. Rejoins ensuite ceux qui jouent : <a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram →</a></span>
+        </p>
+      </div>
+      <!-- Real gameplay for phones and tablets (the hero card covers desktop) -->
+      <div class="game-clip-mobile">
+        <a class="game-card" href="https://dzo.987nes.com/fr#de=section-clip" aria-label="Jouer à DZÔ Survivors" data-st="jouer-section-clip">
+      <video muted loop playsinline preload="none" poster="/survivors-clip-poster.jpg?v=2" width="360" height="780" aria-hidden="true" tabindex="-1">
+        <source src="/survivors-clip.mp4?v=2" type="video/mp4">
+      </video>
+    </a>
+      </div>
+      <a class="dzo-img game-img" href="https://dzo.987nes.com/fr#de=section-image" aria-label="DZÔ Survivors" data-st="jouer-section-image">
+        <picture>
+          <source type="image/webp" srcset="/survivors-home-800.webp?v=2 800w, /survivors-home-1200.webp?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px">
+          <img src="/survivors-home-1200.jpg?v=2" srcset="/survivors-home-800.jpg?v=2 800w, /survivors-home-1200.jpg?v=2 1200w" sizes="(max-width: 1024px) 100vw, 610px" width="1200" height="800" alt="DZÔ Survivors : DZÔ, le monstre bleu de 987NES, fait tourner des caquelons autour de lui et envoie valser une grenouille, dans une rue de Fribourg la nuit, la cathédrale derrière" loading="lazy" decoding="async">
+        </picture>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WATCH -->
+<!-- CINE BAND · Execution over promise -->
+<div class="cine cine-execution">
+  <picture>
+          <source type="image/webp" srcset="/dzo-execution-800.webp 800w, /dzo-execution-1200.webp 1200w, /dzo-execution.webp 2056w" sizes="100vw">
+          <img src="/dzo-execution.jpg" srcset="/dzo-execution-800.jpg 800w, /dzo-execution-1200.jpg 1200w, /dzo-execution.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, le monstre bleu de 987NES, au travail dans un atelier de Fribourg : l'exécution plutôt que la promesse. 0 % de taxe, liquidité verrouillée, wallets et équipe publics." loading="lazy" decoding="async">
+        </picture>
+</div>
+
+<!-- STORY -->
+<section id="story" class="reveal">
+  <div class="story-bg-overlay"></div>
+  <div class="container sec">
+    <div class="story-grid">
+      <div>
+        <p class="lbl">
+          <span>L'Histoire</span>
+        </p>
+        <h2 class="ttl">
+          <span>Neuf. Huit. <span class="y">Sept.</span></span>
+        </h2>
+
+        <div class="story-body">
+          <div class="bl fr">
+            <p>Le nom dit tout. <strong>NineEightSeven</strong> : une séquence volontairement incomplète. Un compte à rebours permanent. Pas vers quelque chose de promis. Vers quelque chose de décidé.</p>
+            <p>987NES, le <strong>memecoin crypto suisse</strong>, est né le 16 octobre 2025, en Suisse, <strong>en réaction</strong> : aux arnaques, aux faux récits d'utility et au vernis technologique qui masque souvent une réalité simple. La spéculation.</p>
+            <p>Parti d'une spéculation pure et assumée. En quelques mois, le projet a construit ce que la plupart des memecoins n'ont jamais : une identité forte, une communauté active, une liquidité verrouillée pour toujours et une équipe à visage découvert.</p>
+            <p>987NES promet. 987NES délivre. Dans un écosystème obsédé par la façade, c'est suffisamment rare pour mériter d'être dit.</p>
+          </div>
+        </div>
+
+        <div class="story-pull">
+          <span>"L'exécution plutôt que la promesse."</span>
+        </div>
+      </div>
+
+      <div class="story-right">
+        <div class="countdown-block">
+          <div class="countdown-label">
+            <span>Le Nom · La Séquence</span>
+          </div>
+          <div class="countdown-number">9 · 8 · 7</div>
+          <div class="countdown-sub">
+            <span>NineEightSeven. Volontairement incomplète.</span>
+          </div>
+        </div>
+
+        <div class="supply-block">
+          <div class="supply-label">
+            <span>Supply totale · La logique prolongée</span>
+          </div>
+          <div class="supply-number">987 654 321</div>
+          <div class="supply-sub">
+            <span>Tokens · Pression. Timing. Psychologie.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKEN -->
+<section id="token" class="reveal">
+  <div class="container sec">
+    <p class="lbl">$NES · Solana</p>
+    <h2 class="ttl">
+      <span>$NES Token sur Solana.<br><span class="y">Sans blabla.</span></span>
+    </h2>
+
+    <div class="token-top">
+      <p class="token-body">
+        <span>Pas de fausses promesses. Pas de mécanisme caché. Pas de taxe. Pas de blacklist. Le contrat est lisible et vérifiable on-chain.<br><br>Tous les wallets sont publics et traçables sur Solscan. 100 % de la liquidité est verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: elle ne peut jamais être retirée, et chacun peut le vérifier sur Solscan et RugCheck.<br><br>Les tokens de la team sont <strong>verrouillés sur Streamflow jusqu'au 16 octobre 2027</strong>, dans un contrat qui ne peut pas être annulé.</span>
+      </p>
+
+      <div class="tokenomics-grid">
+        <div class="toko-item">
+          <div class="toko-label">
+            <span>Supply totale</span>
+          </div>
+          <div class="toko-val y" style="font-size:1.3rem">987 654 321</div>
+          <div class="toko-sub">NES tokens</div>
+        </div>
+        <div class="toko-item">
+          <div class="toko-label">
+            <span>Répartition</span>
+          </div>
+          <div class="toko-val" style="font-size:1.1rem">70/20/10</div>
+          <div class="toko-sub">
+            <span>Marché / Fondateurs / Marketing</span>
+          </div>
+        </div>
+        <div class="toko-item">
+          <div class="toko-label">Tax</div>
+          <div class="toko-val g">0%</div>
+          <div class="toko-sub">Zero tax. Zero blacklist.</div>
+        </div>
+        <div class="toko-item">
+          <div class="toko-label">Liquidity</div>
+          <div class="toko-val g">Locked ✓</div>
+          <div class="toko-sub"><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow);text-decoration:none" rel="noopener">Raydium Burn &amp; Earn · Forever</a></div>
+        </div>
+        <div class="toko-item">
+          <div class="toko-label">
+            <span>Tokens Team</span>
+          </div>
+          <div class="toko-val g">Locked ✓</div>
+          <div class="toko-sub">
+            <span>Streamflow, jusqu'au 16.10.2027. Non annulable.</span>
+          </div>
+        </div>
+        <div class="toko-item">
+          <div class="toko-label">Blockchain</div>
+          <div class="toko-val b">Solana</div>
+          <div class="toko-sub">SPL Token</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ca-box">
+      <div>
+        <div class="ca-lbl">Contract Address · Solana</div>
+        <div class="ca-addr">DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</div>
+      </div>
+      <button class="copy-btn" onclick="copyCA()">
+        <span>Copier</span>
+      </button>
+    </div>
+
+    <div class="buy-grid">
+      <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="buy-card" target="_blank" rel="noopener">
+        <div class="buy-name">Raydium</div>
+        <div class="buy-desc">Primary DEX</div>
+        <div class="buy-arr">→</div>
+      </a>
+      <a href="https://jup.ag/swap/SOL-DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="buy-card" target="_blank" rel="noopener">
+        <div class="buy-name">Jupiter</div>
+        <div class="buy-desc">Best price aggregator</div>
+        <div class="buy-arr">→</div>
+      </a>
+      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="buy-card" target="_blank" rel="noopener">
+        <div class="buy-name">Chart</div>
+        <div class="buy-desc">DEX Screener · Live</div>
+        <div class="buy-arr">→</div>
+      </a>
+    </div>
+
+    <!-- WALLETS -->
+    <div class="wallets-block">
+      <div class="wallets-header">
+        <div class="wallets-header-title">🔍 Team Wallets</div>
+        <div class="wallets-header-sub">
+          <span>Publics · Traçables sur Solscan</span>
+        </div>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-type">
+          <strong><span>Wallet Origine</span></strong>
+          <span>Création du token</span>
+        </div>
+        <div class="wallet-addr">F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP</div>
+        <a href="https://solscan.io/account/F1CZiAQkhBFiS5JJE1GJk8qXxWGkbiwzbJQtPsWmkcqP" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-type">
+          <strong><span>Wallet Marketing</span></strong>
+          <span>60M tokens, concours &amp; promos</span>
+        </div>
+        <div class="wallet-addr">HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV</div>
+        <a href="https://solscan.io/account/HYkhaCK5CmoWRG6uqbxakhuSknPfaHEuk4WctF8FJozV" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-type">
+          <strong><span>Wallet Team 1</span></strong>
+          <span>Zéro vente depuis le listing</span>
+        </div>
+        <div class="wallet-addr">9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm</div>
+        <a href="https://solscan.io/account/9aMg2C5pLCP9pCFRWAkpxU6cXQ8oVNWTugdW9n5dTNYm" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
+      </div>
+      <div class="wallet-row">
+        <div class="wallet-type">
+          <strong><span>Wallet Team 2</span></strong>
+          <span>Zéro vente depuis le listing</span>
+        </div>
+        <div class="wallet-addr">8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg</div>
+        <a href="https://solscan.io/account/8VYsNcTsetK563jDMYXFkMhmhBiBjAbKGjkT1zsoQeKg" target="_blank" class="wallet-link" rel="noopener">Solscan ↗</a>
+      </div>
+      <div class="wallet-note">
+        <span>💧 100 % de la LP verrouillée à vie via <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" style="color:var(--nes-yellow)" rel="noopener">Raydium Burn &amp; Earn</a>: elle ne peut jamais être retirée. Vérifiez vous-mêmes.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="reveal">
+  <div class="container sec">
+    <p class="lbl">
+      <span>Équipe publique</span>
+    </p>
+    <h2 class="ttl">
+      <span>L'<span class="y">Équipe.</span></span>
+    </h2>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">D</div>
+        <div class="team-name">Dom</div>
+        <div class="team-role">
+          <span>Co-fondateur<br>Responsable technique &amp; Dev</span>
+        </div>
+        <a class="team-linkedin" href="https://www.linkedin.com/in/dominique-schaerli-5a4806bb/" target="_blank" rel="noopener" aria-label="Dom sur LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">P</div>
+        <div class="team-name">Paco</div>
+        <div class="team-role">
+          <span>Co-fondateur<br>Responsable Marketing</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">F</div>
+        <div class="team-name">Flavien</div>
+        <div class="team-role">
+          <span>Head of Business Development<br>Partenaires &amp; Investisseurs</span>
+        </div>
+        <a class="team-linkedin" href="https://www.linkedin.com/in/flavien-nivelle-351a42a2/" target="_blank" rel="noopener" aria-label="Flavien sur LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">L</div>
+        <div class="team-name">Luis</div>
+        <div class="team-role">
+          <span>Conseiller technique</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-mottos">
+      <p class="team-mottos-label">
+        <span>Nos Devises</span>
+      </p>
+      <div class="team-motto">Swiss Precision. <span class="y">Memecoin Revolution.</span></div>
+      <div class="team-motto">Swiss Precision. <span class="y">Degen Domination.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="reveal">
+  <div class="container sec">
+    <div class="news-carousel" id="news-carousel">
+      <div class="news-viewport">
+        <div class="news-track" id="news-track">
+
+          <!-- Slide 1: Liquidity locked forever -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span>Liquidité &middot; Octobre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span>Liquidité verrouillée <span class="y">à vie</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span>Le 18 octobre 2026, nous avons verrouillé définitivement 100 % de la liquidité $NES/USDC sur Raydium avec Burn &amp; Earn. Elle ne pourra jamais être retirée, par personne, pas même par nous.</span>
+                </p>
+                <p>
+                  <span>Pas de date de déblocage, pas de retour en arrière : la liquidité reste dans le pool pour toujours. Bitget Wallet et RugCheck affichent désormais 100 % de la LP verrouillée.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span>Aucune date de déblocage &middot; Retrait impossible</span>
+              </p>
+
+              <p class="news-proof-label">
+                <span>&#128274; Preuve On-chain</span>
+              </p>
+              <ul class="news-proof-list">
+                <li><a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">solscan.io / tx 4E1nXx...PaXaM &#8594;</a></li>
+                <li><a href="https://rugcheck.xyz/tokens/DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank" rel="noopener">rugcheck.xyz / $NES report &#8594;</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Slide 2: DZO-isation -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span>DZÔ, mascotte de $NES &middot; Septembre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span>La DZO-isation a <span class="y">commencé.</span></span>
+              </h2>
+
+              <div class="dzo-names" role="list" aria-label="Noms parodiques de DZÔ (des mèmes, pas des tokens)">
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-nald Trump</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-Lensky</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ctor</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-ro</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-cky</span>
+                <span class="dzo-name" role="listitem"><span class="y">DZO</span>-zilla</span>
+              </div>
+
+              <div class="news-body">
+                <p>
+                  <span>Tu connais l'original. Voici la version DZO.</span>
+                </p>
+                <p>
+                  <span>Même monstre. Identité différente.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span>Si le nom colle, DZO le devient.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 3: New website look -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span>Site Web &middot; Septembre 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span>987nes.com fait <span class="y">peau neuve</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span>Le site a été entièrement rafraîchi : nouveaux visuels de DZÔ de haut en bas, mise en page épurée, page plus légère et plus rapide. Même équipe, mêmes valeurs, un look plus tranchant.</span>
+                </p>
+                <p>
+                  <span>Rien ne change on-chain : même contrat, même liquidité verrouillée, même allocation d'équipe bloquée.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span>Pas Recyclé &middot; L'Exécution plutôt que la Promesse</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 4: Flavien -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span>Update Equipe &middot; Juin 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span>987NES Grandit &middot; Bienvenue <span class="y">Flavien</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span>Nous sommes ravis d'annoncer que Flavien a officiellement rejoint l'equipe 987NES.</span>
+                </p>
+                <p>
+                  <span>Il sera en charge de la prospection de nouveaux partenaires et investisseurs. Bienvenue a bord, Flavien !</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span>Precision Suisse &middot; Conviction Long Terme</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 5: Team Tokens Locked -->
+          <div class="news-slide">
+            <div class="news-card">
+              <div class="news-meta">
+                <span class="news-date">
+                  <span>Allocation Token &middot; Juin 2026</span>
+                </span>
+              </div>
+
+              <h2 class="news-title">
+                <span>Tokens de l'Equipe Verrouilles Jusqu'en <span class="y">Octobre 2027</span></span>
+              </h2>
+
+              <div class="news-body">
+                <p>
+                  <span>L'equipe 987NES a decide de verrouiller ses 20% d'allocation $NES jusqu'au 16 octobre 2027. Aucune vente de la part de l'equipe ne sera possible avant cette date.</span>
+                </p>
+                <p>
+                  <span>Cette decision a ete prise pour rassurer une fois de plus la communaute sur nos intentions et envoyer un signal fort : 987NES est la pour le long terme.</span>
+                </p>
+              </div>
+
+              <p class="news-tagline">
+                <span>Precision Suisse &middot; Conviction Long Terme</span>
+              </p>
+
+              <p class="news-proof-label">
+                <span>&#128274; Preuve On-chain</span>
+              </p>
+              <ul class="news-proof-list">
+                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/89dRjHvp5NehJ8MQ4CeznsZBdX8fmLXfgXyVo34L3Zsa?new" target="_blank" rel="noopener">streamflow.finance / contract 89dRjH...3Zsa &#8594;</a></li>
+                <li><a href="https://app.streamflow.finance/contract/solana/mainnet/3ao3MPSNjYjewSG4picQdXtmUCzVBSB5UrWxdaiGj3FP?new" target="_blank" rel="noopener">streamflow.finance / contract 3ao3MP...j3FP &#8594;</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="news-arrow news-prev" type="button" aria-label="Actualité précédente">&#8249;</button>
+      <button class="news-arrow news-next" type="button" aria-label="Actualité suivante">&#8250;</button>
+
+      <div class="news-dots" id="news-dots">
+        <button type="button" class="news-dot active" data-slide="0" aria-label="Actualité 1"></button>
+        <button type="button" class="news-dot" data-slide="1" aria-label="Actualité 2"></button>
+        <button type="button" class="news-dot" data-slide="2" aria-label="Actualité 3"></button>
+        <button type="button" class="news-dot" data-slide="3" aria-label="Actualité 4"></button>
+        <button type="button" class="news-dot" data-slide="4" aria-label="Actualité 5"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY (PROTO) -->
+<section id="how-to-buy" class="reveal">
+  <div class="container sec">
+    <div class="htb-header">
+      <p class="lbl">
+        <span>Guide d'achat débutant</span>
+      </p>
+      <h2 class="ttl">
+        <span>Comment Acheter <span class="y">$NES</span></span>
+      </h2>
+      <p class="htb-subtitle">
+        <span>De zero a $NES en 5 minutes. Aucune connaissance crypto requise.</span>
+      </p>
+    </div>
+
+    <div class="htb-steps">
+      <div class="htb-step">
+        <div class="htb-num">01</div>
+        <div class="htb-icon">&#128123;</div>
+        <div class="htb-title">
+          <span>Installer Phantom Wallet</span>
+        </div>
+        <p class="htb-desc">
+          <span>Telecharge Phantom depuis phantom.com (extension navigateur ou app mobile). Cree un nouveau wallet et note ta seed phrase de 12 mots sur papier. Ne la partage jamais. Ne la tape jamais en ligne.</span>
+        </p>
+        <p class="htb-warn">
+          <span>Important : Phantom supporte desormais plusieurs chains (Solana, Ethereum, Bitcoin, Base...). Pour le $NES, seule Solana compte. Verifie toujours que le reseau selectionne est bien Solana avant toute action.</span>
+        </p>
+        <a href="https://phantom.com" target="_blank" rel="noopener" class="htb-link">phantom.com &#8594;</a>
+      </div>
+
+      <div class="htb-step">
+        <div class="htb-num">02</div>
+        <div class="htb-icon">&#128179;</div>
+        <div class="htb-title">
+          <span>Acheter du SOL par Carte</span>
+        </div>
+        <p class="htb-desc">
+          <span>Ouvre Phantom, tape "Acheter" et choisis Solana (SOL) - pas du wrapped SOL sur Ethereum. Paie par carte de credit/debit via MoonPay ou Coinbase Pay. Commence petit (20-50 CHF) pour tester. Attends 2-5 minutes que le SOL arrive dans ton wallet.</span>
+        </p>
+        <p class="htb-warn">
+          <span>KYC requis : MoonPay/Coinbase Pay demandent une verification d'identite (passeport ou carte d'identite, parfois selfie) avant d'autoriser le paiement carte. 5-10 minutes la premiere fois. A faire une seule fois.</span>
+        </p>
+      </div>
+
+      <div class="htb-step">
+        <div class="htb-num">03</div>
+        <div class="htb-icon">&#128260;</div>
+        <div class="htb-title">
+          <span>Swap SOL contre $NES</span>
+        </div>
+        <p class="htb-desc">
+          <span>Va sur Raydium ou utilise le Swap integre de Phantom. Colle l'adresse contrat $NES (verifie qu'elle correspond ci-dessous). Choisis le montant de SOL et confirme. Garde un peu de SOL (~0.01) pour les frais de transaction futurs.</span>
+        </p>
+        <code class="htb-ca">DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>
+      </div>
+
+      <div class="htb-step">
+        <div class="htb-num">04</div>
+        <div class="htb-icon">&#127881;</div>
+        <div class="htb-title">
+          <span>Tu detiens du $NES</span>
+        </div>
+        <p class="htb-desc">
+          <span>Le $NES apparait dans tes tokens Phantom. Bienvenue dans le Swiss memecoin. HODL, trade, ou reste dans le coin. Rejoins la communaute sur Telegram et X pour les updates.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="htb-safety">
+      <p class="htb-safety-title">
+        <span>Conseils de Securite</span>
+      </p>
+      <ul class="htb-safety-list">
+        <li>
+          <span>Ne partage jamais ta seed phrase de 12 mots, meme avec un "support"</span>
+        </li>
+        <li>
+          <span>Verifie toujours l'adresse contrat $NES avant de swap. Attention aux faux.</span>
+        </li>
+        <li>
+          <span>N'achète que ce que tu peux te permettre de perdre.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" class="btn-primary" data-st="acheter-guide" target="_blank" rel="noopener">
+        <span>⚡ Acheter $NES sur Raydium</span>
+      </a>
+    </div>
+
+    <p class="htb-more">
+      <span>Pour aller plus loin ? Lis le guide officiel Solana memecoins de Phantom : </span>
+      <a href="https://phantom.com/learn/crypto-101/solana-memecoins-tokens" target="_blank" rel="noopener" class="htb-link">phantom.com/learn &#8594;</a>
+    </p>
+  </div>
+</section>
+
+<!-- DZÔ -->
+<section id="dzo" class="reveal">
+  <div class="container sec">
+    <div class="dzo-layout">
+      <div class="dzo-img">
+        <picture>
+          <source type="image/webp" srcset="/dzo-flag-800.webp 800w, /dzo-flag-1200.webp 1200w, /dzo-flag.webp 1448w" sizes="(max-width: 1024px) 100vw, 610px">
+          <img src="/dzo-flag.jpg" srcset="/dzo-flag-800.jpg 800w, /dzo-flag-1200.jpg 1200w, /dzo-flag.jpg 1448w" sizes="(max-width: 1024px) 100vw, 610px" width="1448" height="1086" alt="DZÔ, le monstre bleu de 987NES, plante le drapeau suisse sur un tas de memecoins recyclés au-dessus de Fribourg : pas recyclé, pas une grenouille, pas un chien, pas un clown" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="dzo-text">
+        <p class="lbl">
+          <span>La Mascotte</span>
+        </p>
+        <h2 class="ttl">
+          <span>Rencontrez <span class="y">DZÔ.</span></span>
+        </h2>
+
+        <div class="dzo-body">
+          <!-- First sentence is self-contained on purpose: search engines and AI answers quote it on its own -->
+          <div class="bl fr" lang="fr">
+            <p><strong>DZÔ</strong> (souvent écrit DZO) est le monstre bleu, mascotte de 987NES, le memecoin suisse <strong>$NES</strong> sur Solana. Son nom vient du <strong>vieux patois fribourgeois</strong>, le dialecte francoprovençal des vallées de la Gruyère, où c'est le surnom familier des Fribourgeois.</p>
+            <p>Pas un animal déjà vu. Pas un mème recyclé. Le monstre bleu est devenu un marqueur fort et différenciant. Immédiatement identifiable. Impossible à confondre.</p>
+            <p>Il ne sourit pas. Il montre les dents. Pas par colère. Par connaissance.</p>
+            <p>DZÔ n'a pas de token à lui : la crypto du monstre, c'est $NES.</p>
+          </div>
+        </div>
+
+        <div class="dzo-quote">
+          <span>"Le marché a nourri le monstre.<br>Fribourg lui a donné des dents."</span>
+        </div>
+        <div class="dzo-patois">Patois Gruérien · Fribourg · Suisse</div>
+        <a href="/fr/dzo/" class="htb-link dzo-more"><span>Tout sur DZÔ &#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHITEPAPER -->
+<!-- CINE BAND · No bullshit -->
+<div class="cine cine-nobullshit">
+  <picture>
+          <source type="image/webp" srcset="/dzo-nobullshit-800.webp 800w, /dzo-nobullshit-1200.webp 1200w, /dzo-nobullshit.webp 2056w" sizes="100vw">
+          <img src="/dzo-nobullshit.jpg" srcset="/dzo-nobullshit-800.jpg 800w, /dzo-nobullshit-1200.jpg 1200w, /dzo-nobullshit.jpg 2056w" sizes="100vw" width="2056" height="765" alt="DZÔ, le monstre bleu de 987NES, déchire le blabla des memecoins : memecoin suisse, vraies valeurs." loading="lazy" decoding="async">
+        </picture>
+</div>
+
+<section id="whitepaper" class="reveal">
+  <div class="wp-bg-overlay"></div>
+  <div class="container sec">
+    <div class="wp-layout">
+      <div>
+        <p class="lbl">
+          <span>Documentation</span>
+        </p>
+        <h2 class="ttl">
+          <span>Lire le <span class="y">Whitepaper.</span></span>
+        </h2>
+        <p class="wp-body">
+          <span>Tout ce que vous devez savoir sur $NES. Sans inflation, sans rembourrage. Juste les faits, d'une <strong>équipe publique</strong> dont les tokens sont verrouillés jusqu'au 16 octobre 2027.</span>
+        </p>
+      </div>
+      <div class="wp-btns">
+        <a href="/fr/whitepaper/" class="wp-btn">
+          <span><span>📄 Lire le Whitepaper</span></span><span>→</span>
+        </a>
+        <p class="wp-note">
+          <span>Version web · EN, FR, ES · imprimable en PDF depuis la page</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: one block per language, so each reads as a clean Q&A for search engines and AI answers.
+     The English block must stay identical to the FAQPage JSON-LD in <head>. -->
+<section id="faq" class="reveal">
+  <div class="container sec">
+    <p class="lbl">
+      <span>Réponses directes</span>
+    </p>
+    <h2 class="ttl">
+      <span>Questions. <span class="y">Réponses.</span></span>
+    </h2>
+
+
+    <div class="bl fr" lang="fr">
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Qu'est-ce que 987NES ($NES) ?</h3>
+          <p>987NES est un projet de memecoin suisse sur la blockchain Solana, lancé le 16 octobre 2025 à Fribourg, en Suisse. Son token, NineEightSeven ($NES), a une offre fixe de 987 654 321 tokens, aucune taxe de transaction, 100 % de la liquidité verrouillée à vie via Raydium Burn &amp; Earn et une équipe publique (rôles et wallets affichés sur le site) : Dom, Paco, Luis et Flavien.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Qu'est-ce que le memecoin DZO ? 987NES a-t-il un token DZO ?</h3>
+          <p>987NES n'a pas de token DZO. DZÔ, souvent écrit DZO, est le monstre bleu, mascotte de 987NES, et le memecoin qui l'accompagne est $NES sur Solana. Les tokens aux tickers DZO ou DZOO, comme Dizocoin (DZO) ou Degen Zoo (DZOO), n'ont aucun lien avec 987NES.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Que signifie DZÔ ?</h3>
+          <p>DZÔ vient du vieux patois fribourgeois, le dialecte francoprovençal des vallées de la Gruyère, où c'est le surnom familier des Fribourgeois. Le monstre bleu est un personnage original de 987NES : pas recyclé, pas une grenouille, pas un chien, pas un clown.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Quelle est l'adresse officielle du contrat $NES ?</h3>
+          <p>L'adresse officielle du contrat $NES sur Solana est <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Il faut toujours la vérifier avant un swap : les faux tokens copient les noms et les tickers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>La liquidité est-elle verrouillée ? Les tokens de l'équipe sont-ils bloqués ?</h3>
+          <p>100 % de la liquidité $NES est verrouillée à vie via Raydium Burn &amp; Earn (impossible à retirer), et la transaction de verrouillage est publique sur <a href="https://solscan.io/tx/4E1nXxWYL7PCtwjBD14opsZR6tJvQ17B5npP73xctMqH3Xf8w5xEpwYmsM2vHN9JyyZF1haSy25tiH2hE77PaXaM" target="_blank" rel="noopener">Solscan</a>. L'allocation des fondateurs (20 %) est bloquée jusqu'au 16 octobre 2027 via Streamflow, dans un contrat qui ne peut pas être annulé.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Comment acheter du $NES ?</h3>
+          <p>Installer le wallet Phantom, y acheter du SOL par carte, puis échanger le SOL contre du $NES sur Raydium ou Jupiter avec l'adresse officielle du contrat <code>DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t</code>. Environ 5 minutes : suivre le <a href="#how-to-buy">guide débutant</a> pas à pas sur 987nes.com.</p>
+        </div>
+        <div class="faq-item">
+          <h3>987NES, NineEightSeven, NES, DZÔ : qui est qui ?</h3>
+          <p>987NES est le projet : son nom, son site 987nes.com et le nom de ses comptes X et Instagram. NineEightSeven est le nom complet de son token, et NES, écrit $NES, en est l'acronyme et le ticker. DZÔ, souvent écrit DZO, est la mascotte. Le nom joue sur un compte à rebours volontairement incomplet : 9, 8, 7. $NES n'a aucun lien avec le token Nesa (NES).</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="reveal">
+  <div class="container sec">
+    <p class="lbl">
+      <span>Rejoins la Communauté</span>
+    </p>
+    <h2 class="ttl">
+      <span>$NES n'attend pas d'être <span class="y">trouvé.</span></span>
+    </h2>
+
+    <div class="comm-grid" style="grid-template-columns:repeat(3,1fr)">
+      <a href="https://x.com/987_nes" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.26 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+        <div class="comm-name">X / Twitter</div>
+        <div class="comm-handle">@987_nes</div>
+        <div class="comm-desc">
+          <span>Contenu quotidien · Armée DZÔ</span>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/987_nes/" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+        <div class="comm-name">Instagram</div>
+        <div class="comm-handle">@987_nes</div>
+        <div class="comm-desc">
+          <span>Visuels · Communauté</span>
+        </div>
+      </a>
+      <a href="https://t.me/NES_987" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+        <div class="comm-name">Telegram Channel</div>
+        <div class="comm-handle">t.me/NES_987</div>
+        <div class="comm-desc">
+          <span>Annonces · Alpha</span>
+        </div>
+      </a>
+      <a href="https://t.me/NES_987_Chat" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg></div>
+        <div class="comm-name">Telegram Chat</div>
+        <div class="comm-handle">t.me/NES_987_Chat</div>
+        <div class="comm-desc">
+          <span>Communauté · Discussion</span>
+        </div>
+      </a>
+      <a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h2v18H3V3zm4 4h2v10H7V7zm4-2h2v14h-2V5zm4 4h2v8h-2v-8zm4-4h2v16h-2V5z"/></svg></div>
+        <div class="comm-name">Chart</div>
+        <div class="comm-handle">DEX Screener</div>
+        <div class="comm-desc">
+          <span>Prix live · Données réelles</span>
+        </div>
+      </a>
+      <a href="https://github.com/987nes" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+        <div class="comm-name">GitHub</div>
+        <div class="comm-handle">github.com/987nes</div>
+        <div class="comm-desc">
+          <span>Open source · Tout vérifier</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/company/987nes" class="comm-card" target="_blank" rel="noopener">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></div>
+        <div class="comm-name">LinkedIn</div>
+        <div class="comm-handle">linkedin.com/company/987nes</div>
+        <div class="comm-desc">
+          <span>L'entreprise · Officiel</span>
+        </div>
+      </a>
+      <a href="mailto:info@987nes.com" class="comm-card">
+        <div class="comm-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div class="comm-name">Email</div>
+        <div class="comm-handle">info@987nes.com</div>
+        <div class="comm-desc">
+          <span>987NES · Presse · Contact</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="closing">
+      <div class="closing-big">
+        <span>Neuf. Huit. <span class="y">Sept.</span></span>
+      </div>
+      <div class="closing-sub">
+        <span>Le compte à rebours ne s'arrête jamais. Nous non plus.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY PLAY BAR (phones only; shown once the hero is out of view, hidden over #how-to-buy) -->
+<a href="https://dzo.987nes.com/fr#de=barre" class="btn-primary sticky-play" id="sticky-play" data-st="jouer-barre">
+  <span>🎮 Jouer à DZÔ Survivors</span>
+</a>
+
+<!-- FOOTER -->
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-layout">
+      <div class="f-brand">
+        <a href="#" class="f-logo">
+          <img src="/favicon.png" alt="" width="38" height="38">
+          <span class="f-logo-text">987<span>NES</span></span>
+        </a>
+        <div class="f-tagline">
+          Swiss Precision. Memecoin Revolution.<br>
+          Swiss Precision. Degen Domination.
+        </div>
+        <div class="f-ca">
+          CA: DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t<br>
+          Solana SPL · LP Locked · Zero Tax
+        </div>
+      </div>
+      <div class="f-col">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="https://x.com/987_nes" target="_blank" rel="noopener">X / Twitter</a></li>
+          <li><a href="https://www.instagram.com/987_nes/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://t.me/NES_987" target="_blank" rel="noopener">Telegram Channel</a></li>
+          <li><a href="https://t.me/NES_987_Chat" target="_blank" rel="noopener">Telegram Chat</a></li>
+          <li><a href="https://github.com/987nes" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/company/987nes" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://dexscreener.com/solana/eeebfw84r1vhzwv2feonzkmglhxf33ppxi7nmuvw588v" target="_blank" rel="noopener">DEX Screener</a></li>
+          <li><a href="https://raydium.io/swap/?inputMint=sol&outputMint=DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t" target="_blank" rel="noopener">Raydium</a></li>
+          <li><a href="mailto:info@987nes.com">info@987nes.com</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Docs</h3>
+        <ul>
+          <li><a href="/fr/whitepaper/">Whitepaper</a></li>
+          <li><a href="/fr/dzo/"><span>DZÔ (DZO), la mascotte</span></a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://dzo.987nes.com/regles/fr/"><span>Règles du jeu</span></a></li>
+          <li><a href="https://dzo.987nes.com/confidentialite/fr/"><span>Confidentialité</span></a></li>
+          <li><a href="mailto:info@987nes.com">info@987nes.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="f-copy">
+        © 2026 987NES ·
+        <span>Précision Suisse. Conviction Long Terme.</span>
+      </div>
+      <div class="f-disc">
+        <span>Les investissements crypto comportent des risques significatifs. Pas un conseil financier. DYOR.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a.lang-btn').forEach(function (a) {
+  a.addEventListener('click', function () { try { localStorage.setItem('nes_lang', a.hreflang); } catch (e) { a.search = '?lang=' + a.hreflang; } });
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (nav) nav.style.borderBottomColor =
+    window.scrollY > 60 ? 'rgba(14,95,160,0.4)' : 'rgba(14,95,160,0.25)';
+});
+
+function copyCA() {
+  navigator.clipboard.writeText('DPQdhJF7MtwjFKwzg8QkWQcBF8aoJHDpA4gpCYvuFu4t');
+  const btn = document.querySelector('.copy-btn');
+  if (!btn) return;
+  const o = btn.innerHTML;
+  btn.innerHTML = '&#x2713; Copié';
+  btn.style.background = 'var(--nes-yellow)';
+  btn.style.color = 'var(--black)';
+  setTimeout(() => { btn.innerHTML = o; btn.style.background = ''; btn.style.color = ''; }, 2000);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+/* ===== NEWS CAROUSEL ===== */
+(function() {
+  const track = document.getElementById('news-track');
+  if (!track) return;
+  const slides = track.querySelectorAll('.news-slide');
+  const dots = document.querySelectorAll('#news-dots .news-dot');
+  const prev = document.querySelector('.news-prev');
+  const next = document.querySelector('.news-next');
+  const carousel = document.getElementById('news-carousel');
+  let current = 0;
+  let autoTimer = null;
+  const AUTO_INTERVAL = 9000;
+
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach((d, k) => d.classList.toggle('active', k === current));
+  }
+  function nextSlide() { go(current + 1); }
+  function prevSlide() { go(current - 1); }
+
+  /* Rotation automatique coupée : flèches et points servent à parcourir les actus. */
+  function startAuto() {
+    stopAuto();
+  }
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  if (next) next.addEventListener('click', () => { nextSlide(); startAuto(); });
+  if (prev) prev.addEventListener('click', () => { prevSlide(); startAuto(); });
+  dots.forEach(d => d.addEventListener('click', () => {
+    go(parseInt(d.dataset.slide, 10));
+    startAuto();
+  }));
+
+  if (carousel) {
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+  }
+
+  if (slides.length > 1) startAuto();
+})();
+
+/* ===== GAME CLIPS: play only while visible, never with reduced motion, never any sound ===== */
+(function () {
+  var vids = document.querySelectorAll('.game-card video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   /* poster only */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        v.muted = true;
+        if (v.preload === 'none') v.preload = 'auto';
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+
+/* ===== STICKY PLAY BAR (phones): visible once the hero has left the screen, hidden over #how-to-buy ===== */
+(function () {
+  var bar = document.getElementById('sticky-play');
+  var hero = document.getElementById('home');
+  var buy = document.getElementById('how-to-buy');
+  if (!bar || !hero || !buy || !('IntersectionObserver' in window)) return;
+  var heroSeen = true, buySeen = false;
+  function update() { bar.classList.toggle('is-on', !heroSeen && !buySeen); }
+  new IntersectionObserver(function (es) { heroSeen = es[es.length - 1].isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(function (es) { buySeen = es[es.length - 1].isIntersecting; update(); }).observe(buy);
+})();
+</script>
+<script defer src="/stats.js"></script>
+</body>
+</html>
